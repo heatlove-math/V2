@@ -5,7 +5,7 @@ const UNITS=[
  {t:'각도',w:'각도 왕국',d:'삐딱이가 왕국을 통째로 기울였어요. 각도를 재서 90°로 바로 세워요.',url:'4-1-2/',key:'4-1-2',stages:14,c:'#2f6fd8'},
  {t:'곱셈과 나눗셈',w:'열 배 항구',d:'한 번에 열 배! 산더미 같은 짐을 배에 똑같이 나누어 실어요.',url:'4-1-3/',key:'4-1-3',stages:13,c:'#1b7f8f'},
  {t:'평면도형의 이동',w:'거울 연못',d:'반쪽 마왕이 거울을 깨뜨렸어요. 밀고, 뒤집고, 돌려서 모양을 되찾아요.',url:'4-1-4/',key:'4-1-4',stages:11,c:'#b0428f'},
- {t:'막대그래프',w:'막대 도시',d:'높이로 말하는 도시에서 자료를 읽어요.',c:'#c25a2a'},
+ {t:'막대그래프',w:'막대 도시',d:'자료 도둑이 숫자를 훔쳐 갔어요. 빌딩 높이를 읽고 도둑을 뒤쫓아요.',url:'4-1-5/',key:'4-1-5',stages:9,c:'#c25a2a'},
  {t:'규칙 찾기',w:'규칙 숲',d:'숲에 숨은 수와 모양의 규칙을 찾아요.',c:'#2f8a4a'}];
 const Hub=(()=>{const cv=$('hubCv');let v,T,r,sc,cam,fx,P,toon,rb,emi,t=0,last=0,cur=0,shown=-1,going=0,drag=null,px=0,py=0,mx=0,my=0,I=[],camP,camL,intro=0,skyA,skyB,skyK=1,fogA,fogB,off=[0,0],balloon,ready=false;
   const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,LX=30,pos=i=>[i*LX,Math.sin(i*1.3)*2.2,-(i%2)*5];
