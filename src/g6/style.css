@@ -1,0 +1,12 @@
+/* ---------- 6학년: 우주 함대 ---------- */
+:root{--nv:#0f1f4c}#lobby,#adv{background:#0a1233!important}
+.logo h1{-webkit-text-stroke-color:#0f1f4c!important}.logo small{-webkit-text-stroke-color:#0f1f4c!important;color:#8ff0ff!important}
+#intro{background:radial-gradient(60% 40% at 50% 70%,#5fd8ff55 0%,#2f5ad833 50%,#0000 78%),linear-gradient(#050a2a 0%,#142a6a 45%,#2a4aa0 72%,#101f52 100%)!important}
+.mission .av{background:linear-gradient(#4f86e0,#1c2f6e)!important}
+.fr5{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-family:Jua;line-height:1;margin:0 .12em;font-weight:400}.fr5 i{font-style:normal;padding:.06em .18em;min-width:1em;text-align:center}.fr5 i:first-child{border-bottom:.09em solid currentColor}.bigx .fr5{font-size:.82em}.fr5.on{background:#ffd23f;border-radius:.25em;padding:.1em .12em;color:#1b1d40}
+.tgtoast .fr5,.mnote .fr5,.gmiss .fr5{font-size:.82em}.bigx{font-family:Jua;font-size:clamp(30px,8.6vw,46px);color:#1b1d40;display:flex;align-items:center;justify-content:center;gap:.22em;white-space:nowrap}
+.mx5{display:inline-flex;align-items:center;gap:.06em;font-family:Jua;vertical-align:middle;font-weight:400}.mx5>b{font-size:1.55em!important;font-weight:400!important;color:inherit!important;margin:0!important;line-height:1}.bigx .mx5{font-size:.82em}.bigx .mx5 .fr5{font-size:1em}.tgtoast .mx5,.mnote .mx5{font-size:.82em}.tgtoast .mx5 .fr5,.mnote .mx5 .fr5{font-size:1em}
+.nbt{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:10px auto;max-width:520px;width:100%}.nbt.n3,.nbt.fq6{grid-template-columns:repeat(3,1fr)}.nbt.n4{grid-template-columns:repeat(4,1fr)}.nbt button{min-height:50px;border-radius:14px;background:#fffdf2;border:3px solid #cddcff;font-family:Jua;font-size:22px;color:#1b1d40;padding:4px 6px}.nbt .ok{background:#8ff0a8;border-color:#2f9a4e}.qtl{font-family:Jua;font-size:clamp(20px,5.6vw,27px)}.fq6 button{padding:6px 2px!important}.fq6 .fr5,.fq6 .mx5{font-size:19px}@media(max-width:480px){.nbt.fq6{grid-template-columns:repeat(2,1fr)}}
+/* 게임 문제판 */
+.gq6{font-family:Jua;font-size:31px;display:flex;align-items:center;justify-content:center;gap:.24em;white-space:nowrap;color:#1b1d40}.gq6 .fr5{font-size:.8em}.gq6 .mx5{font-size:.8em}.gq6 .mx5 .fr5{font-size:1em}.gq6 em{font-style:normal;color:#d9264a}.gh6{font-family:Jua;font-size:15px;color:#3a4fc0;white-space:normal;word-break:keep-all;max-width:330px;margin:2px auto 0}.gh6 .fr5{font-size:.95em}
+.wq .fr5{font-size:.86em}.wq .mx5{font-size:.86em}.wq .mx5 .fr5{font-size:1em}

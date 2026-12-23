@@ -38,6 +38,11 @@ for k in ('5-1-1','5-1-2','5-1-3','5-1-4','5-1-5','5-1-6'):
     p=S+'/unit%s/assemble.py'%k.replace('-','_')
     if os.path.exists(p):save(k,load('u'+k.replace('-','_'),p).build())
 
+sys.path.insert(0,S+'/g6')
+for k in ('6-1-1',):
+    p=S+'/unit%s/assemble.py'%k.replace('-','_')
+    if os.path.exists(p):save(k,load('u'+k.replace('-','_'),p).build())
+
 # 첫 화면(단원 하늘섬): 그림 엔진만 가져와 만든다
 def hub():
     rd=lambda p:open(S+'/'+p,encoding='utf-8').read()

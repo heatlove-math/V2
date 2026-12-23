@@ -1,0 +1,11 @@
+/* ================= 개념 도구함: 똑같이 나누기 · 곱셈으로 바꾸기 ================= */
+const Tool=(()=>{let S={mode:'sh',a:3,b:4,n:2,c:4,d:5,m:3};
+  /*CELEBRATE*/
+  const st=(k,v,t)=>`<div class="stp"><small>${t}</small><div><span><button data-k="${k}" data-d="1" aria-label="키우기">▲</button><b>${v}</b><button data-k="${k}" data-d="-1" aria-label="줄이기">▼</button></span></div></div>`;
+  const grid=(c,d,m)=>{const W=Math.min(300,d*44),H=Math.min(180,m*44),x=W/d,y=H/m;return `<svg class="brv" style="width:auto" viewBox="0 0 ${W+8} ${H+8}" width="${W+8}" height="${H+8}" role="img" aria-label="칸 나누기"><g transform="translate(4 4)">${Array.from({length:d*m},(_,i)=>{const a=i%d,b=Math.floor(i/d);return `<rect x="${a*x}" y="${b*y}" width="${x}" height="${y}" fill="${a<c?(b?'#a8ecff':'#ffb84a'):'#eef2fc'}" stroke="#1b1d40" stroke-width="1.6"/>`;}).join('')}<rect width="${W}" height="${H}" fill="none" stroke="#1b1d40" stroke-width="4"/></g></svg>`;};
+  function draw(){document.querySelectorAll('#subTabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===S.mode));const el=$('tInfo');
+    if(S.mode==='sh'){const {a,b,n}=S,k=n/gcd(a,n);el.innerHTML=`<div class="tcard"><div class="bigx" style="margin-bottom:8px">${b>1?fr(a,b):a} ÷ ${n}</div>${barV(a,b,n,k,300)}</div><div class="ctl stps">${st('a',a,'분자')}${st('b',b,'분모')}${st('n',n,'나누는 수')}</div><p>${k>1?`한 칸을 <b>${k}조각</b>으로! `:''}모두 ${a*k}조각, 한 명에 ${a*k/n}조각</p><p>답은 <b>${mx([a,b*n])}</b></p>`;}
+    else{const {c,d,m}=S;el.innerHTML=`<div class="tcard">${grid(c,d,m)}</div><div class="ctl stps">${st('c',c,'분자')}${st('d',d,'분모')}${st('m',m,'나누는 수')}</div><p>${fr(c,d)} ÷ ${m} = ${fr(c,d)} × ${fr(1,m)} = <b>${fr(c,d*m)}</b>${gcd(c,d*m)>1?` = <b>${mx([c,d*m])}</b>`:''}</p>`;}}
+  $('tool').addEventListener('click',e=>{const g=q=>e.target.closest(q);let b;if(b=g('[data-m]'))S.mode=b.dataset.m;else if(b=g('[data-k]')){const k=b.dataset.k,R={a:[1,9],b:[1,9],n:[2,6],c:[1,8],d:[2,9],m:[2,6]}[k];S[k]=Math.max(R[0],Math.min(R[1],S[k]+ +b.dataset.d));if(S.c>=S.d){if(k==='c')S.d=S.c+1;else S.c=S.d-1;}if(Math.ceil(S.a/S.b)>5){if(k==='a')S.b=Math.ceil(S.a/5);else S.a=5*S.b;}}else return;beep(520,.05,'triangle',.05);draw();});
+  $('toolBack').onclick=()=>location.hash='lobby';
+  return {open(){draw();},draw,celebrate,skip(){},snapshot:()=>S,restore(s){if(s&&s.mode)S=Object.assign(S,s);}};})();

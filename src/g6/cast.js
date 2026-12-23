@@ -1,0 +1,6 @@
+/* ================= 6학년: 메카 함대 옷장과 등장인물 (5학년 틀 위에 갈아 끼운다) ================= */
+OUT5.splice(0,OUT5.length,{id:'mechC',n:'기사 메카',p:0},{id:'mechP',n:'고속 메카',p:0},{id:'mechR',n:'수호 메카',p:0},{id:'mechE',n:'중장갑 메카',p:20},{id:'mechN',n:'잠입 메카',p:30},{id:'captain',n:'함장 제복',p:15},{id:'pilot',n:'조종사복',p:0},{id:'engineer',n:'정비복',p:10});
+HAT5.splice(0,HAT5.length,{id:'none',n:'없음',p:0},{id:'headset',n:'통신기',p:0},{id:'goggles',n:'고글',p:0},{id:'phones',n:'헤드폰',p:0},{id:'cap',n:'야구 모자',p:0},{id:'ribbon',n:'리본',p:8},{id:'beanie',n:'털모자',p:8},{id:'crown',n:'왕관',p:40});
+GLS5.splice(0,GLS5.length,{id:'none',n:'없음',p:0},{id:'visor',n:'빛 바이저',p:0},{id:'round',n:'동그란 안경',p:0},{id:'square',n:'뿔테 안경',p:8},{id:'sun',n:'선글라스',p:12},{id:'mono',n:'외알 안경',p:15});
+ACC5.splice(0,ACC5.length,{id:'none',n:'없음',p:0},{id:'badge',n:'별 배지',p:0},{id:'scarf',n:'목도리',p:8},{id:'bag',n:'어깨 가방',p:10},{id:'pack',n:'배낭',p:14},{id:'wings',n:'날개',p:40});
+Object.assign(CAST5,{tori:{k:'dragon',o:'mechC',f:'calm',idle:'hips',hands:['fist','rest']},mau:{k:'rat',o:'mechN',f:'calm',idle:'stand'},hoya:{k:'horse',o:'mechP',f:'smile',idle:'hips',hands:['fist','fist']},grim:{k:'cat',o:'mechN',f:'cool',idle:'trick',hands:['open','rest'],look:{color:0xc01f45,hat:'crown'}}});

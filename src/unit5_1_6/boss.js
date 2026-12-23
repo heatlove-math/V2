@@ -1,4 +1,4 @@
-/* ================= 단원 마무리 · 땅 되찾기 대결 (협동): 달리며 색칠하고, 넓이가 맞는 깃발로 땅을 크게 되찾기 ================= */
+/* ================= 단원 마무리 · 먹물 괴도 결투 (협동): 달리며 색칠하고, 넓이가 맞는 깃발로 땅을 크게 되찾기 ================= */
 Gfx.ENV.boss=Object.assign({},Gfx.ENV.hq,{top:0x170a38,mid:0x7a3ab8,bot:0x241050,stars:1.2,hemi:[0xffffff,0x6a5aa8,.98],sunC:0xffeedd,sunI:.64,sun:[-6,14,8],fog:[0x44207a,38,96],reach:20});
 const Boss=makeTurn((()=>{const C=1.2,KS=['rect','par','tri','rho','trap'];let GW=9,GH=10,tl=null,cs=[],gr,p={x:0,z:3,y:0,vx:0,vz:0,vy:0,ry:Math.PI},Q=null,fg=[],phase='idle',hp=6,hm=6,bh=5,bm=5,inv=0,lose=false,ctl,goo=[],rol=null,ct=4,act='trick',caught=0,pt=false,dirty=true,errs=0,cov=0,bx=0,ord=[],rim,m4,q0,ps,s3,cl_;
   const OUR=[0x8ff07a,0x7ce068],INK=[0x54309a,0x4b2a8c],LX=()=>GW*C/2,LZ=()=>GH*C/2;
