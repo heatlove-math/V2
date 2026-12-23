@@ -178,7 +178,7 @@ function getV(){if(V)return V;const T=window.THREE;if(!T)return null;const mc={}
   function rb(w,h,d,r,m,x,y,z,par,ol=true){const o=new T.Mesh(rgeo(w,h,d,r),m);o.position.set(x,y,z);par.add(o);if(ol){const e=new T.Mesh(o.geometry,OL);const k=.045;e.scale.set((w+k)/w,(h+k)/h,(d+k)/d);o.add(e);}return o;}
   /* 둥근 조형: se=말랑한 덩어리, shell=머리카락·후드 껍질, tuft=휘어진 머리 뭉치 */
   const seC={};const spw=(x,n)=>Math.sign(x)*Math.pow(Math.abs(x),n);
-  function seG(w,h,d,n=2.7,tp=0){const k='se'+[w,h,d,n,tp].join('/');if(seC[k])return seC[k];const g=new T.SphereGeometry(1,28,20),P=g.attributes.position,N=g.attributes.normal,v=new T.Vector3();
+  function seG(w,h,d,n=2.7,tp=0){const k='se'+[w,h,d,n,tp].join('/');if(seC[k])return seC[k];const mx=Math.max(w,h,d),g=new T.SphereGeometry(1,...(mx<.13?[10,8]:mx<.32?[16,11]:mx<.6?[22,15]:[28,20])),P=g.attributes.position,N=g.attributes.normal,v=new T.Vector3();
     for(let i=0;i<P.count;i++){v.fromBufferAttribute(P,i);const r=Math.pow(Math.abs(v.x)**n+Math.abs(v.y)**n+Math.abs(v.z)**n,-1/n);v.multiplyScalar(r);const t=1+tp*-v.y;P.setXYZ(i,v.x*w/2*t,v.y*h/2,v.z*d/2*t);v.set(spw(v.x,n-1)/w,spw(v.y,n-1)/h+tp*.35/h,spw(v.z,n-1)/d).normalize();N.setXYZ(i,v.x,v.y,v.z);}return seC[k]=g;}
   function se(w,h,d,m,x,y,z,par,ol=true,n=2.7,tp=0){const o=new T.Mesh(seG(w,h,d,n,tp),m);o.position.set(x,y,z);par.add(o);if(ol){const e=new T.Mesh(o.geometry,OL),k=.045;e.scale.set((w+k)/w,(h+k)/h,(d+k)/d);o.add(e);}return o;}
   const HN=2.35,surfZ=(x,y,W,H,D)=>D/2*Math.pow(Math.max(0,1-Math.abs(2*x/W)**HN-Math.abs(2*y/H)**HN),1/HN);
@@ -189,7 +189,7 @@ function getV(){if(V)return V;const T=window.THREE;if(!T)return null;const mc={}
   function tuftG(b){const k='tf'+b;if(seC[k])return seC[k];const g=new T.ConeGeometry(1,1,12,8),P=g.attributes.position;for(let i=0;i<P.count;i++){const y=P.getY(i)+.5,f=Math.pow(Math.max(0,1-y),.62)/Math.max(.001,1-y);P.setX(i,P.getX(i)*(y<1?f:1)+b*y*y);P.setZ(i,P.getZ(i)*(y<1?f:1));P.setY(i,y);}g.computeVertexNormals();return seC[k]=g;}
   function tuft(r,len,m,x,y,z,rx,rz,par,b=.5){const o=new T.Mesh(tuftG(b),m);o.position.set(x,y,z);o.rotation.set(rx,0,rz);o.scale.set(r,len,r);par.add(o);const e=new T.Mesh(o.geometry,OL);e.scale.set(1+.024/r,1+.03/len,1+.024/r);o.add(e);return o;}
   /* 머리카락 한 가닥: 뿌리는 둥글고 끝은 뾰족한 물방울 */
-  function lockG(b){const k='lk'+b;if(seC[k])return seC[k];const pt=[];for(let i=0;i<=14;i++){const y=i/14,r=y<.34?Math.sqrt(Math.max(0,1-(1-y/.34)**2)):Math.pow((1-y)/.66,.8);pt.push(new T.Vector2(Math.max(.0001,r),y));}const g=new T.LatheGeometry(pt,14),P=g.attributes.position;for(let i=0;i<P.count;i++){const y=P.getY(i);P.setX(i,P.getX(i)+b*y*y);}g.computeVertexNormals();return seC[k]=g;}
+  function lockG(b){const k='lk'+b;if(seC[k])return seC[k];const pt=[];for(let i=0;i<=11;i++){const y=i/11,r=y<.34?Math.sqrt(Math.max(0,1-(1-y/.34)**2)):Math.pow((1-y)/.66,.8);pt.push(new T.Vector2(Math.max(.0001,r),y));}const g=new T.LatheGeometry(pt,10),P=g.attributes.position;for(let i=0;i<P.count;i++){const y=P.getY(i);P.setX(i,P.getX(i)+b*y*y);}g.computeVertexNormals();return seC[k]=g;}
   function lock(r,len,m,x,y,z,rx,rz,par,b=.4,fl=.6){const o=new T.Mesh(lockG(b),m);o.position.set(x,y,z);o.rotation.set(rx,0,rz);o.scale.set(r,len,r*fl);par.add(o);const e=new T.Mesh(o.geometry,OL);e.scale.set(1+.022/r,1+.04/len,1+.022/(r*fl));e.position.y=-.02/len;o.add(e);return o;}
   /* 팔·다리·신발 공통 */
   function shoe3(p,m,sole,z=.07){se(.4,.26,.52,m,0,-.47,z,p,true,2.4);se(.43,.1,.56,sole,0,-.565,z,p,true,3.4);}

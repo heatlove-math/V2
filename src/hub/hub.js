@@ -6,7 +6,7 @@ const UNITS=[
  {t:'곱셈과 나눗셈',w:'열 배 항구',d:'한 번에 열 배! 산더미 같은 짐을 배에 똑같이 나누어 실어요.',url:'4-1-3/',key:'4-1-3',stages:13,c:'#1b7f8f'},
  {t:'평면도형의 이동',w:'거울 연못',d:'반쪽 마왕이 거울을 깨뜨렸어요. 밀고, 뒤집고, 돌려서 모양을 되찾아요.',url:'4-1-4/',key:'4-1-4',stages:11,c:'#b0428f'},
  {t:'막대그래프',w:'막대 도시',d:'자료 도둑이 숫자를 훔쳐 갔어요. 빌딩 높이를 읽고 도둑을 뒤쫓아요.',url:'4-1-5/',key:'4-1-5',stages:9,c:'#c25a2a'},
- {t:'규칙 찾기',w:'규칙 숲',d:'숲에 숨은 수와 모양의 규칙을 찾아요.',c:'#2f8a4a'}];
+ {t:'규칙 찾기',w:'규칙 숲',d:'엉클이가 숲의 순서를 뒤엉켜 놓았어요. 징검돌을 건너고 나무 문의 자물쇠를 풀어요.',url:'4-1-6/',key:'4-1-6',stages:11,c:'#2f8a4a'}];
 const Hub=(()=>{const cv=$('hubCv');let v,T,r,sc,cam,fx,P,toon,rb,emi,t=0,last=0,cur=0,shown=-1,going=0,drag=null,px=0,py=0,mx=0,my=0,I=[],camP,camL,intro=0,skyA,skyB,skyK=1,fogA,fogB,off=[0,0],balloon,ready=false;
   const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,LX=30,pos=i=>[i*LX,Math.sin(i*1.3)*2.2,-(i%2)*5];
   const SK=[{top:0x1d1060,mid:0xa060e0,bot:0x3a1f8a,disc:0xffd9f0,stars:1,cloud:.5,fog:0x7a4ac8},{top:0x2a7cf0,mid:0xd8f2ff,bot:0x7fb8f5,disc:0xfff6c8,stars:0,cloud:.9,fog:0xc4e4ff},{top:0x0f6f9a,mid:0xc8fff0,bot:0x3aa8b8,disc:0xfffbe0,stars:0,cloud:.8,fog:0xa8ecec},{top:0x7a3ac0,mid:0xffc4e4,bot:0xc070d0,disc:0xfff0f8,stars:.4,cloud:.8,fog:0xf0a8dc},{top:0x4a4fc0,mid:0xffc48a,bot:0xe88a6a,disc:0xfff0b0,stars:.2,cloud:.8,fog:0xffc49a},{top:0x1f7a6a,mid:0xe4ffc0,bot:0x5ab87a,disc:0xffffe0,stars:0,cloud:.8,fog:0xc8f0b0}];

@@ -62,7 +62,7 @@ nav{left:8px;right:8px;bottom:calc(var(--sab) + 38px)}nav button{font-size:0}nav
 <nav aria-label="단원 고르기"><ol id="rail"></ol></nav>
 <footer>만든 이 <b>SmartVibe</b></footer>
 <div id="veil"></div>
-<noscript><p style="position:fixed;inset:auto 0 0;z-index:9;background:#fff;color:#000;padding:20px;margin:0"><a href="4-1-1/">1단원 큰 수</a> · <a href="4-1-2/">2단원 각도</a> · <a href="4-1-3/">3단원 곱셈과 나눗셈</a> · <a href="4-1-4/">4단원 평면도형의 이동</a> · <a href="4-1-5/">5단원 막대그래프</a></p></noscript>
+<noscript><p style="position:fixed;inset:auto 0 0;z-index:9;background:#fff;color:#000;padding:20px;margin:0"><a href="4-1-1/">1단원 큰 수</a> · <a href="4-1-2/">2단원 각도</a> · <a href="4-1-3/">3단원 곱셈과 나눗셈</a> · <a href="4-1-4/">4단원 평면도형의 이동</a> · <a href="4-1-5/">5단원 막대그래프</a> · <a href="4-1-6/">6단원 규칙 찾기</a></p></noscript>
 <script src="lib/three.min.js"></script>
 <script>
 {
@@ -243,7 +243,7 @@ function getV(){if(V)return V;const T=window.THREE;if(!T)return null;const mc={}
   function rb(w,h,d,r,m,x,y,z,par,ol=true){const o=new T.Mesh(rgeo(w,h,d,r),m);o.position.set(x,y,z);par.add(o);if(ol){const e=new T.Mesh(o.geometry,OL);const k=.045;e.scale.set((w+k)/w,(h+k)/h,(d+k)/d);o.add(e);}return o;}
   /* 둥근 조형: se=말랑한 덩어리, shell=머리카락·후드 껍질, tuft=휘어진 머리 뭉치 */
   const seC={};const spw=(x,n)=>Math.sign(x)*Math.pow(Math.abs(x),n);
-  function seG(w,h,d,n=2.7,tp=0){const k='se'+[w,h,d,n,tp].join('/');if(seC[k])return seC[k];const g=new T.SphereGeometry(1,28,20),P=g.attributes.position,N=g.attributes.normal,v=new T.Vector3();
+  function seG(w,h,d,n=2.7,tp=0){const k='se'+[w,h,d,n,tp].join('/');if(seC[k])return seC[k];const mx=Math.max(w,h,d),g=new T.SphereGeometry(1,...(mx<.13?[10,8]:mx<.32?[16,11]:mx<.6?[22,15]:[28,20])),P=g.attributes.position,N=g.attributes.normal,v=new T.Vector3();
     for(let i=0;i<P.count;i++){v.fromBufferAttribute(P,i);const r=Math.pow(Math.abs(v.x)**n+Math.abs(v.y)**n+Math.abs(v.z)**n,-1/n);v.multiplyScalar(r);const t=1+tp*-v.y;P.setXYZ(i,v.x*w/2*t,v.y*h/2,v.z*d/2*t);v.set(spw(v.x,n-1)/w,spw(v.y,n-1)/h+tp*.35/h,spw(v.z,n-1)/d).normalize();N.setXYZ(i,v.x,v.y,v.z);}return seC[k]=g;}
   function se(w,h,d,m,x,y,z,par,ol=true,n=2.7,tp=0){const o=new T.Mesh(seG(w,h,d,n,tp),m);o.position.set(x,y,z);par.add(o);if(ol){const e=new T.Mesh(o.geometry,OL),k=.045;e.scale.set((w+k)/w,(h+k)/h,(d+k)/d);o.add(e);}return o;}
   const HN=2.35,surfZ=(x,y,W,H,D)=>D/2*Math.pow(Math.max(0,1-Math.abs(2*x/W)**HN-Math.abs(2*y/H)**HN),1/HN);
@@ -254,7 +254,7 @@ function getV(){if(V)return V;const T=window.THREE;if(!T)return null;const mc={}
   function tuftG(b){const k='tf'+b;if(seC[k])return seC[k];const g=new T.ConeGeometry(1,1,12,8),P=g.attributes.position;for(let i=0;i<P.count;i++){const y=P.getY(i)+.5,f=Math.pow(Math.max(0,1-y),.62)/Math.max(.001,1-y);P.setX(i,P.getX(i)*(y<1?f:1)+b*y*y);P.setZ(i,P.getZ(i)*(y<1?f:1));P.setY(i,y);}g.computeVertexNormals();return seC[k]=g;}
   function tuft(r,len,m,x,y,z,rx,rz,par,b=.5){const o=new T.Mesh(tuftG(b),m);o.position.set(x,y,z);o.rotation.set(rx,0,rz);o.scale.set(r,len,r);par.add(o);const e=new T.Mesh(o.geometry,OL);e.scale.set(1+.024/r,1+.03/len,1+.024/r);o.add(e);return o;}
   /* 머리카락 한 가닥: 뿌리는 둥글고 끝은 뾰족한 물방울 */
-  function lockG(b){const k='lk'+b;if(seC[k])return seC[k];const pt=[];for(let i=0;i<=14;i++){const y=i/14,r=y<.34?Math.sqrt(Math.max(0,1-(1-y/.34)**2)):Math.pow((1-y)/.66,.8);pt.push(new T.Vector2(Math.max(.0001,r),y));}const g=new T.LatheGeometry(pt,14),P=g.attributes.position;for(let i=0;i<P.count;i++){const y=P.getY(i);P.setX(i,P.getX(i)+b*y*y);}g.computeVertexNormals();return seC[k]=g;}
+  function lockG(b){const k='lk'+b;if(seC[k])return seC[k];const pt=[];for(let i=0;i<=11;i++){const y=i/11,r=y<.34?Math.sqrt(Math.max(0,1-(1-y/.34)**2)):Math.pow((1-y)/.66,.8);pt.push(new T.Vector2(Math.max(.0001,r),y));}const g=new T.LatheGeometry(pt,10),P=g.attributes.position;for(let i=0;i<P.count;i++){const y=P.getY(i);P.setX(i,P.getX(i)+b*y*y);}g.computeVertexNormals();return seC[k]=g;}
   function lock(r,len,m,x,y,z,rx,rz,par,b=.4,fl=.6){const o=new T.Mesh(lockG(b),m);o.position.set(x,y,z);o.rotation.set(rx,0,rz);o.scale.set(r,len,r*fl);par.add(o);const e=new T.Mesh(o.geometry,OL);e.scale.set(1+.022/r,1+.04/len,1+.022/(r*fl));e.position.y=-.02/len;o.add(e);return o;}
   /* 팔·다리·신발 공통 */
   function shoe3(p,m,sole,z=.07){se(.4,.26,.52,m,0,-.47,z,p,true,2.4);se(.43,.1,.56,sole,0,-.565,z,p,true,3.4);}
@@ -726,7 +726,7 @@ function guideMesh(V,kind){kind=GK[kind]||(GNAME[kind]?kind:GK.bandi);const {T,t
     [-1,1].forEach(s=>lock(.15,.42,skin,s*.46,-.1,-.02,0,-s*1.2,u.head,0,.55));
     return {g,u,b,gold,skin};}
   const wings=(u,mat,L,y=1.24)=>{u.wings=[-1,1].map(s=>{const w=new T.Group();w.position.set(s*.05,y,-.3);u.wg.add(w);L.forEach(([ww,h,x,yy,rz])=>{const m=new T.Mesh(new T.PlaneGeometry(ww,h),mat);m.position.set(s*x,yy,0);m.rotation.z=s*rz;if(s<0)m.scale.x=-1;w.add(m);});return w;});};
-  const orbit=(g,u,y,fn,n=3,r=.86)=>{const o=new T.Group();o.position.y=y;g.add(o);u.orb=o;for(let i=0;i<n;i++){const q=new T.Group(),a=i/n*6.283;q.position.set(Math.cos(a)*r,Math.sin(i*2.1)*.14,Math.sin(a)*r);q.rotation.y=-a;fn(q,i);o.add(q);}};
+  const orbit=(g,u,y,fn,n=3,r=.86)=>{r=Math.max(r,1);const o=new T.Group();o.position.y=Math.min(y,.56);g.add(o);u.orb=o;for(let i=0;i<n;i++){const q=new T.Group(),a=i/n*6.283;q.position.set(Math.cos(a)*r,Math.sin(i*2.1)*.09,Math.sin(a)*r);q.rotation.y=-a;fn(q,i);o.add(q);}};
   const coinM=()=>new T.MeshBasicMaterial({map:canvasTex(256,256,x=>{const g=x.createRadialGradient(100,90,10,128,128,128);g.addColorStop(0,'#fff3a8');g.addColorStop(1,'#ffbe2e');x.fillStyle=g;x.beginPath();x.arc(128,128,126,0,7);x.fill();x.strokeStyle='#d98c00';x.lineWidth=12;x.beginPath();x.arc(128,128,102,0,7);x.stroke();x.font='130px Jua, sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillStyle='#b06a00';x.fillText('만',128,138);}),transparent:true});
   if(kind==='rumi'){ // 보석 요정
     const {g,u,b}=fairy({hair:'wave',hairc:'mint',ec:'purple'},{a:0x8a5cf0,b:0xb58cff,c:0xff9fdc,gem:[0x8ff4ff,0x20b8ff]});u.wg=g;
@@ -831,7 +831,7 @@ const UNITS=[
  {t:'곱셈과 나눗셈',w:'열 배 항구',d:'한 번에 열 배! 산더미 같은 짐을 배에 똑같이 나누어 실어요.',url:'4-1-3/',key:'4-1-3',stages:13,c:'#1b7f8f'},
  {t:'평면도형의 이동',w:'거울 연못',d:'반쪽 마왕이 거울을 깨뜨렸어요. 밀고, 뒤집고, 돌려서 모양을 되찾아요.',url:'4-1-4/',key:'4-1-4',stages:11,c:'#b0428f'},
  {t:'막대그래프',w:'막대 도시',d:'자료 도둑이 숫자를 훔쳐 갔어요. 빌딩 높이를 읽고 도둑을 뒤쫓아요.',url:'4-1-5/',key:'4-1-5',stages:9,c:'#c25a2a'},
- {t:'규칙 찾기',w:'규칙 숲',d:'숲에 숨은 수와 모양의 규칙을 찾아요.',c:'#2f8a4a'}];
+ {t:'규칙 찾기',w:'규칙 숲',d:'엉클이가 숲의 순서를 뒤엉켜 놓았어요. 징검돌을 건너고 나무 문의 자물쇠를 풀어요.',url:'4-1-6/',key:'4-1-6',stages:11,c:'#2f8a4a'}];
 const Hub=(()=>{const cv=$('hubCv');let v,T,r,sc,cam,fx,P,toon,rb,emi,t=0,last=0,cur=0,shown=-1,going=0,drag=null,px=0,py=0,mx=0,my=0,I=[],camP,camL,intro=0,skyA,skyB,skyK=1,fogA,fogB,off=[0,0],balloon,ready=false;
   const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,LX=30,pos=i=>[i*LX,Math.sin(i*1.3)*2.2,-(i%2)*5];
   const SK=[{top:0x1d1060,mid:0xa060e0,bot:0x3a1f8a,disc:0xffd9f0,stars:1,cloud:.5,fog:0x7a4ac8},{top:0x2a7cf0,mid:0xd8f2ff,bot:0x7fb8f5,disc:0xfff6c8,stars:0,cloud:.9,fog:0xc4e4ff},{top:0x0f6f9a,mid:0xc8fff0,bot:0x3aa8b8,disc:0xfffbe0,stars:0,cloud:.8,fog:0xa8ecec},{top:0x7a3ac0,mid:0xffc4e4,bot:0xc070d0,disc:0xfff0f8,stars:.4,cloud:.8,fog:0xf0a8dc},{top:0x4a4fc0,mid:0xffc48a,bot:0xe88a6a,disc:0xfff0b0,stars:.2,cloud:.8,fog:0xffc49a},{top:0x1f7a6a,mid:0xe4ffc0,bot:0x5ab87a,disc:0xffffe0,stars:0,cloud:.8,fog:0xc8f0b0}];

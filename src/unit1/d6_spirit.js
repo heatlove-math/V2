@@ -20,7 +20,7 @@ function guideMesh(V,kind){kind=GK[kind]||(GNAME[kind]?kind:GK.bandi);const {T,t
     [-1,1].forEach(s=>lock(.15,.42,skin,s*.46,-.1,-.02,0,-s*1.2,u.head,0,.55));
     return {g,u,b,gold,skin};}
   const wings=(u,mat,L,y=1.24)=>{u.wings=[-1,1].map(s=>{const w=new T.Group();w.position.set(s*.05,y,-.3);u.wg.add(w);L.forEach(([ww,h,x,yy,rz])=>{const m=new T.Mesh(new T.PlaneGeometry(ww,h),mat);m.position.set(s*x,yy,0);m.rotation.z=s*rz;if(s<0)m.scale.x=-1;w.add(m);});return w;});};
-  const orbit=(g,u,y,fn,n=3,r=.86)=>{const o=new T.Group();o.position.y=y;g.add(o);u.orb=o;for(let i=0;i<n;i++){const q=new T.Group(),a=i/n*6.283;q.position.set(Math.cos(a)*r,Math.sin(i*2.1)*.14,Math.sin(a)*r);q.rotation.y=-a;fn(q,i);o.add(q);}};
+  const orbit=(g,u,y,fn,n=3,r=.86)=>{r=Math.max(r,1);const o=new T.Group();o.position.y=Math.min(y,.56);g.add(o);u.orb=o;for(let i=0;i<n;i++){const q=new T.Group(),a=i/n*6.283;q.position.set(Math.cos(a)*r,Math.sin(i*2.1)*.09,Math.sin(a)*r);q.rotation.y=-a;fn(q,i);o.add(q);}};
   const coinM=()=>new T.MeshBasicMaterial({map:canvasTex(256,256,x=>{const g=x.createRadialGradient(100,90,10,128,128,128);g.addColorStop(0,'#fff3a8');g.addColorStop(1,'#ffbe2e');x.fillStyle=g;x.beginPath();x.arc(128,128,126,0,7);x.fill();x.strokeStyle='#d98c00';x.lineWidth=12;x.beginPath();x.arc(128,128,102,0,7);x.stroke();x.font='130px Jua, sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillStyle='#b06a00';x.fillText('만',128,138);}),transparent:true});
   if(kind==='rumi'){ // 보석 요정
     const {g,u,b}=fairy({hair:'wave',hairc:'mint',ec:'purple'},{a:0x8a5cf0,b:0xb58cff,c:0xff9fdc,gem:[0x8ff4ff,0x20b8ff]});u.wg=g;
