@@ -9,6 +9,7 @@ MAKER='''<div class="sheet" id="maker" hidden>
   '''
 def make(H,c):
     key=c['key'];n=c['n'];tag='%s · %d단원'%(c['term'],n)
+    c=dict(c,pre_qs=rd(D+'q5.js'),pre_kit=rd(D+'kit5.js'),story=(rd(D+'story_a.js'),rd(D+'story_b.js')))
     h=unit.make(H,c)
     def R(a,b,k=1):
         nonlocal h
@@ -18,7 +19,7 @@ def make(H,c):
         assert h.count(a)==1,(a[:80],h.count(a));i=h.index(a);j=h.index(b,i+len(a));h=h[:i]+new+h[j:]
     # 이름과 열쇠
     h=h.replace('4학년 1학기 · %d단원'%n,tag);R("const UNIT_KEY='4-1-%d'"%n,"const UNIT_KEY='%s'"%key);h=h.replace('DB.mapAt%d'%n,'DB.mapAt'+key.replace('-','_'))
-    R('.asv{display:block;',rd(D+'style.css')+rd(H+'game.css')+'.asv{display:block;') if os.path.exists(H+'game.css') else None
+    R('.asv{display:block;',rd(D+'style.css')+rd(D+'game5.css')+rd(H+'game.css')+'.asv{display:block;') if os.path.exists(H+'game.css') else None
     # 꾸미기 화면
     cut('<div class="sheet" id="maker" hidden>','<div class="modal" id="achModal"',MAKER)
     # 캐릭터 정보는 학년마다 따로: look5

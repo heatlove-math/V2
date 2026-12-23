@@ -1,5 +1,5 @@
 /* ================= 자연수의 혼합 계산: 식을 다루는 엔진과 문제 ================= */
-const isN=x=>typeof x==='number',ap=(a,o,b)=>o==='+'?a+b:o==='−'?a-b:o==='×'?a*b:a/b,pr=o=>o==='×'||o==='÷'?2:1,isO=x=>x==='+'||x==='−'||x==='×'||x==='÷';
+const ap=(a,o,b)=>o==='+'?a+b:o==='−'?a-b:o==='×'?a*b:a/b,pr=o=>o==='×'||o==='÷'?2:1;
 const tok=s=>s.replace(/-/g,'−').match(/\d+|[()+−×÷]/g).map(x=>/\d/.test(x)?+x:x),str=t=>t.map((x,i)=>isO(x)?` ${x} `:x).join('');
 /* 지금 계산해도 되는 기호의 자리 */
 function ready(t){const R=[];for(let i=1;i<t.length-1;i++)if(isO(t[i])&&isN(t[i-1])&&isN(t[i+1])){const l=t[i-2],r=t[i+2];if((isO(l)?pr(l):0)>=pr(t[i])||(isO(r)?pr(r):0)>pr(t[i]))continue;R.push(i);}return R;}
@@ -50,5 +50,4 @@ const QG={
   fix(D){const F=mkFix(D>1?['all','allp','as2']:D?['asm','asmp','asdp']:['as','asp','asm'],D);if(!F)return QG.first(D);const o=[...F.L.map((_,i)=>'①②③④'[i]+'번 줄'),'모두 맞아요'];return {type:'틀린 곳 찾기',text:fixH(F)+'<small>처음으로 틀린 줄은?</small>',opts:o,ans:F.b?F.b-1:o.length-1,hint:'한 줄씩, <b>먼저 계산할 곳</b>이 맞는지 살펴봐요.',why:()=>F.why,F};}};
 const QALL=['as','md','asm','asd','all','first','word','fix'];
 const DIFF=[{n:'쉬움',d:'짧은 식'},{n:'보통',d:'×, ÷와 괄호'},{n:'어려움',d:'네 가지가 섞인 긴 식'}];
-/* 한 줄에 들어가는 글자 크기 */
-const fitX=(t,ow,mx)=>Math.min(mx,Math.min(innerWidth*.85,420)/t.reduce((a,x)=>a+(isN(x)?String(x).length*.64:isO(x)?ow:.42),0)).toFixed(1);
+const SCN5={bus:'정류장에 선 버스에서 사람들이 내리고 타는 장면',choco:'초콜릿 20개를 동생과 친구에게 나누어 주는 장면',snack:'과자 상자 네 개와 친구 세 명',note:'공책 48권과 여섯 명씩 두 모둠',candy:'낱개 사탕 5개와 네 개씩 든 사탕 봉지 3개',candy2:'빨간 사탕 5개와 파란 사탕 4개가 든 상자 3개',marble:'구슬 20개와 네 명이 나눈 구슬 12개',podium:'계산 순서 시상대'};

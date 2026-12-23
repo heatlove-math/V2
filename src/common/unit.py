@@ -19,7 +19,7 @@ def make(H,c):
     R('b_screens.html','#adv{background:#f0c4e0}','#adv{background:%s}'%c['advBg'])
     R('b_screens.html','.asv{display:block;',open(C+'../unit3/style.css',encoding='utf-8').read().split('/*3단원만*/')[0]+rc('style.css')+rd('style.css')+'.asv{display:block;')
     R('j_man.html','1차시 · 각의 크기 비교</h2>','개념 탐구</h2>')
-    R('d_core.js',base.rd(base.U+'ang.js'),rc('q_core.js')+rd('qs.js'))
+    R('d_core.js',base.rd(base.U+'ang.js'),rc('q_core.js')+c.get('pre_qs','')+rd('qs.js'))
     R('d_core.js',"const UNIT_KEY='4-1-2'","const UNIT_KEY='4-1-%d'"%n)
     R('d_core.js',"v==='clock'?'tower':","v==='%s'?'tower':"%c['endless'])
     g=S['d5_gfx.js'];g=re.sub(r"    lobby:\{.*?\n","    lobby:"+c['lobbySky']+",\n",g,1);g=re.sub(r"    map:\{.*?\n","    map:"+c['mapSky']+",\n",g,1);S['d5_gfx.js']=g
@@ -65,4 +65,4 @@ def make(H,c):
         for w in ['각도 왕국','삐딱','시계탑','구름 활공']:
             for m in re.finditer(w,S[f]):print('  남은 2단원 말:',n,f,S[f][max(0,m.start()-40):m.start()+40].replace('\n',' '))
     tg=base.tg;TG=''.join(tg(g[0],g[1],*g[2:]) for g in G)
-    return ''.join(S[f] for f in 'a_head.html b_screens.html c_games.html j_man.html k_fish.html k_bell.html n_title.html'.split())+TG+S['d_core.js']+S['d5_gfx.js']+open(C+'../unit3/kit.js',encoding='utf-8').read()+rd('kit.js')+S['d7_orbit.js']+S['d6_spirit.js']+S['d8_icons.js']+S['l_guide.js']+S['l2_hero.js']+S['e_app.js']+rc('man_core.js')+(rd('scene.js') if os.path.exists(H+'scene.js') else '')+rd('man.js')+S['m_admin.js']+base.rd(base.U+'turn.js')+''.join(rd(f) for f in c['files'])+rd('intro.js')+S['n_title.js']+S['i_route.js']
+    return ''.join(S[f] for f in 'a_head.html b_screens.html c_games.html j_man.html k_fish.html k_bell.html n_title.html'.split())+TG+S['d_core.js']+S['d5_gfx.js']+open(C+'../unit3/kit.js',encoding='utf-8').read()+c.get('pre_kit','')+rd('kit.js')+S['d7_orbit.js']+S['d6_spirit.js']+S['d8_icons.js']+S['l_guide.js']+S['l2_hero.js']+S['e_app.js']+rc('man_core.js')+(c['story'][0]+rd('scene.js')+c['story'][1] if 'story' in c else '')+rd('man.js')+S['m_admin.js']+base.rd(base.U+'turn.js')+''.join(rd(f) for f in c['files'])+rd('intro.js')+S['n_title.js']+S['i_route.js']
