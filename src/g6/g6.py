@@ -18,13 +18,21 @@ def rd(p):
             ("0x3a2540})","0x0a1236})"),("v.bas(0x3a2540)","v.bas(0x0a1236)"),("g.rotation.z=((i*37)%7-3)*.012;",""),("v.toon(on?0xe8323f:0x8a90ac)","on?v.emi(0xffc93a,0xffb020,.6):v.toon(0x6a78a8)"),
             ("q.strokeStyle='#e0243f';","q.strokeStyle='#ffd23f';"),("q.fillStyle='#e0243f';q.font='68px Jua'","q.fillStyle='#ffd23f';q.font='68px Jua'"),("q.fillText('해결',0,4)","q.fillText('성공',0,4)"),
             ("sc.background=new T.Color(0x14123a);sc.fog=new T.Fog(0x2a2050,30,90);","sc.background=new T.Color(0x070d2c);sc.fog=new T.Fog(0x142458,30,90);"),("lp.color.set(0xffc880)","lp.color.set(0x9fdcff)"),
+            ("['cloth','옷'],","['gear','장비'],['cloth','옷'],"),("SH={o:OUT5,","SH={...Object.fromEntries(GR6.map(s=>[s.q,s.o])),o:OUT5,"),("const FRM={","const FRM={he:'head',ar:'body',lg:'body',sh:'body',wp:'body',bk:'body',"),("else l[q]=x;if(q==='k')","else wear6(l,q,x);if(q==='k')"),("    l[q]=x;if(q==='hu')","    wear6(l,q,x);if(q==='hu')"),
+            ("cloth:()=>`","gear:gearHTML,cloth:()=>`"),("$('mkDel').textContent='지우기';wallet();","$('mkDel').textContent='지우기';el.dataset.cat=cat;wallet();"),("  const applied=()=>",'''  let gs='he';const gearHTML=()=>{const L=me().look5,s=GR6.find(o=>o.q===gs),n=GR6.filter(o=>L[o.q]!=='none').length;return `<div class="gs6">${GR6.map(o=>`<button data-gs="${o.q}" class="${L[o.q]!=='none'?'on':''}" aria-pressed="${o.q===gs}">${GI6[o.q]}<b>${o.n}</b></button>`).join('')}</div><p class="gn6">장착한 장비 <b>${n}/6</b> <span>임무를 하나씩 마치면 새 장비를 받아요!</span></p>${chip(gs,s.o,L[gs])}`;};\n  const applied=()=>'''),
+            ("`<span class=\"pr\">${STAR(14)}${o.p}</span>`","(Gear6.from(q,id)?`<span class=\"pr gt\">「${Gear6.from(q,id).t}」 완료</span>`:`<span class=\"pr\">${STAR(14)}${o.p}</span>`)"),
+            ("{const b=e.target.closest('[data-q]');if(!b)return;const p=me(),q=b.dataset.q,l=p.look5;","{const z=e.target.closest('[data-gs]');if(z){gs=z.dataset.gs;Lobby.focus(gs==='he'?'hat':gs==='bk'?'acc':'gear');draw();return;}const b=e.target.closest('[data-q]');if(!b)return;const p=me(),q=b.dataset.q,l=p.look5;"),
+            ("if(!own(q,it)){if(p.stars<it.p)","if(!own(q,it)){const fr=Gear6.from(q,x);if(fr){toastAll(`「${fr.t}」를 마치면 받아요!`);beep(200,.15,'sawtooth',.05);return;}if(p.stars<it.p)"),
+            ("L.mask=ri(0,3)?'none':ow('mask',MK5);","L.mask=ri(0,3)?'none':ow('mask',MK5);GR6.forEach(s=>wear6(L,s.q,ow(s.q,s.o)));"),
+            ("acc:[2.3,1.7],","acc:[2.3,1.7],gear:[1.95,2.5],"),
             ("q.fillStyle=on?'#ffc21a':'#1b1d4018';q.fill();q.lineWidth=2.5;q.strokeStyle=on?'#9c6a00':'#1b1d4044'","q.fillStyle=on?'#ffd23f':'#ffffff1c';q.fill();q.lineWidth=2.5;q.strokeStyle=on?'#fff3b8':'#ffffff66'")]:
             assert a in s,a;s=s.replace(a,b)
     if p.endswith('g5/style.css'):s+=raw(D+'style.css')
     if p.endswith('g5/adapt.js'):
         # 옷장과 등장인물은 norm5 보다 먼저 바뀌어 있어야 한다
-        a='function G5(V,T){';assert s.count(a)==1;s=s.replace(a,raw(D+'cast.js')+a)
-        for a,b in [("pk(OUT5,l.o,'trench')","pk(OUT5,l.o,'mechC')"),("o==='trench'?'fedora':'none'","'none'"),("o:l.o||'trench'","o:l.o||'mechC'"),("look:look||{}}),c)","look:look||c.look||{}}),c)"),("V.bot=(k='det')","V.bot=(k='nav')")]:
+        a='function G5(V,T){';assert s.count(a)==1;s=s.replace(a,raw(D+'cast.js')+a);s=s.replace('function norm5(','/*N6*/function norm5(')
+        for a,b in [("pk(OUT5,l.o,'trench')","pk(OUT5,l.o,'suit')"),("o==='trench'?'fedora':'none'","'none'"),("o:l.o||'trench'","o:l.o||'suit'"),("look:look||{}}),c)","look:look||c.look||{}}),c)"),("V.bot=(k='det')","V.bot=(k='nav')"),
+            ("f:pk(FC5,l.f,'calm')};}","f:pk(FC5,l.f,'calm'),...Object.fromEntries(GR6.map(s=>[s.q,pk(s.o,l[s.q],'none')]))};}"),("'mask','f'].map(q=>l[q])","'mask','f','he','ar','lg','sh','wp','bk'].map(q=>l[q])"),("mask:L.mask,color:L.color}","mask:L.mask,color:L.color,gear:gear6(L)}"),("return mk(L,{hair","return mk({...L,hands:[L.sh!=='none'?'fist':'rest',L.wp!=='none'?'grip':'rest']},{hair")]:
             assert s.count(a)==1,a;s=s.replace(a,b)
     if p.endswith('g5/kit5.js'):s+='\n'+raw(D+'kit6.js')
     return s
@@ -40,6 +48,12 @@ def make(H,c):
         q=h.count(a);assert q==k or(k==0 and q>0),(a[:100],q);h=h.replace(a,b)
     # 6학년 캐릭터는 따로 저장한다
     h=h.replace('look5','look6');R("'5'+q+x","'6'+q+x",0)
+    # 임무를 마치면 장비를 받아 바로 장착한다
+    R("p.ach=p.ach||{};const r=PR[pid]||{},s=p.stats||{};A.forEach","p.ach=p.ach||{};const r=PR[pid]||{},s=p.stats||{};{const n=Gear6.grant(p,r);n.forEach(([g,t])=>q.push([['gear',t,'','','',0,g.q],p,pids.length>1]));if(n.length)Lobby.rebuild();}A.forEach")
+    R("d.innerHTML=`${medal(a,true,54)}<div>","d.innerHTML=a[0]==='gear'?`<i class=\"gi6\">${GI6[a[6]]}</i><div><small>새 장비 획득!${multi?' · '+esc(p.name):''}</small><b>${a[1]}</b><span>장착 완료! 꾸미기에서 바꿔요</span></div>`:`${medal(a,true,54)}<div>")
+    R("p.owned=['none','explorer','beanie'];","p.owned=['none','explorer','beanie'];GR6.forEach(s=>p.look6[s.q]='none');")
+    R("$('goAch').onclick=","DB.list.forEach(p=>Gear6.grant(p,PR[p.id]));save();\n$('goAch').onclick=")
+    R("x.fillText('5',128,144)","x.fillText('6',128,144)")
     R('<span style="--i:3">탐</span><span style="--i:4">정</span><span style="--i:5">단</span>','<span style="--i:3">우</span><span style="--i:4">주</span><span style="--i:5">함</span><span style="--i:6">대</span>')
     h=re.sub(r"const GNAME=\{[^\n]*\n","const GNAME={tori:'미르',mau:'마우',hoya:'마루',bot:'오비',grim:'해적왕 네로'};\n",h,1);h=re.sub(r"const GTAG=\{[^\n]*\n","const GTAG={tori:'함장',mau:'해커',hoya:'조종사',bot:'항해 로봇',grim:'우주 해적'};\n",h,1)
     h=re.sub(r"const RANK=\[\[0,.*?\]\];","const RANK=[[0,'훈련생'],[10,'새내기 조종사'],[25,'정식 조종사'],[45,'에이스 조종사'],[70,'함장'],[100,'전설의 함장']];",h,1)
