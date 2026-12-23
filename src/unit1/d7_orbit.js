@@ -30,4 +30,6 @@ const Orbit=(()=>{const CF={mcv:{one:'orbit',pan:1,yaw:9,zoom:[.5,1.8],el:[7,84]
   addEventListener('wheel',e=>{const cv=cvOf(e);if(!cv)return;e.preventDefault();const o=get(cv.id);if(e.shiftKey)o.ty+=(e.deltaY||e.deltaX)*.002;else o.tz*=Math.exp(-clamp(e.deltaY,-120,120)*.0012);lim(o);},{capture:true,passive:false});
   addEventListener('hashchange',()=>{act=null;pts.clear();Object.values(S).forEach(o=>{if(o.id!=='mcv'){o.ty=o.yaw=o.tp=o.pit=0;o.tz=o.zoom=1;}});setTimeout(ui,120);});
   const side=()=>act&&act.one&&act.ax===1&&act.o.c.one==='map';
-  return {begin,side,state:get,yaw:id=>S[id]?S[id].yaw:0};})();
+  /* 끌어서 달리는 게임은 시점을 고정한다 (이동과 시점 돌리기가 겹치지 않게) */
+  const fix=id=>{delete CF[id];delete S[id];};
+  return {begin,side,fix,state:get,yaw:id=>S[id]?S[id].yaw:0};})();
