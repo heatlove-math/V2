@@ -2,7 +2,7 @@
 Gfx.ENV.stone=Object.assign({},WOOD_ENV);
 const Stone=makeTurn((()=>{const GX=2.5,GZ=2.9,STP=5;let rows=[],Q=null,phase='idle',step=0,rn=0,cam=0,endless=false,hp=3,cnt=0,wd=[],water,errs=0;
   const pz=r=>-r*GZ;
-  function gen(X){const D=endless?(cnt<10?0:cnt<30?1:2):X.D;const s=mkSeq(D,STP+3);return s;}
+  function gen(X){const D=endless?Ramp.D(cnt,10,30):X.D;const s=mkSeq(D,STP+3);return s;}
   function addRow(X,r,val,c){const {v}=X,o=[];if(c===1){const g=Wood.stone(X,val,0xffe9a0,2.4);g.position.set(0,.1,pz(r));X.scene.add(g);o.push(g);return rows.push({r,g:o,a:0,solo:1});}
     const W=shufA([val+Q.k,val-Q.k,val+10,val+1,val-1,val+5].filter(x=>x>0&&x!==val)),L=shufA([val,...[...new Set(W)].slice(0,2)]);L.forEach((n,i)=>{const g=Wood.stone(X,n,[0xf2ead8,0xe6f0da,0xf6e2d0][(r+i)%3],1.95);g.position.set((i-1)*GX,.1,pz(r));g.scale.setScalar(.01);X.scene.add(g);o.push(g);});rows.push({r,g:o,a:L.indexOf(val),val,t:X.t});}
   function panel(X){const el=X.E('Ask');el.hidden=false;const L=Q.L.slice(0,3+step);el.innerHTML=`${seqH([...L.slice(Math.max(...L)>999?-3:-4),0],Math.min(Math.max(...L)>999?3:4,L.length))}<div class="ttl" style="font-size:16px">다음 수의 돌을 눌러요</div>`;}

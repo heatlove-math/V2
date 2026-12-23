@@ -97,7 +97,7 @@ $('goAdv').onclick=()=>location.hash=got('story')||DB.teacher?'adv':'intro';$('g
 const Maker=(()=>{let cat='body',delAsk=false;const el=$('maker'),CATS=[['body','모습'],['face','얼굴'],['hair','머리'],['cloth','옷'],['hat','모자'],['glass','안경'],['acc','장신구']],hx=c=>'#'+c.toString(16).padStart(6,'0');
   function open(f){el.hidden=false;$('lbtm').hidden=true;document.querySelector('#lobby .logo').hidden=true;$('lobby').classList.add('mk');Lobby.lift(true);Lobby.focus(cat);draw();if(f){const n=$('nameIn');n.focus();n.select();}}
   function close(){el.hidden=true;$('lbtm').hidden=false;$('lobby').classList.remove('mk');document.querySelector('#lobby .logo').hidden=false;Lobby.lift(false);save();Lobby.head();Lobby.rebuild();}
-  const own=(q,x)=>!x.p||me().owned.includes('5'+q+x.id),SH={o:OUT5,hat:HAT5,glass:GLS5,acc:ACC5,mask:MK5};
+  const own=(q,x)=>DB.teacher||!x.p||me().owned.includes('5'+q+x.id),SH={o:OUT5,hat:HAT5,glass:GLS5,acc:ACC5,mask:MK5};
   /* 조각마다 '지금 내 캐릭터에 씌워 본 모습'을 그린다. 한 번에 하나씩 천천히 그려 화면이 멈추지 않게 한다 */
   const FRM={hu:'body',o:'body',acc:'top',jaw:'near',eye:'near',f:'near',glass:'near',mask:'near'},old={};let job=0;
   const tryOn=(q,x)=>{const l=Object.assign({},me().look5);if(q==='hu'){x=+x;l.hu=x;l.hair=x?'comma':'own';l.eye=x?'clear':Hero5.AN[l.k].es||'clear';}else l[q]=x;if(q==='k'){l.eye=Hero5.AN[x].es||'clear';l.hair='own';}if(q!=='mask'&&['jaw','f','eye'].includes(q))l.mask='none';if(['eye','f'].includes(q))l.glass='none';if(q==='hair')l.hat='none';return l;};

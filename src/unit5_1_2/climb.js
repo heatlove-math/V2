@@ -2,7 +2,7 @@
 Gfx.ENV.climb=Object.assign({},Gfx.ENV.hq,{hemi:[0xfff4e4,0x6a5a98,.95],sunI:.6,sun:[-6,10,10],fog:[0x2a1c48,20,44]});
 const CZ=[{n:'톱니 방',w:0x7a4a5e,g:0xc98a3a,g2:0x9a6ab0,p:0xb8743a,f:0x3a2038},{n:'종탑 창고',w:0x2f6a7a,g:0x5fd0c0,g2:0xe0a83a,p:0x3a8a98,f:0x0f3a48},{n:'수정 태엽',w:0x4a5fc0,g:0x9fe4ff,g2:0xd8a0ff,p:0x5a7ae0,f:0x20287a},{n:'불꽃 보일러',w:0x8a2a30,g:0xff8a3a,g2:0x5a2a3a,p:0xb8402f,f:0x4a0e18},{n:'구름 전망대',w:0x8fc4f0,g:0xffffff,g2:0xffc4dc,p:0x6aa4e8,f:0x9fd0f8},{n:'별의 시계',w:0x1c1850,g:0xffd23f,g2:0x7a5cff,p:0x4a3ac0,f:0x0a0830}];
 const Climb=makeTurn((()=>{const FH=3.1,PX=[-3.05,0,3.05];let F=[],base,p={x:0,y:0,vx:0,vy:0,g:1,dj:0,face:1},phase='idle',R=null,cur=0,safe=null,ctl,endless=false,hp=3,cnt=0,inv=0,dec=[],cy=1.5,rise=-7,ris,M={},zn=0,ZA=null,zk=1,ban,errs=0,bell,coins=0,goal=6,rt=0,stars=[];
-  const DX=X=>endless?(cnt<10?0:cnt<25?1:2):X.D;
+  const DX=X=>endless?Ramp.D(cnt,10,25):X.D;
   function rule(D){const t=D===0?(ri(0,2)?'b':'y'):ri(0,1)?'b':'y',n=t==='b'?ri(D?4:2,D>1?13:9):pkN(D>1?[36,48,60,42]:D?[18,20,24,30]:[12,16,18]);return {t,n,ok:x=>t==='b'?x%n===0:n%x===0,s:`${n}의 ${t==='b'?'배수':'약수'}`};}
   const why=x=>R.t==='b'?`${x} ÷ ${R.n}, 나누어떨어지지 않아요. ${jo(x,'은','는')} ${R.n}의 배수가 아니에요.`:`${R.n} ÷ ${x}, 나누어떨어지지 않아요. ${jo(x,'은','는')} ${R.n}의 약수가 아니에요.`;
   let lastN=0;const good=()=>{let x,g=0;do{x=R.t==='b'?R.n*ri(2,R.n>9?8:9):pkN(dv(R.n).filter(q=>q>1));}while(x===lastN&&g++<8);return lastN=x;},bad=()=>{for(;;){const x=R.t==='b'?R.n*ri(2,8)+pkN([1,-1,2,-2,3]):ri(3,R.n-1);if(x>1&&!R.ok(x))return x;}};

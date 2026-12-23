@@ -1407,6 +1407,11 @@ function props(V){const {T,toon,emi,bas,rb}=V,P={};const g0={};const geo=(k,f)=>
   P.mush=(par,x,z,s=1,c=0xff5f7a,y=0)=>{const g=new T.Group();const st=new T.Mesh(geo('ms',()=>new T.CylinderGeometry(.16,.22,.5,10)),toon(0xfff2dc));st.position.y=.25;g.add(st);const cp=new T.Mesh(geo('mc',()=>new T.SphereGeometry(.5,16,8,0,6.3,0,Math.PI/2)),toon(c));cp.position.y=.42;g.add(cp);for(let i=0;i<5;i++){const a=i*1.26,d=new T.Mesh(geo('pt',()=>0),toon(0xffffff));d.position.set(Math.cos(a)*.36,.72,Math.sin(a)*.36);g.add(d);}g.position.set(x,y,z);g.scale.setScalar(s);par.add(g);return g;};
   geo('pt',()=>new T.SphereGeometry(.075,8,6));
   return P;}
+/* ================= 무한 시리즈 난이도: 쉬운 문제에서 시작해 조금씩 어려워진다 =================
+   Ramp.D(푼 개수, 보통이 되는 때, 어려움이 되는 때) → 0·1·2. 경계에서는 어려운 문제가 섞여 나오는 비율이 차츰 늘어난다 */
+const Ramp={f:0,lv:0,el:null,host(h,top){/* 아래쪽에 문제판이 있는 게임은 위쪽에 */this.f=0;this.lv=0;if(this.el)this.el.remove();this.el=null;if(!h)return;const e=this.el=document.createElement('div');e.style.cssText='position:absolute;left:calc(var(--sal,0px) + 10px);bottom:calc(var(--sab,0px) + 10px);z-index:4;pointer-events:none;font-family:Jua,sans-serif;font-size:14px;line-height:1;color:#fff;background:#14174acc;border-radius:999px;padding:7px 12px;white-space:nowrap';if(top){e.style.bottom='auto';e.style.top=`calc(var(--sat,0px) + ${top}px)`;}h.appendChild(e);this.draw();},
+  draw(up){const e=this.el;if(!e)return;e.innerHTML=(up?'문제가 어려워져요! ':'난이도 ')+[0,1,2,3,4].map(i=>`<i style="display:inline-block;width:10px;height:10px;border-radius:50%;margin-left:4px;background:${i<=this.lv?['#7be0a0','#b9f28c','#ffd23f','#ff9a4a','#ff5f6d'][this.lv]:'#ffffff38'}"></i>`).join('');if(up){e.animate([{transform:'scale(1)'},{transform:'scale(1.18)'},{transform:'scale(1)'}],{duration:500});clearTimeout(this.t);this.t=setTimeout(()=>this.draw(),2600);}},
+  D(c,a,b){const k=(x,y)=>Math.max(0,Math.min(1,(c-x)/Math.max(.01,y-x))),f=k(a*.5,a*1.4)+k(b*.75,b*1.25),l=Math.round(f*2);this.f=f;if(this.el&&l>this.lv){this.lv=l;this.draw(1);chord([523,659,784],.1,'triangle',.05,60);}const h=Math.sin(c*12.9898+4.1)*43758.5453,q=h-Math.floor(h);return Math.min(2,Math.floor(f)+(q<f%1?1:0));}};
 /* ================= 안내 친구들 (12지신이 아닌, 동굴에 사는 새 캐릭터) ================= */
 /* ================= 묶어 그리기: 움직이지 않는 조각들을 재질별로 합쳐 태블릿에서도 가볍게 ================= */
 const Bake=(()=>{
@@ -1783,7 +1788,7 @@ const Maker=(()=>{let tab='zodiac',delAsk=false;const FOC={zodiac:'full',face:'f
   function draw(){const p=me(),L0=p.look,isZ=L0.zodiac&&L0.zodiac!=='none',L=L0;delAsk=false;$('mkDel').textContent='지우기';wallet();$('nameIn').value=p.name;
     $('profs').innerHTML=DB.list.map(q=>`<button class="prof${q.id===p.id?' on':''}" data-p="${q.id}"><img src="${thumbOf(q)}" alt="">${esc(q.name)}</button>`).join('')+(DB.list.length<8?'<button class="prof add" data-new aria-label="새 캐릭터 만들기">+<small>새 친구</small></button>':'');
     $('ctabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===tab));let h='';
-    const buy=(k,x)=>p.owned.includes(x.id)?'':x.secret?'<span class="price">비밀</span>':`<span class="price">${STAR(12)}${x.p}</span>`;
+    const buy=(k,x)=>DB.teacher||p.owned.includes(x.id)?'':x.secret?'<span class="price">비밀</span>':`<span class="price">${STAR(12)}${x.p}</span>`;
     const nl=normLook({...L0,zodiac:'none'}),lz=isZ?L0.zodiac:(L0.lastZ||'tiger');$('kinds').querySelectorAll('button').forEach(b=>{const m=b.dataset.m==='man';b.setAttribute('aria-pressed',m!==!!isZ);b.querySelector('img').src=Thumb.get(m?nl:{...L0,zodiac:lz},'head');});$('ctabs').querySelector('[data-t=zodiac]').textContent=isZ?'친구':'추천';
     const zNote='';const ZT=(x,f='head')=>Thumb.get({...L0,...x},f);
     if(isZ&&tab!=='zodiac'){const zn=byId(ZLIST,L0.zodiac).n;
@@ -1808,7 +1813,7 @@ const Maker=(()=>{let tab='zodiac',delAsk=false;const FOC={zodiac:'full',face:'f
   $('copts').addEventListener('click',e=>{const q=e.target.closest('[data-pre],[data-rnd]');if(!q)return;const l=me().look,R=a=>a[ri(0,a.length-1)].id;
     Object.assign(l,q.dataset.pre!==undefined?PRE[+q.dataset.pre].l:{skin:R(SKINS),hair:R(HAIRS.filter(h=>h.id!=='none')),hairc:R(HAIRC),eyes:R(EYES),mouth:R(MOUTHS),ec:R(ECOL),shirt:R(CLOTH.slice(0,11)),pants:R(CLOTH.slice(8)),hat:['none','none','none','cap','beanie','explorer'][ri(0,5)],outfit:'basic'});applied();});
   $('copts').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;const p=me(),k=b.dataset.k,val=b.dataset.v;
-    const SK2={zoutfit:'outfit',zhat:'hat',zglasses:'glasses',zacc:'acc'}[k]||k;if(SHOP[SK2]&&!p.owned.includes(val)){const it=SHOP[SK2].find(x=>x.id===val);if(it.secret){toastAll('모든 단계 별 3개를 모으면 열려요');beep(200,.15,'sawtooth',.05);return;}if(p.stars<it.p){toastAll(`별이 ${it.p-p.stars}개 더 필요해요`);beep(200,.15,'sawtooth',.05);return;}p.stars-=it.p;p.owned.push(val);stat(p,'buys');chord([784,988,1319]);toastAll(`${it.n} 구입!`);setTimeout(()=>Ach.check([p.id]),600);}
+    const SK2={zoutfit:'outfit',zhat:'hat',zglasses:'glasses',zacc:'acc'}[k]||k;if(SHOP[SK2]&&!DB.teacher&&!p.owned.includes(val)){const it=SHOP[SK2].find(x=>x.id===val);if(it.secret){toastAll('모든 단계 별 3개를 모으면 열려요');beep(200,.15,'sawtooth',.05);return;}if(p.stars<it.p){toastAll(`별이 ${it.p-p.stars}개 더 필요해요`);beep(200,.15,'sawtooth',.05);return;}p.stars-=it.p;p.owned.push(val);stat(p,'buys');chord([784,988,1319]);toastAll(`${it.n} 구입!`);setTimeout(()=>Ach.check([p.id]),600);}
     p.look[k]=val;save();Lobby.rebuild();Lobby.jump();beep(700,.06,'triangle',.05);draw();Lobby.head();});
   $('profs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;let fresh=false;if(b.dataset.new!==undefined){const p=newProfile();DB.active=p.id;tab='zodiac';Lobby.focus('full');fresh=true;}else DB.active=b.dataset.p;save();Lobby.rebuild();Lobby.head();draw();if(fresh){const n=$('nameIn');n.focus();n.select();toastAll('이름을 지어 주세요!');}});
   $('mkDel').onclick=()=>{if(DB.list.length<2){toastAll('캐릭터가 하나는 있어야 해요');return;}if(!delAsk){delAsk=true;$('mkDel').textContent='정말 지울까요?';return;}const id=me().id;DB.list=DB.list.filter(p=>p.id!==id);delete PR[id];DB.active=DB.list[0].id;save();Lobby.rebuild();Lobby.head();draw();};
@@ -1848,7 +1853,7 @@ $('goAch').onclick=()=>Ach.open();$('achClose').onclick=()=>{$('achModal').hidde
 function syncToggles(){$('togTeacher').setAttribute('aria-pressed',!!DB.teacher);$('togMusic').setAttribute('aria-pressed',!!DB.music);$('togSfx').setAttribute('aria-pressed',!!DB.sfx);}
 $('setBtn').onclick=()=>{syncToggles();$('resetAsk').hidden=true;$('admAsk').hidden=true;$('setModal').hidden=false;};$('setClose').onclick=()=>{$('setModal').hidden=true;};
 $('togTeacher').onclick=()=>{if(DB.teacher){DB.teacher=false;save();syncToggles();Admin.sync();toastAll('관리자 모드를 껐어요');return;}$('admAsk').hidden=false;$('admPin').value='';$('admPin').focus();};
-$('admOk').onclick=()=>{if($('admPin').value.trim()===ADMIN_PIN){DB.teacher=true;save();syncToggles();$('admAsk').hidden=true;Admin.sync();toastAll('관리자 모드 켜짐 · 모든 단계가 열렸어요');}else{$('admPin').value='';toastAll('비밀번호가 달라요');}};
+$('admOk').onclick=()=>{if($('admPin').value.trim()===ADMIN_PIN){DB.teacher=true;save();syncToggles();$('admAsk').hidden=true;Admin.sync();toastAll('관리자 모드 켜짐 · 모든 단계와 의상이 열렸어요');}else{$('admPin').value='';toastAll('비밀번호가 달라요');}};
 $('admPin').addEventListener('keydown',e=>{if(e.key==='Enter')$('admOk').click();});$('togMusic').onclick=()=>{DB.music=!DB.music;save();syncToggles();Music.sync();};$('togSfx').onclick=()=>{DB.sfx=!DB.sfx;save();syncToggles();};
 $('resetBtn').onclick=()=>{$('resetAsk').hidden=false;};$('resetYes').onclick=()=>{const p=me();p.stars=0;p.gems=0;p.owned=['none','explorer','beanie'];if(!p.owned.includes(p.look.hat))p.look.hat='explorer';delete PR[p.id];p.daily='';save();wallet();Lobby.rebuild();$('resetAsk').hidden=true;$('setModal').hidden=true;toastAll('기록을 지웠어요');};
 
@@ -2476,11 +2481,11 @@ const Tower=(()=>{
     if(boss){const k=['bbidak','dwijuk','half','thief'][(n/5-1)%4];const vl=v.villain(k);vl.scale.setScalar(.75);vl.position.y=.15;vl.rotation.y=Math.atan2(-p.x,-p.z)+Math.PI;g.add(vl);g.userData.vl=vl;}
     scene.add(g);plats[n]=g;}
   function ensure(n){for(let k=Math.max(0,n-3);k<=n+6;k++)if(!plats[k])makePlat(k);}
-  function begin(){if(!ready&&!build())return;plats.forEach(p=>p&&scene.remove(p));plats=[];if(ch)scene.remove(ch);ch=v.character(me().look);ch.scale.setScalar(.8);scene.add(ch);
+  function begin(){if(!ready&&!build())return;Ramp.host($('tower'),132);plats.forEach(p=>p&&scene.remove(p));plats=[];if(ch)scene.remove(ch);ch=v.character(me().look);ch.scale.setScalar(.8);scene.add(ch);
     if(zs)Zones.clear(zs);G={ca:null,floor:1,hp:3,over:false,miss:[],solved:0,need:3,time:0,tmax:0,q:null,lock:false,jump:null,bestOld:(me().stats&&me().stats.towerBest)||0,total:0};ensure(1);placeCh(0);camY=fpos(1).y+2;
     $('tov').hidden=true;startFloor(true);last=performance.now();cancelAnimationFrame(raf);loop();Music.play();}
   function placeCh(n){const p=fpos(n);ch.position.set(p.x,p.y+.15,p.z);ch.rotation.y=Math.atan2(p.x,p.z);}
-  function diff(){return G.floor<4?0:G.floor<10?1:2;}
+  function diff(){return Ramp.D(G.floor-1,4,11);}
   function startFloor(first){const n=G.floor,boss=n%5===0;G.need=boss?5:3;G.solved=0;G.tmax=Math.max(14,(boss?44:32)-n*0.8);G.time=G.tmax;ensure(n);zoneAt(true);
     if(first){placeCh(n-1);jumpTo(n,()=>{big(`${n}층`,boss?'보스 층! 5문제':'3문제를 풀어요');nextQ();});}else nextQ();hud();}
   function hud(){$('tFloor').textContent=`${G.floor}층`;$('tDots').innerHTML=Array.from({length:G.need},(_,k)=>`<i class="${k<G.solved?'on':''}"></i>`).join('');$('tHearts').innerHTML=[0,1,2].map(k=>HEART(k<G.hp)).join('');
@@ -2500,7 +2505,7 @@ const Tower=(()=>{
   function jumpTo(n,cb){const a=ch.position.clone(),b=fpos(n).add(new T.Vector3(0,.15,0));G.jump={t:0,a,b,cb};beep(520,.12,'triangle',.05);}
   function timeUp(){G.hp--;hud();shake=.6;flashIn($('tflash'),'#ff4d6d');beep(140,.4,'sawtooth',.07);$('tq').hidden=true;
     if(G.hp<=0){end();return;}big('시간 초과!','하트 -1 · 이 층을 다시 도전');G.lock=true;setTimeout(()=>{if(!G.over)startFloor(false);},1500);}
-  function end(){if(G.over)return;G.over=true;Music.stop();const p=me(),fl=G.floor-1,best=Math.max(G.bestOld,fl),nb=fl>G.bestOld;if(nb)stat(p,'towerBest',fl);if(G.total>((p.stats&&p.stats.endBest)||0))stat(p,'endBest',G.total);
+  function end(){if(G.over)return;G.over=true;Ramp.host(null);Music.stop();const p=me(),fl=G.floor-1,best=Math.max(G.bestOld,fl),nb=fl>G.bestOld;if(nb)stat(p,'towerBest',fl);if(G.total>((p.stats&&p.stats.endBest)||0))stat(p,'endBest',G.total);
     const r=Math.min(10,Math.floor(fl/2)),g=award([p.id],null,{[p.id]:r});
     $('tov').innerHTML=`<div class="box"><h2>${fl}층까지 올랐어요!</h2><p>${nb?'<b style="color:#ffd23f">새 최고 기록!</b>':`최고 기록 ${best}층`} · 푼 문제 ${G.total}개</p><div class="reward"><span>${STAR(26)}+${g[p.id]||0}</span></div><p style="font-size:13px">2층마다 별 1개 (최대 10개)</p>${G.miss.length?reviewHTML(G.miss):'<p style="font-size:14px;color:#ffe27a">틀린 문제는 없었어요. 시간이 모자랐네요! 조금만 더 빨리 풀어 봐요.</p>'}<div class="row"><button class="gbtn" id="tAgain">다시 도전</button><button class="gbtn b" data-go="adv">지도로</button></div></div>`;
     $('tov').hidden=false;$('tAgain').onclick=begin;chord(nb?[659,784,1047,1319]:[523,659]);}

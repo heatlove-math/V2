@@ -11,7 +11,7 @@ const ZONE=[
  {n:'황금 보물실',wall:0x7a4a20,pil:0xffcf3a,cap:0xfff0b0,car:0xa82a3a,fl:0x6a3c1c,fog:0x5a300a,sky:[0x7a3a08,0xffe27a,0xa86414],hemi:0xfff6d8,p:0xfff6b0,m:[0,-.8,0]}];
 const Laser=makeTurn((()=>{const HW=5,Z0=7.4,ZP=-7.2,PX=[-3.3,0,3.3];let E=null,O=[],pads=[],doors,hz=[],pos={x:0,z:Z0},vel={x:0,z:0},phase='idle',stun=0,inv=0,errs=0,hits=0,key={},stick=null,ring,knob,endless=false,hp=3,cnt=0,door=0,exT=0,screen,camZ=Z0,clean=0,arrow,step=0,LM,LG,Lm2,emM,py=0,vy=0,zn=0,zk=1,ZA=null,ZB=null,MT={},dust,flM,ban,YM,YG,Y2,emY,jb;
   const SK=(X,D)=>D===0?['as','asp','asm']:D===1?['asm','asmp','mdp','asd']:['all','allp','asdp'];
-  const DX=X=>endless?(cnt<4?0:cnt<10?1:2):X.D;
+  const DX=X=>endless?Ramp.D(cnt,4,10):X.D;
   /* 구역 바꾸기: 색을 1초쯤 걸쳐 물들인다 */
   const look=i=>ZONE[i%ZONE.length],snap=()=>({wall:MT.wall.color.clone(),pil:MT.pil.color.clone(),cap:MT.cap.color.clone(),car:MT.car.color.clone(),fl:flM.color.clone()});
   function zone(X,i,show){const {T}=X,Z=look(i);ZA={c:snap(),fog:X.scene.fog.color.clone(),h:X.scene.userData.hemi.color.clone(),s:ZB?ZB.s:skyOf(0)};const c=x=>new T.Color(x);ZB={c:{wall:c(Z.wall),pil:c(Z.pil),cap:c(Z.cap),car:c(Z.car),fl:c(Z.fl)},fog:c(Z.fog),h:c(Z.hemi),s:skyOf(i)};zn=i;zk=show?0:.999;dust.material.color.setHex(Z.p);window.MUSR=show||i?1+Math.min(.36,i*.06):1;

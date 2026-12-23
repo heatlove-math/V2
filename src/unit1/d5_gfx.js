@@ -100,6 +100,11 @@ function props(V){const {T,toon,emi,bas,rb}=V,P={};const g0={};const geo=(k,f)=>
   P.mush=(par,x,z,s=1,c=0xff5f7a,y=0)=>{const g=new T.Group();const st=new T.Mesh(geo('ms',()=>new T.CylinderGeometry(.16,.22,.5,10)),toon(0xfff2dc));st.position.y=.25;g.add(st);const cp=new T.Mesh(geo('mc',()=>new T.SphereGeometry(.5,16,8,0,6.3,0,Math.PI/2)),toon(c));cp.position.y=.42;g.add(cp);for(let i=0;i<5;i++){const a=i*1.26,d=new T.Mesh(geo('pt',()=>0),toon(0xffffff));d.position.set(Math.cos(a)*.36,.72,Math.sin(a)*.36);g.add(d);}g.position.set(x,y,z);g.scale.setScalar(s);par.add(g);return g;};
   geo('pt',()=>new T.SphereGeometry(.075,8,6));
   return P;}
+/* ================= 무한 시리즈 난이도: 쉬운 문제에서 시작해 조금씩 어려워진다 =================
+   Ramp.D(푼 개수, 보통이 되는 때, 어려움이 되는 때) → 0·1·2. 경계에서는 어려운 문제가 섞여 나오는 비율이 차츰 늘어난다 */
+const Ramp={f:0,lv:0,el:null,host(h,top){/* 아래쪽에 문제판이 있는 게임은 위쪽에 */this.f=0;this.lv=0;if(this.el)this.el.remove();this.el=null;if(!h)return;const e=this.el=document.createElement('div');e.style.cssText='position:absolute;left:calc(var(--sal,0px) + 10px);bottom:calc(var(--sab,0px) + 10px);z-index:4;pointer-events:none;font-family:Jua,sans-serif;font-size:14px;line-height:1;color:#fff;background:#14174acc;border-radius:999px;padding:7px 12px;white-space:nowrap';if(top){e.style.bottom='auto';e.style.top=`calc(var(--sat,0px) + ${top}px)`;}h.appendChild(e);this.draw();},
+  draw(up){const e=this.el;if(!e)return;e.innerHTML=(up?'문제가 어려워져요! ':'난이도 ')+[0,1,2,3,4].map(i=>`<i style="display:inline-block;width:10px;height:10px;border-radius:50%;margin-left:4px;background:${i<=this.lv?['#7be0a0','#b9f28c','#ffd23f','#ff9a4a','#ff5f6d'][this.lv]:'#ffffff38'}"></i>`).join('');if(up){e.animate([{transform:'scale(1)'},{transform:'scale(1.18)'},{transform:'scale(1)'}],{duration:500});clearTimeout(this.t);this.t=setTimeout(()=>this.draw(),2600);}},
+  D(c,a,b){const k=(x,y)=>Math.max(0,Math.min(1,(c-x)/Math.max(.01,y-x))),f=k(a*.5,a*1.4)+k(b*.75,b*1.25),l=Math.round(f*2);this.f=f;if(this.el&&l>this.lv){this.lv=l;this.draw(1);chord([523,659,784],.1,'triangle',.05,60);}const h=Math.sin(c*12.9898+4.1)*43758.5453,q=h-Math.floor(h);return Math.min(2,Math.floor(f)+(q<f%1?1:0));}};
 /* ================= 안내 친구들 (12지신이 아닌, 동굴에 사는 새 캐릭터) ================= */
 /* ================= 묶어 그리기: 움직이지 않는 조각들을 재질별로 합쳐 태블릿에서도 가볍게 ================= */
 const Bake=(()=>{

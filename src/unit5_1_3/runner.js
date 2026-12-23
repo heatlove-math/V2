@@ -2,7 +2,7 @@
 Gfx.ENV.runner=Object.assign({},Gfx.ENV.hq,{hemi:[0xfff6ea,0x6a5a98,.95],sunI:.62,sun:[-5,12,10],fog:[0x33285a,26,58]});
 const RZ=[{n:'복제 공장',w:0x6a5ab8,b:0xff9a4a,p:0x4fc0a8,f:0x33285a,l:0xffe27a},{n:'젤리 냉각실',w:0x2f8aa8,b:0x8ff0e0,p:0xff8fc0,f:0x12485e,l:0xb0fff0},{n:'용광로',w:0x9a3230,b:0xffb03a,p:0x5a2f48,f:0x4e1218,l:0xffa04a},{n:'네온 창고',w:0x2a2a7a,b:0xff4fd0,p:0x3fe0ff,f:0x12103e,l:0xff8ff0},{n:'초콜릿 라인',w:0x8a5a3e,b:0xffe0b0,p:0xff7a8a,f:0x3e2218,l:0xffe8c0},{n:'얼음 창고',w:0x7fb4e8,b:0xffffff,p:0x5a8ae0,f:0x8fc0ee,l:0xffffff},{n:'우주 출구',w:0x1c1650,b:0xffd23f,p:0x9a5cff,f:0x0a0730,l:0xffe27a}];
 const Runner=makeTurn((()=>{const HY=[1.25,3.75,6.2],RC=[0xff8fb0,0x7ac8ff,0xffd23f,0x8fe0a0,0xc9a2ff];let R=null,Q=null,dist=0,wx=0,p={y:0,vy:0,dj:0,g:1},phase='idle',orbs=[],obs=[],coins=[],bots=[],buf=[],bg=[],belt,ctl,jbt,endless=false,hp=3,cnt=0,zn=0,zk=1,ZA=null,M={},ban,V=8,slow=0,stum=0,inv=0,near=-1,rc=0,ring,dust,nb=0;
-  const DX=X=>endless?(cnt<8?0:cnt<20?1:2):X.D,spd=X=>endless?Math.min(12.5,7.6+cnt*.13):[7.4,8.6,9.8][X.D];
+  const DX=X=>endless?Ramp.D(cnt,8,20):X.D,spd=X=>endless?Math.min(12.5,7.6+cnt*.13):[7.4,8.6,9.8][X.D];
   function gen(X){const D=DX(X);if(!R||rc>=3){R=rule(D);rc=0;}rc++;const X3=st3(R),used=Q&&Q.R===R?Q.n:null;let n,g=0;do n=inN(R,ri(4,D>1?12:D?9:7));while(n===used&&g++<9);const a=R.f(n),o=shufA(Q5(a,[a+1,a-1,a+R.k,a-R.k,n+R.f(X3[0])-X3[0]]));return {R,X3,n,a,o,hi:o.indexOf(a)};}
   function ask(X){const e=X.E('Ask');e.hidden=false;e.innerHTML=`<div class="rtb">${tabH([...Q.X3,Q.n],[...Q.X3.map(Q.R.f),'?'])}</div>`;}
   function jump(){if(phase!=='run')return;if(p.g){p.vy=15.4;p.g=0;p.dj=1;beep(430,.11,'triangle',.05);}else if(p.dj){p.vy=13.2;p.dj=0;beep(640,.11,'triangle',.05);}}

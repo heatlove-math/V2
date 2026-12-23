@@ -23,11 +23,11 @@ const Tower=(()=>{
     if(boss){const k=['bbidak','dwijuk','half','thief'][(n/5-1)%4];const vl=v.villain(k);vl.scale.setScalar(.75);vl.position.y=.15;vl.rotation.y=Math.atan2(-p.x,-p.z)+Math.PI;g.add(vl);g.userData.vl=vl;}
     scene.add(g);plats[n]=g;}
   function ensure(n){for(let k=Math.max(0,n-3);k<=n+6;k++)if(!plats[k])makePlat(k);}
-  function begin(){if(!ready&&!build())return;plats.forEach(p=>p&&scene.remove(p));plats=[];if(ch)scene.remove(ch);ch=v.character(me().look);ch.scale.setScalar(.8);scene.add(ch);
+  function begin(){if(!ready&&!build())return;Ramp.host($('tower'),132);plats.forEach(p=>p&&scene.remove(p));plats=[];if(ch)scene.remove(ch);ch=v.character(me().look);ch.scale.setScalar(.8);scene.add(ch);
     if(zs)Zones.clear(zs);G={ca:null,floor:1,hp:3,over:false,miss:[],solved:0,need:3,time:0,tmax:0,q:null,lock:false,jump:null,bestOld:(me().stats&&me().stats.towerBest)||0,total:0};ensure(1);placeCh(0);camY=fpos(1).y+2;
     $('tov').hidden=true;startFloor(true);last=performance.now();cancelAnimationFrame(raf);loop();Music.play();}
   function placeCh(n){const p=fpos(n);ch.position.set(p.x,p.y+.15,p.z);ch.rotation.y=Math.atan2(p.x,p.z);}
-  function diff(){return G.floor<4?0:G.floor<10?1:2;}
+  function diff(){return Ramp.D(G.floor-1,4,11);}
   function startFloor(first){const n=G.floor,boss=n%5===0;G.need=boss?5:3;G.solved=0;G.tmax=Math.max(14,(boss?44:32)-n*0.8);G.time=G.tmax;ensure(n);zoneAt(true);
     if(first){placeCh(n-1);jumpTo(n,()=>{big(`${n}층`,boss?'보스 층! 5문제':'3문제를 풀어요');nextQ();});}else nextQ();hud();}
   function hud(){$('tFloor').textContent=`${G.floor}층`;$('tDots').innerHTML=Array.from({length:G.need},(_,k)=>`<i class="${k<G.solved?'on':''}"></i>`).join('');$('tHearts').innerHTML=[0,1,2].map(k=>HEART(k<G.hp)).join('');
@@ -47,7 +47,7 @@ const Tower=(()=>{
   function jumpTo(n,cb){const a=ch.position.clone(),b=fpos(n).add(new T.Vector3(0,.15,0));G.jump={t:0,a,b,cb};beep(520,.12,'triangle',.05);}
   function timeUp(){G.hp--;hud();shake=.6;flashIn($('tflash'),'#ff4d6d');beep(140,.4,'sawtooth',.07);$('tq').hidden=true;
     if(G.hp<=0){end();return;}big('시간 초과!','하트 -1 · 이 층을 다시 도전');G.lock=true;setTimeout(()=>{if(!G.over)startFloor(false);},1500);}
-  function end(){if(G.over)return;G.over=true;Music.stop();const p=me(),fl=G.floor-1,best=Math.max(G.bestOld,fl),nb=fl>G.bestOld;if(nb)stat(p,'towerBest',fl);if(G.total>((p.stats&&p.stats.endBest)||0))stat(p,'endBest',G.total);
+  function end(){if(G.over)return;G.over=true;Ramp.host(null);Music.stop();const p=me(),fl=G.floor-1,best=Math.max(G.bestOld,fl),nb=fl>G.bestOld;if(nb)stat(p,'towerBest',fl);if(G.total>((p.stats&&p.stats.endBest)||0))stat(p,'endBest',G.total);
     const r=Math.min(10,Math.floor(fl/2)),g=award([p.id],null,{[p.id]:r});
     $('tov').innerHTML=`<div class="box"><h2>${fl}층까지 올랐어요!</h2><p>${nb?'<b style="color:#ffd23f">새 최고 기록!</b>':`최고 기록 ${best}층`} · 푼 문제 ${G.total}개</p><div class="reward"><span>${STAR(26)}+${g[p.id]||0}</span></div><p style="font-size:13px">2층마다 별 1개 (최대 10개)</p>${G.miss.length?reviewHTML(G.miss):'<p style="font-size:14px;color:#ffe27a">틀린 문제는 없었어요. 시간이 모자랐네요! 조금만 더 빨리 풀어 봐요.</p>'}<div class="row"><button class="gbtn" id="tAgain">다시 도전</button><button class="gbtn b" data-go="adv">지도로</button></div></div>`;
     $('tov').hidden=false;$('tAgain').onclick=begin;chord(nb?[659,784,1047,1319]:[523,659]);}
