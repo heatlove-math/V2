@@ -43,3 +43,5 @@
 
 /* 꾸미기 조각 그림 */
 .chips.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:8px}.chips.pics button{flex-direction:column;justify-content:flex-start;gap:4px;padding:5px 4px 8px;border-radius:16px;font-size:14px;text-align:center;line-height:1.15;border:3px solid transparent}.chips.pics img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;background:linear-gradient(#d9d0ff,#b9acf4);opacity:.45;transition:opacity .2s}.chips.pics.tl5 img{aspect-ratio:.86}.chips.pics img.on{opacity:1}.chips.pics button[aria-pressed=true]{border-color:#ffd23f}
+.chips.pics button{word-break:keep-all}
+@media(orientation:portrait) and (max-height:740px){#maker:not([data-cat=body]) #profs,#maker:not([data-cat=body]) .shead{display:none!important}}
