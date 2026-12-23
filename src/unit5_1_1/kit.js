@@ -1,0 +1,14 @@
+/* ================= 5학년 1단원 소품: 식 타일 · 밤의 박물관 ================= */
+const OC=[0x2fae60,0x3a72ea,0xf07a1e,0xe23a86],oi=o=>'+−×÷'.indexOf(o);
+const Case={
+  tex(X,x,c){const k='ct'+x;X.v._ct=X.v._ct||{};return X.v._ct[k]||(X.v._ct[k]=X.v.canvasTex(192,192,q=>{q.textAlign='center';q.textBaseline='middle';let f=isN(x)?120:140;q.font=f+'px Jua';while(q.measureText(String(x)).width>168){f-=4;q.font=f+'px Jua';}q.fillStyle=isN(x)||x==='('||x===')'?'#1b1d40':'#fff';q.fillText(String(x),96,102);}));},
+  /* 식의 한 칸: 수는 흰색, 기호는 색 */
+  tile(X,x,s=1){const {T,v}=X,g=new T.Group(),br=x==='('||x===')',c=isN(x)?0xfffdf2:br?0xe6dcff:OC[oi(x)];const b=v.rb(br?.62:.98,.98,.34,.12,v.toon(c),0,0,0,g);const f=new T.Mesh(new T.PlaneGeometry(br?.6:.82,.82),new T.MeshBasicMaterial({map:Case.tex(X,x,'#'+c.toString(16).padStart(6,'0')),transparent:true}));f.position.z=.178;if(br)f.scale.x=1.36;g.add(f);g.scale.setScalar(s);g.userData={x,w:br?.7:1.08,b};return g;},
+  /* 바둑판 바닥 */
+  floor(X,w,d,z,c1='#3b3a78',c2='#33316c'){const {T,v}=X,t=v.canvasTex(256,256,q=>{for(let i=0;i<4;i++){q.fillStyle=(i+(i>>1))%2?c1:c2;q.fillRect((i%2)*128,(i>>1)*128,128,128);}q.strokeStyle='#ffffff14';q.lineWidth=4;q.strokeRect(2,2,124,124);q.strokeRect(130,130,124,124);});t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(w/4,d/4);const m=new T.Mesh(new T.PlaneGeometry(w,d),new T.MeshToonMaterial({map:t}));m.rotation.x=-Math.PI/2;m.position.set(0,0,z);m.receiveShadow=true;X.scene.add(m);return m;},
+  pillar(X,par,x,z,h=11){const {v}=X,m=v.toon(0x6a62b4),g=v.toon(0xffc94a);const p=new X.T.Mesh(new X.T.CylinderGeometry(.62,.7,h,18),m);p.position.set(x,h/2,z);par.add(p);[.35,h-.3].forEach(y=>v.rb(1.9,.5,1.9,.1,v.toon(0x7d75c8),x,y,z,par));[.75,h-.7].forEach(y=>{const r=new X.T.Mesh(new X.T.TorusGeometry(.72,.1,8,24),g);r.rotation.x=Math.PI/2;r.position.set(x,y,z);par.add(r);});},
+  /* 전시대와 보석 */
+  show(X,par,x,z,c,s=1){const {v,T}=X,g=new T.Group();g.position.set(x,0,z);g.scale.setScalar(s);par.add(g);v.rb(1.5,1.7,1.5,.1,v.toon(0x4a4494),0,.85,0,g);v.rb(1.7,.2,1.7,.06,v.toon(0xffc94a),0,1.76,0,g);const q=new T.Mesh(new T.OctahedronGeometry(.42,0),v.emi(c,c,.45));q.position.y=2.45;g.add(q);const gl=new T.Mesh(new T.BoxGeometry(1.4,1.4,1.4),new T.MeshPhongMaterial({color:0xcff4ff,transparent:true,opacity:.16,shininess:90,depthWrite:false}));gl.position.y=2.55;g.add(gl);return q;},
+  wall(X,par,w,h,z,c=0x3f3a80){const {v}=X;v.rb(w,h,.4,.05,v.toon(c),0,h/2,z,par,false);v.rb(w,.7,.6,.08,v.toon(0x5a53a4),0,.35,z+.15,par,false);v.rb(w,.3,.6,.08,v.toon(0xffc94a),0,h*.72,z+.12,par,false);}};
+/* 이름표처럼 움직이는 5학년 연기: 기분이 있으면 기분부터 */
+function pose5(X,P,dt,t,base,ry,k=9){const m=P.mesh;let n=base;if(P.mood>0)n=P.mk==='happy'?(P.ha||'jump'):(P.sa||'slump');const [y,r]=Act5.play(m,n,dt,t);m.position.y=(P.y0||0)+y;if(r)m.rotation.y=r;else X.turn(m,P.mood>0?0:ry,dt,k);return true;}

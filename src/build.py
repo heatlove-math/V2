@@ -11,6 +11,7 @@ def claude(name,h):
     import base64
     h=re.sub(r'url\(@LIB@(fonts/[^)]+)\)',lambda m:'url(data:font/woff2;base64,'+base64.b64encode(open(ROOT+'/lib/'+m[1],'rb').read()).decode()+')',h);os.makedirs(OUT,exist_ok=True);open(OUT+'/'+name+'.html','w',encoding='utf-8').write(h)
 def save(name,h):
+    h=re.sub(r'''font-family:(["'])Noto Sans KR\1(?=[;}"])''',lambda m:'font-family:'+m[1]+'Noto Sans KR'+m[1]+(',sans-serif' if True else ''),h)
     assert h.count(CDN)==1;claude(name,h);h=h.replace(CDN,'../lib/three.min.js').replace('@LIB@','../lib/')
     # 다른 단원으로 가는 길
     q='<button class="pill ib" id="setBtn"';assert h.count(q)==1;h=h.replace(q,'<a class="pill tohub" href="../" aria-label="단원 고르기" style="text-decoration:none"><svg viewBox="0 0 24 24" width="20" height="20" fill="#fff"><path d="M12 3 2.5 11.2h2.7V20a1 1 0 0 0 1 1h3.9v-5.6h3.8V21h3.9a1 1 0 0 0 1-1v-8.8h2.7z"/></svg><span>단원 고르기</span></a>'+q)
@@ -32,10 +33,15 @@ for k in (4,5,6):
     p=S+'/unit%d/assemble.py'%k
     if os.path.exists(p):save('4-1-%d'%k,load('u%d'%k,p).build())
 
+sys.path.insert(0,S+'/g5')
+for k in ('5-1-1',):
+    p=S+'/unit%s/assemble.py'%k.replace('-','_')
+    if os.path.exists(p):save(k,load('u'+k.replace('-','_'),p).build())
+
 # 첫 화면(단원 하늘섬): 그림 엔진만 가져와 만든다
 def hub():
     rd=lambda p:open(S+'/'+p,encoding='utf-8').read()
-    h=rd('hub/hub.html')+''.join(rd('unit1/'+f) for f in ['d_core.js','d5_gfx.js','d7_orbit.js','d6_spirit.js'])+rd('hub/hub.js')+'document.fonts&&document.fonts.load?Promise.race([Promise.all([document.fonts.load("40px Jua","가1"),document.fonts.load("40px Jua","억")]),new Promise(r=>setTimeout(r,1500))]).then(Hub.start,Hub.start):Hub.start();\n}\n</script>\n</body>\n</html>\n'
+    h=rd('hub/hub.html')+''.join(rd('unit1/'+f) for f in ['d_core.js','d5_gfx.js','d7_orbit.js','d6_spirit.js']).replace('V={setMood,se,','V={setMood,shell,bas,se,')+rd('grade56/hero5.js')+rd('hub/hub.js')+'document.fonts&&document.fonts.load?Promise.race([Promise.all([document.fonts.load("40px Jua","가1"),document.fonts.load("40px Jua","억")]),new Promise(r=>setTimeout(r,1500))]).then(Hub.start,Hub.start):Hub.start();\n}\n</script>\n</body>\n</html>\n'
     assert h.count(CDN)==1;h=h.replace(CDN,'lib/three.min.js').replace('@LIB@','lib/');open(ROOT+'/index.html','w',encoding='utf-8').write(h)
     p=os.path.join(tempfile.gettempdir(),'chk_hub.js');open(p,'w',encoding='utf-8').write('\n'.join(re.findall(r'<script>([\s\S]*?)</script>',h)))
     try:e=subprocess.run(['node','--check',p],capture_output=True,text=True).stderr
