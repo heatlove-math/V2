@@ -26,3 +26,5 @@ python3 src/build.py
 ## 기록 저장
 
 이름, 캐릭터, 별 같은 기록은 접속한 기기의 브라우저에만 저장되고 서버로 보내지 않습니다.
+
+글꼴: Jua (SIL Open Font License 1.1, `lib/fonts/Jua-LICENSE.txt`)

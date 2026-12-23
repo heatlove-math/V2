@@ -3,21 +3,29 @@
 <style>
 #lobby{background:radial-gradient(90% 60% at 50% 45%,#3a3fb0 0%,#1a1f5c 55%,#0b0e30 100%)}
 #lobby canvas{position:absolute;inset:0;width:100%;height:100%}
-.ltop{position:absolute;left:8px;right:8px;top:calc(var(--sat) + 8px);display:flex;gap:6px;align-items:center;z-index:3}
-.me{display:flex;align-items:center;gap:8px;background:linear-gradient(#232a7a,#151a52);border:2px solid #4b56c8;border-radius:16px;padding:3px 12px 3px 3px;box-shadow:0 3px 0 #0a0d33;min-height:46px;color:#fff}
-.me b{font-family:Jua;font-weight:400;font-size:18px}
-.logo{position:absolute;left:0;right:0;top:calc(var(--sat) + 64px);text-align:center;z-index:2;pointer-events:none}
-.logo small{display:inline-block;background:var(--gold);color:#3b2a00;font-weight:800;font-size:13px;border-radius:999px;padding:2px 12px}
-.logo h1{font-size:clamp(34px,9.5vw,56px);color:#fff;text-shadow:0 5px 0 #1b1d40;margin-top:6px}
+.ltop{position:absolute;left:clamp(10px,1.6vw,26px);right:clamp(10px,1.6vw,26px);top:calc(var(--sat) + clamp(10px,1.6vw,22px));display:flex;gap:8px;align-items:center;z-index:3}
+.me{display:grid;grid-template-columns:auto auto;align-items:center;column-gap:10px;row-gap:5px;background:#1a1c58e0;border:0;border-radius:999px;padding:5px 20px 5px 5px;box-shadow:inset 0 1px 0 #ffffff2e,0 4px 12px #0b0f3355;color:#fff;text-align:left}
+.me img{grid-row:1/3;width:52px;height:52px;border-radius:50%;background:linear-gradient(#8f9bff,#5b62d8);display:block}
+.me b{white-space:nowrap;font-family:Jua;font-weight:400;font-size:20px;line-height:1;align-self:end}
+.lprog{white-space:nowrap;align-self:start;display:flex;align-items:center;gap:7px;font-family:Jua;font-size:14px;line-height:1;color:#ffe27a}.lprog i{display:block;width:84px;height:7px;border-radius:4px;background:#ffffff2e;overflow:hidden}.lprog u{display:block;height:100%;border-radius:4px;background:#ffd23f}
+@media(max-width:560px){.ltop{gap:6px}.ltop .pill{padding:0 11px;gap:5px;font-size:16px;min-height:40px}.ltop .pill.ib{width:40px;height:40px;padding:0;flex:none}.me{padding-right:14px;column-gap:8px}.me img{width:44px;height:44px}.me b{font-size:17px}.lprog i{display:none}.ltop .tohub span{display:none}.ltop .pill.tohub{width:40px;padding:0;justify-content:center;flex:none}}
+.logo{position:absolute;left:0;right:0;top:calc(var(--sat) + 84px);text-align:center;z-index:2;pointer-events:none;font-family:Jua}
+.logo small{display:block;color:#fff;font-size:17px;line-height:1.2;-webkit-text-stroke:4px #2a1f6e;paint-order:stroke fill}
+.logo h1{font-size:clamp(40px,11vw,60px);line-height:1.05;color:#fff;margin:0;-webkit-text-stroke:.16em #2a1f6e;paint-order:stroke fill}
 .say{position:absolute;left:50%;top:34%;transform:translateX(-50%);z-index:3;background:#fffbe9;color:#1b1d40;border:3px solid #ffd96b;border-radius:16px;padding:8px 14px;font-weight:800;font-size:15px;box-shadow:0 4px 0 #b98d12;max-width:min(320px,88vw);text-align:center;opacity:0;transition:opacity .25s;pointer-events:none}
 .say.on{opacity:1}
-.lbtm{position:absolute;left:12px;right:12px;bottom:calc(var(--sab) + 14px);z-index:3;display:grid;gap:10px;max-width:520px;margin:0 auto}
-.lbtm .main{font-size:26px;min-height:66px}
-.lrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-.lrow .gbtn{font-size:14px;min-height:64px;padding:6px 2px;line-height:1.1;display:grid;place-items:center;gap:2px;white-space:nowrap;letter-spacing:-.6px}
-.lprog{display:flex;align-items:center;gap:8px;margin:0 auto 8px;width:min(100%,420px);box-sizing:border-box;background:#0b0f33cc;border:2px solid #ffffff30;border-radius:999px;padding:4px 12px;font-family:Jua;color:#fff;font-size:15px}.lprog{cursor:pointer}.lprog .rec{font-weight:400;color:#ffe27a;white-space:nowrap}.lprog .pb{flex:1;height:10px;border-radius:5px;background:#ffffff20;overflow:hidden}.lprog .pb i{display:block;height:100%;background:linear-gradient(90deg,#ffd23f,#ff8fc7)}
-#goAdv small{display:block;font-family:'Noto Sans KR';font-weight:800;font-size:13px;opacity:.8;margin-top:2px}
-.lrow .gbtn svg{width:26px;height:26px}
+.lbtm{position:absolute;left:14px;right:14px;bottom:calc(var(--sab) + 16px);z-index:3;display:grid;gap:14px;max-width:520px;margin:0 auto}
+.lgo{border:0;display:grid;grid-template-columns:1fr auto;align-items:center;gap:14px;width:100%;min-height:84px;padding:10px 12px 10px 28px;border-radius:28px;text-align:left;font-family:Jua;color:#3b2a00;background:linear-gradient(#ffe267,#ffb81a);box-shadow:inset 0 2px 0 #fff8d6,0 6px 0 #b57400,0 18px 34px #0b0f3355;transition:transform .12s,box-shadow .12s}
+.lgo span{font-size:30px;line-height:1.1}.lgo small{display:block;margin-top:5px;font-family:'Noto Sans KR';font-weight:800;font-size:15px;line-height:1.25;color:#6b4a00}.lgo em{display:grid;place-items:center;width:62px;height:62px;border-radius:50%;background:#ff8a1f;box-shadow:inset 0 -4px 0 #0000001f}.lgo em svg{width:26px;height:26px;margin-left:4px}
+@media(hover:hover){.lgo:hover{transform:translateY(-3px);box-shadow:inset 0 2px 0 #fff8d6,0 9px 0 #b57400,0 22px 38px #0b0f3355}}.lgo:active{transform:translateY(4px);box-shadow:inset 0 2px 0 #fff8d6,0 2px 0 #b57400}
+.lrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#1a1c58d9;border-radius:28px;box-shadow:inset 0 1px 0 #ffffff2e,0 14px 30px #0b0f3355;padding:0 6px}
+.lrow button{position:relative;background:none;border:0;min-width:0;display:grid;justify-items:center;gap:3px;padding:0 0 12px;color:#fff;font-family:Jua;font-size:16px;line-height:1.1;white-space:nowrap;border-radius:22px}
+.lrow img{width:74px;height:74px;margin-top:-20px;transition:transform .22s cubic-bezier(.3,1.7,.5,1);filter:drop-shadow(0 5px 5px #0b0f3366)}
+@media(hover:hover){.lrow button:hover img{transform:translateY(-8px) scale(1.1) rotate(-4deg)}}.lrow button:active img{transform:scale(.92)}
+.lrow .new::after{content:'';position:absolute;top:-2px;right:calc(50% - 36px);width:15px;height:15px;border-radius:50%;background:#ff4d6d;border:3px solid #fff}
+@media(orientation:landscape){.logo{left:auto;right:clamp(16px,2.6vw,44px);top:calc(var(--sat) + clamp(70px,11vh,104px));text-align:right}.logo h1{font-size:min(9vh,78px)}
+.lbtm{left:clamp(16px,2.6vw,44px);right:clamp(16px,2.6vw,44px);bottom:calc(var(--sab) + clamp(12px,3.4vh,34px));max-width:none;grid-template-columns:minmax(0,440px) minmax(0,400px);justify-content:space-between;align-items:end}.lgo{order:2}.lrow{order:1}}
+@media(orientation:landscape) and (max-height:480px){.lgo{min-height:64px;padding-left:20px}.lgo span{font-size:23px}.lgo small{font-size:13px}.lgo em{width:46px;height:46px}.lrow img{width:56px;height:56px;margin-top:-16px}.lrow button{font-size:14px;padding-bottom:8px}.logo h1{font-size:34px}.logo small{font-size:14px}}
 /* 캐릭터 만들기 */
 .sheet{position:absolute;left:0;right:0;bottom:0;z-index:6;max-height:57%!important;background:#fffbe9;color:#1b1d40;border-radius:24px 24px 0 0;border-top:4px solid #ffd96b;padding:10px 12px calc(var(--sab) + 12px);max-height:58%;display:flex;flex-direction:column;box-shadow:0 -10px 30px #0008;animation:pop .25s}
 .sheet h3{font-size:22px}
@@ -72,21 +80,21 @@
 <section id="lobby" class="screen" hidden aria-label="로비">
   <canvas id="lc"></canvas>
   <div class="ltop">
-    <button class="me" id="meBtn"><img class="thumb" id="meThumb" alt=""><b id="meName">탐험가</b></button>
+    <button class="me" id="meBtn" aria-label="나의 기록판 보기"><img class="thumb" id="meThumb" alt=""><b id="meName">탐험가</b><span class="lprog" id="lprog"></span></button>
     <div class="sp"></div>
     <div class="pill" data-icon="star"><span class="wStars">0</span></div>
     <div class="pill" data-icon="gem"><span class="wGems">0</span></div>
-    <button class="pill ib" id="setBtn" aria-label="설정">⚙</button>
+    <button class="pill ib" id="setBtn" aria-label="설정"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"><path d="M10.3 2.8h3.4l.6 2.7 1.9 1.1 2.6-.9 1.7 3-2 1.8v2.2l2 1.8-1.7 3-2.6-.9-1.9 1.1-.6 2.7h-3.4l-.6-2.7-1.9-1.1-2.6.9-1.7-3 2-1.8v-2.2l-2-1.8 1.7-3 2.6.9 1.9-1.1z"/><circle cx="12" cy="11.6" r="3.1"/></svg></button>
   </div>
   <div class="logo"><small>4학년 1학기 · 1단원</small><h1>큰 수 동굴</h1></div>
   <div class="say" id="say"></div>
   <div class="lbtm" id="lbtm">
-    <button class="lprog" id="lprog" data-go="dash" aria-label="나의 기록판 보기"></button><button class="gbtn main" id="goAdv">모험 시작</button>
+    <button class="lgo" id="goAdv"></button>
     <div class="lrow">
-      <button class="gbtn b" id="goTool"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3" fill="#062a46" opacity=".25"/><g fill="#062a46"><rect x="5" y="7" width="4" height="4" rx="1"/><rect x="10" y="7" width="4" height="4" rx="1"/><rect x="15" y="7" width="4" height="4" rx="1"/><rect x="5" y="13" width="4" height="4" rx="1"/><rect x="10" y="13" width="4" height="4" rx="1"/><rect x="15" y="13" width="4" height="4" rx="1"/></g></svg>개념 도구함</button>
-      <button class="gbtn p" id="goDaily"><svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z" fill="#4a0828"/></svg>오늘의 도전</button>
-      <button class="gbtn g" id="goAch"><svg viewBox="0 0 24 24"><circle cx="12" cy="14" r="7" fill="#0f3a06"/><path d="M8 2h3l1 5-3 1zM16 2h-3l-1 5 3 1z" fill="#0f3a06"/></svg>배지</button>
-      <button class="gbtn v" id="goMake"><svg viewBox="0 0 24 24"><path d="M4 9h16l-2 11H6z" fill="#fff"/><path d="M8 9a4 4 0 0 1 8 0" stroke="#fff" stroke-width="2.4" fill="none"/></svg>캐릭터</button>
+      <button id="goTool"><img data-i3="tool" alt="">개념 도구함</button>
+      <button id="goDaily"><img data-i3="daily" alt="">오늘의 도전</button>
+      <button id="goAch"><img data-i3="ach" alt="">배지</button>
+      <button id="goMake"><img data-i3="make" alt="">꾸미기</button>
     </div>
   </div>
   <div class="sheet" id="maker" hidden>

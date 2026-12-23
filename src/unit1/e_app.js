@@ -58,7 +58,7 @@ const Lobby=(()=>{let guide=null,gw=0,v,T,r,scene,cam,ch,ped,raf=0,last=0,t=0,ro
     fl.forEach((g,i)=>{const y=g.position.y,x=g.position.x;(scene.userData.tick=scene.userData.tick||[]).push(s=>{g.position.y=y+Math.sin(s*.6+i)*.18;g.position.x=x+Math.sin(s*.15+i*2)*.4;});});
     const pg=new T.BufferGeometry(),pa=new Float32Array(240*3);for(let i=0;i<240;i++){pa[i*3]=(Math.random()-.5)*10;pa[i*3+1]=Math.random()*5;pa[i*3+2]=(Math.random()-.5)*8;}pg.setAttribute('position',new T.BufferAttribute(pa,3));scene.add(new T.Points(pg,new T.PointsMaterial({color:0x9feaff,size:.05,transparent:true,opacity:.8})));
     guide=v.guide('bandi');guide.scale.setScalar(.62);guide.position.set(-1.4,-.06,1);scene.add(guide);ready=true;rebuild();resize();const g=camGoal();Object.assign(CC,g);return true;}
-  let tag=null;function retag(){if(!ready)return;if(tag){scene.remove(tag);tag.material.map.dispose();}tag=v.label(me().name,'#fffbe9','#1b1d40',1.9);tag.position.set(0,3.05,0);tag.visible=!lifted;scene.add(tag);}
+  let tag=null;function retag(){if(!ready)return;if(tag){scene.remove(tag);tag.material.map.dispose();}tag=v.label(me().name,'#fffbe9','#1b1d40',1.9);tag.position.set(0,3.05,0);tag.visible=false;scene.add(tag);}
   function rebuild(){if(!ready)return;if(ch){scene.remove(ch);Bake.free(ch);}ch=v.character(me().look);scene.add(ch);retag();}
   let lifted=false,focus='full',focT=0;const FR={full:[1.15,2.9],face:[1.4,1.55],hair:[1.6,2.3],hat:[1.85,2.5],cloth:[1.05,2.6],acc:[1.2,2.5]},CC={y:1.2,d:12,off:0,ly:1};
   function camGoal(){const w=cv.clientWidth,h=cv.clientHeight,portrait=h>w;if(!lifted)return {y:portrait?3:2.4,d:portrait?11.5:9.5,off:0,ly:portrait?.7:1};
@@ -75,11 +75,12 @@ const Lobby=(()=>{let guide=null,gw=0,v,T,r,scene,cam,ch,ped,raf=0,last=0,t=0,ro
   new ResizeObserver(resize).observe($('lobby'));
   function head(){const p=me();$('meThumb').src=thumbOf(p);$('meName').textContent=p.name;wallet();
     const tot=STAGES.reduce((a,s)=>a+stageStars(p.id,s.id),0),max=STAGES.length*3,ni=STAGES.findIndex((s,i)=>unlocked(i)&&!stageStars(p.id,s.id));
-    $('lprog').innerHTML=`<span>⭐ ${tot}/${max}</span><div class="pb"><i style="width:${tot/max*100}%"></i></div><span>${ni<0?'완료!':(ni+1)+'/'+STAGES.length}</span><b class="rec">내 기록 ▸</b>`;
-    $('goAdv').innerHTML=tot===0?'모험 시작<small>탐험대 이야기부터!</small>':ni<0?'모험 지도<small>모든 섬을 열었어요!</small>':`모험 이어가기<small>다음: ${STAGES[ni].d.split(' · ')[0]} ${STAGES[ni].t}</small>`;}
+    $('lprog').innerHTML=`별 ${tot}/${max}<i><u style="width:${tot/max*100}%"></u></i>`;const nx=ni<0?null:STAGES[ni],ck=nx&&/차시/.test(nx.ch)?nx.ch+' ':'';
+    $('goAdv').innerHTML=`<span>${tot===0?'모험 시작':ni<0?'모험 지도':'이어서 모험'}<small>${tot===0?'탐험대 이야기부터 들어 봐요':ni<0?'모든 섬을 열었어요!':ck+nx.t}</small></span><em><svg viewBox="0 0 24 24" fill="#fff" stroke="#fff" stroke-width="3" stroke-linejoin="round"><path d="M7 4.5 18.5 12 7 19.5z"/></svg></em>`;
+    {const d=new Date();$('goDaily').classList.toggle('new',me().daily!==d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate());}Icon3D.fill($('lbtm'));}
   return {show(){head();if(!ready&&!build())return;rebuild();resize();last=performance.now();cancelAnimationFrame(raf);loop();},hide(){cancelAnimationFrame(raf);},rebuild,head,retag,lift(v){lifted=v;if(!v)focus='full';if(tag)tag.visible=!v;resize();},focus(f){focus=f;focT=1.2;},jump(){jump=.6;}};})();
 $('goAdv').onclick=()=>location.hash='adv';$('goTool').onclick=()=>{Tool.open(null);location.hash='tool';};$('goDaily').onclick=()=>location.hash='daily';
-$('goMake').onclick=()=>Maker.open();$('meBtn').onclick=()=>Maker.open(true);
+$('goMake').onclick=()=>Maker.open();$('meBtn').onclick=()=>location.hash='dash';
 
 /* ================= 캐릭터 만들기 ================= */
 const PRE=[['단정한 친구','s1','side','brown','dot','smile','brown','navy','denim','none'],['씩씩한 대장','s2','spiky','black','brave','grin','black','orange','black','explorer'],['발랄한 단짝','s1','twin','pink','sparkle','cat','purple','yellow','denim','none'],['차분한 박사','s3','bob','black','sleepy','smile','brown','mint','gray','none'],['꿈꾸는 화가','s2','long','purple','star','smile','purple','purple','white','none'],['운동 대장','s4','short','black','happy','teeth','brown','lime','navy','cap'],['곱슬 요리사','s5','curly','brown','wink','tongue','brown','white','orange','none'],['달리기 왕','s3','pony','blond','brave','smile','blue','sky','black','none']]

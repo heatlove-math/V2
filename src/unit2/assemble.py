@@ -2,7 +2,7 @@ import re,subprocess
 import os
 H=os.path.dirname(os.path.abspath(__file__))+'/';V=H+'../unit1/';U=H
 rd=lambda p:open(p,encoding='utf-8').read()
-S={f:rd(V+f) for f in 'a_head.html b_screens.html c_games.html j_man.html k_fish.html k_bell.html k_tower.html n_title.html d_core.js d5_gfx.js d7_orbit.js d6_spirit.js l_guide.js l2_hero.js e_app.js k_fish.js k_bell.js k_tower.js m_admin.js f_dungeon.js h_boss.js n_title.js i_route.js'.split()}
+S={f:rd(V+f) for f in 'a_head.html b_screens.html c_games.html j_man.html k_fish.html k_bell.html k_tower.html n_title.html d_core.js d5_gfx.js d7_orbit.js d6_spirit.js d8_icons.js l_guide.js l2_hero.js e_app.js k_fish.js k_bell.js k_tower.js m_admin.js f_dungeon.js h_boss.js n_title.js i_route.js'.split()}
 def R(f,a,b,n=1):
     c=S[f].count(a); assert c==n or (n==0 and c>0),(f,a[:100],c); S[f]=S[f].replace(a,b)
 def cut(f,a,b,new,inc=False):
@@ -153,5 +153,5 @@ S['i_route.js']=S['i_route.js'].replace("function boot(d){","function boot(d){Ob
 R('i_route.js',"const prev=VIEW;VIEW=v;","const prev=VIEW;VIEW=v;if(!GAMES[v])QSET=null;")
 R('m_admin.js',"'dungeon','snake','boss','intro'","'glide','rail','clock','cannon','magic','boss','intro'")
 R('m_admin.js',"(v==='man'||v==='tool')?'low'","v==='man'?'low'");R('m_admin.js',"if(v==='man'||v==='tool'){bar","if(v==='man'){bar")
-out=''.join(S[f] for f in 'a_head.html b_screens.html c_games.html j_man.html k_fish.html k_bell.html n_title.html'.split())+TG+S['d_core.js']+S['d5_gfx.js']+S['d7_orbit.js']+S['d6_spirit.js']+S['l_guide.js']+S['l2_hero.js']+S['e_app.js']+rd(U+'man.js')+S['m_admin.js']+rd(U+'turn.js')+rd(U+'glide.js')+rd(U+'rail.js')+rd(U+'clock.js')+rd(U+'tug.js')+rd(U+'cannon.js')+rd(U+'magic.js')+rd(U+'intro.js')+S['n_title.js']+S['i_route.js']
+out=''.join(S[f] for f in 'a_head.html b_screens.html c_games.html j_man.html k_fish.html k_bell.html n_title.html'.split())+TG+S['d_core.js']+S['d5_gfx.js']+S['d7_orbit.js']+S['d6_spirit.js']+S['d8_icons.js']+S['l_guide.js']+S['l2_hero.js']+S['e_app.js']+rd(U+'man.js')+S['m_admin.js']+rd(U+'turn.js')+rd(U+'glide.js')+rd(U+'rail.js')+rd(U+'clock.js')+rd(U+'tug.js')+rd(U+'cannon.js')+rd(U+'magic.js')+rd(U+'intro.js')+S['n_title.js']+S['i_route.js']
 def build():return out
