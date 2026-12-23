@@ -1,0 +1,30 @@
+
+<!-- ========== 무한의 탑 ========== -->
+<style>
+#tower .thud{position:absolute;left:50%;top:calc(var(--sat) + 60px);transform:translateX(-50%);z-index:4;display:flex;gap:8px;align-items:center;pointer-events:none}
+#tower .tfl{font-family:Jua;font-size:30px;color:#fff;text-shadow:0 4px 0 #1b1d40;background:linear-gradient(#7a52f0,#3b41b8);border:3px solid #fff;border-radius:16px;padding:2px 14px}
+#tower .tdots{display:flex;gap:5px}#tower .tdots i{width:16px;height:16px;border-radius:50%;background:#ffffff40;border:2px solid #fff}#tower .tdots i.on{background:#7bd64a}
+.ttime{position:absolute;left:12px;right:12px;top:calc(var(--sat) + 108px);z-index:4;height:16px;border-radius:8px;background:#0b0f33;border:3px solid #fff;overflow:hidden;max-width:520px;margin:0 auto}
+.ttime i{display:block;height:100%;background:linear-gradient(90deg,#7bd64a,#ffd23f);transition:background .3s}.ttime i.low{background:#ff5f6d}
+.ttime b{position:absolute;inset:0;text-align:center;font-family:Jua;font-weight:400;font-size:12px;line-height:10px;color:#fff;text-shadow:0 1px 0 #000}
+.tq{position:absolute;left:8px;right:8px;bottom:calc(var(--sab) + 10px);z-index:5;max-width:560px;margin:0 auto;background:linear-gradient(#fffdf2,#fff3c8);color:#1b1d40;border:4px solid #ffd96b;border-radius:22px;box-shadow:0 6px 0 #b98d12;padding:10px 12px;text-align:center}
+.tq .tt{font-size:13px;font-weight:800;color:#5a5f8f}.tq .qx{font-family:Jua;font-size:clamp(22px,6.4vw,32px);line-height:1.25;margin:4px 0 8px}.tq .qx small{display:block;font-family:"Noto Sans KR";font-size:14px;font-weight:800;color:#5a5f8f}.tq .qx mark{background:#ffd23f;border-radius:4px;padding:0 2px}
+.tq .ch{display:grid;gap:6px}.tq .ch button{min-height:50px;border-radius:14px;font-weight:800;font-size:clamp(15px,4.2vw,19px);border:3px solid #fff;box-shadow:0 4px 0 #0002;color:#1b1d40}
+.tq .ch button.o0{background:#9ee9ff}.tq .ch button.o1{background:#ffc4e1}.tq .ch button.o2{background:#ffe27a}.tq .ch button.no{opacity:.4;animation:shake .35s}.tq .ch button.ok{outline:4px solid #2fbf6f}
+.tq .tfb{font-weight:800;font-size:14px;color:#c0306a;min-height:18px;margin-top:4px}
+.tbig{position:absolute;left:0;right:0;top:36%;z-index:6;text-align:center;pointer-events:none;font-family:Jua;font-size:clamp(40px,12vw,76px);color:#ffd23f;text-shadow:0 6px 0 #5a3c00,0 0 30px #ffd23f88;opacity:0}
+.tbig.on{animation:tbigk 1.5s ease-out}
+@keyframes tbigk{0%{opacity:0;transform:scale(.6)}20%{opacity:1;transform:scale(1.12)}30%{transform:scale(1)}80%{opacity:1}100%{opacity:0;transform:translateY(-30px)}}
+.tbig small{display:block;font-size:clamp(16px,5vw,24px);color:#fff;text-shadow:0 3px 0 #1b1d40}
+</style>
+<section id="tower" class="screen gscreen" hidden aria-label="무한의 탑">
+  <div class="loading" id="tload">불러오는 중…</div>
+  <canvas id="tcv" class="view"></canvas>
+  <div class="hud"><button class="pill ib" data-exit aria-label="그만하기">←</button><div class="pill"><span class="hearts" id="tHearts"></span></div><div class="sp"></div><div class="pill" id="tBest">최고 0층</div><button class="pill ib music" aria-label="음악 켜고 끄기">♪</button></div>
+  <div class="thud"><div class="tfl" id="tFloor">1층</div><div class="tdots" id="tDots"></div></div>
+  <div class="ttime"><i id="tTime"></i><b id="tTimeN"></b></div>
+  <div class="tq" id="tq" hidden></div>
+  <div class="tbig" id="tBig"></div>
+  <div class="flash" id="tflash"></div>
+  <div class="ov" id="tov" hidden></div>
+</section>

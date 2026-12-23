@@ -1,0 +1,112 @@
+/* ================= 그래픽 엔진: 빛 번짐 · 그림자 · 하늘 · 배경 소품 ================= */
+const Gfx=(()=>{
+  const Q=(/[?&]q=(\w+)/.exec(location.search)||[])[1];let level=0,acc=0,cnt=0;const LV=[{dpr:2,post:1,sh:1024},{dpr:1.5,post:1,sh:1024},{dpr:1.25,post:1,sh:512},{dpr:1,post:0,sh:0}];
+  const VS='varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}';
+  function wrap(T,r){
+    const raw=r.render.bind(r),qs=new T.Scene(),qc=new T.Camera(),mesh=new T.Mesh(new T.PlaneGeometry(2,2));mesh.frustumCulled=false;qs.add(mesh);
+    const sm=(fs,u)=>new T.ShaderMaterial({vertexShader:VS,fragmentShader:'varying vec2 vUv;'+fs,uniforms:u,depthTest:false,depthWrite:false});
+    // 하얀 카드·글자는 번지지 않고, 색이 진한 밝은 빛만 번지게
+    const mB=sm('uniform sampler2D t;void main(){vec3 c=texture2D(t,vUv).rgb;float M=max(c.r,max(c.g,c.b)),m=min(c.r,min(c.g,c.b));float s=M>0.?(M-m)/M:0.;gl_FragColor=vec4(c*smoothstep(.9,1.,M)*smoothstep(.35,.7,s),1.);}',{t:{value:null}});
+    const mG=sm('uniform sampler2D t;uniform vec2 d;void main(){vec3 c=texture2D(t,vUv).rgb*.227;c+=(texture2D(t,vUv+d*1.38).rgb+texture2D(t,vUv-d*1.38).rgb)*.316;c+=(texture2D(t,vUv+d*3.23).rgb+texture2D(t,vUv-d*3.23).rgb)*.0703;gl_FragColor=vec4(c,1.);}',{t:{value:null},d:{value:new T.Vector2()}});
+    const mC=sm('uniform sampler2D t,b;uniform float k,vg;void main(){vec3 c=texture2D(t,vUv).rgb;vec3 g=texture2D(b,vUv).rgb*k;c=1.-(1.-c)*(1.-min(g,vec3(1.)));float l=dot(c,vec3(.3,.59,.11));c=mix(vec3(l),c,1.2);vec2 q=vUv-.5;c*=1.-dot(q,q)*vg;gl_FragColor=vec4(c,1.);}',{t:{value:null},b:{value:null},k:{value:.62},vg:{value:.32}});
+    let A=null,B=[],W=0,H=0,my=-1,last=0;const sz=new T.Vector2();
+    const pass=(m,to)=>{mesh.material=m;r.setRenderTarget(to);raw(qs,qc);};
+    function alloc(){if(A){A.dispose();B.forEach(x=>x.dispose());}const o={minFilter:T.LinearFilter,magFilter:T.LinearFilter,format:T.RGBAFormat};
+      A=r.capabilities.isWebGL2?new T.WebGLMultisampleRenderTarget(W,H,{...o,stencilBuffer:true}):new T.WebGLRenderTarget(W,H,{...o,stencilBuffer:true});if('samples' in A)A.samples=4;
+      B=[4,4,10,10].map(d=>new T.WebGLRenderTarget(Math.max(2,W/d|0),Math.max(2,H/d|0),{...o,depthBuffer:false}));}
+    function apply(){my=level;const L=LV[level];r.setPixelRatio(Math.min(devicePixelRatio||1,L.dpr));r.shadowMap.enabled=L.sh>0;}
+    r.shadowMap.type=T.PCFSoftShadowMap;apply();
+    r.render=(sc,cam)=>{const back=Orbit.begin(T,r.domElement,sc,cam);draw(sc,cam);back&&back();};
+    const draw=(sc,cam)=>{
+      const now=performance.now(),dt=now-last;last=now;if(!Q&&dt<400){acc+=dt;if(++cnt>=50){const a=acc/cnt;acc=cnt=0;if(a>27&&level<3)level++;}}
+      if(my!==level){const was=r.shadowMap.enabled;apply();if(was!==r.shadowMap.enabled)sc.traverse(o=>{if(o.material)[].concat(o.material).forEach(m=>m.needsUpdate=true);});if(sc.userData.sun)sc.userData.sun.castShadow=LV[level].sh>0;}
+      frame(T,sc,cam,now);
+      if(!LV[level].post){r.setRenderTarget(null);raw(sc,cam);return;}
+      r.getDrawingBufferSize(sz);if(sz.x!==W||sz.y!==H||!A){W=sz.x;H=sz.y;alloc();}
+      r.setRenderTarget(A);raw(sc,cam);window.__calls=[r.info.render.calls,r.info.render.triangles];const sh=r.shadowMap.autoUpdate;r.shadowMap.autoUpdate=false;
+      mB.uniforms.t.value=A.texture;pass(mB,B[0]);
+      const blur=(a,b)=>{mG.uniforms.t.value=a.texture;mG.uniforms.d.value.set(1/a.width,0);pass(mG,b);mG.uniforms.t.value=b.texture;mG.uniforms.d.value.set(0,1/a.height);pass(mG,a);};
+      blur(B[0],B[1]);mG.uniforms.t.value=B[0].texture;mG.uniforms.d.value.set(0,0);pass(mG,B[2]);blur(B[2],B[3]);blur(B[2],B[3]);
+      add.uniforms.a.value=B[0].texture;add.uniforms.b.value=B[2].texture;pass(add,B[1]);
+      mC.uniforms.t.value=A.texture;mC.uniforms.b.value=B[1].texture;pass(mC,null);r.shadowMap.autoUpdate=sh;};
+    const add=sm('uniform sampler2D a,b;void main(){gl_FragColor=vec4(texture2D(a,vUv).rgb*.55+texture2D(b,vUv).rgb*.9,1.);}',{a:{value:null},b:{value:null}});
+    return r;}
+  /* 매 프레임: 하늘은 카메라를 따라가고, 해 그림자는 보고 있는 곳을 비춘다 */
+  const ndc={};
+  function frame(T,sc,cam,now){const u=sc.userData;if(u.sky){u.sky.position.copy(cam.position);u.sky.material.uniforms.t.value=now/1000;}
+    (u.tick||[]).forEach(f=>f(now/1000));
+    const s=u.sun;if(!s)return;const E=u.envT||{},d=ndc.d||(ndc.d=new T.Vector3());cam.getWorldDirection(d);const gy=u.groundY||0;let k=d.y<-.05?(gy-cam.position.y)/d.y:14;k=Math.min(E.reach||24,Math.max(4,k));
+    const x=cam.position.x+d.x*k,y=u.followY?cam.position.y+d.y*k:gy,z=cam.position.z+d.z*k,o=E.sun||[5,11,6];s.target.position.set(x,y,z);s.position.set(x+o[0],y+o[1],z+o[2]);s.target.updateMatrixWorld();
+    if((u.shT=(u.shT||0)-1)<=0){u.shT=25;sc.traverse(m=>{if(!m.isMesh||m.userData.shd)return;m.userData.shd=1;const mt=Array.isArray(m.material)?m.material[0]:m.material;if(!mt||mt.isMeshBasicMaterial||mt.isShaderMaterial||mt.transparent)return;m.receiveShadow=true;if(!m.userData.noCast)m.castShadow=true;});}}
+  /* --- 하늘 --- */
+  const SKY=`uniform vec3 top,mid,bot,sunC;uniform float t,stars,cloud;uniform vec3 sunD;varying vec3 vP;
+   float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+   float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+   void main(){vec3 d=normalize(vP);float y=d.y;vec3 c=y>0.?mix(mid,top,pow(smoothstep(0.,.62,y),.8)):mix(mid,bot,smoothstep(0.,.45,-y));
+    float s=max(0.,dot(d,normalize(sunD)));c+=sunC*(pow(s,6.)*.28+pow(s,60.)*.35);if(sunC.r>.05)c=mix(c,sunC*1.02,smoothstep(.9915,.993,s));
+    vec2 q=vec2(atan(d.x,-d.z)*3.,y*7.);
+    if(cloud>0.){float v=n(q*1.2+vec2(t*.02,0.))*.6+n(q*2.7+vec2(t*.035,3.))*.3+n(q*6.)*.1;float k=smoothstep(.52,.6,v)*smoothstep(-.32,.05,y)*(1.-smoothstep(.3,.75,y));c=mix(c,mix(mid,vec3(1.),.55),k*cloud);c=mix(c,vec3(1.)*.5+mid*.5,smoothstep(.62,.66,v)*k*cloud*.5);}
+    if(stars>0.){vec2 g=vec2(atan(d.x,-d.z)*26.,y*34.),i=floor(g),f=fract(g)-.5;float r=h(i);float a=step(.86,r)*smoothstep(.16*(r-.8)*5.,0.,length(f+vec2(h(i+7.)-.5,h(i+3.)-.5)*.6));c+=a*stars*(.55+.45*sin(t*2.+r*90.))*smoothstep(-.35,.15,y);}
+    gl_FragColor=vec4(c,1.);}`;
+  function sky(T,sc,E){const c=x=>new T.Color(x);const m=new T.ShaderMaterial({side:T.BackSide,depthWrite:false,depthTest:false,fog:false,vertexShader:'varying vec3 vP;void main(){vP=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:SKY,
+      uniforms:{top:{value:c(E.top)},mid:{value:c(E.mid)},bot:{value:c(E.bot)},sunC:{value:c(E.disc||0)},sunD:{value:new T.Vector3(...(E.discD||[0,.3,-1]))},t:{value:0},stars:{value:E.stars||0},cloud:{value:E.cloud||0}}});
+    const s=new T.Mesh(new T.SphereGeometry(40,32,20),m);s.renderOrder=-100;s.frustumCulled=false;sc.add(s);return s;}
+  const ENV={
+    cave:{top:0x140b46,mid:0x8a4fd0,bot:0x2a1668,disc:0,stars:1.2,cloud:.25,hemi:[0xf4e8ff,0x5a3fb0,.86],sunC:0xffe6c0,sunI:.64,sun:[-5,11,9],fog:[0x4a2f9a,34,80],reach:22},
+    title:{top:0x3a8cf0,mid:0xd8f2ff,bot:0x8fc8f5,disc:0xfff6c8,discD:[-.45,.3,-1],stars:0,cloud:.9,hemi:[0xffffff,0x8fb0e0,.84],sunC:0xfff4dc,sunI:.64,sun:[-6,11,9],fog:[0xc8e8ff,40,95],reach:22},
+    lobby:{top:0x2b2f8f,mid:0xe87bb0,bot:0x6a4bb8,disc:0xffd08a,discD:[.5,.12,-1],stars:.8,cloud:.75,hemi:[0xffe3f2,0x6a4bb8,.78],sunC:0xfff0d8,sunI:.62,sun:[-4,9,6],fog:[0xc86fb4,20,60]},
+    map:{top:0x2f6fd8,mid:0x9fdcf5,bot:0x5f9be8,disc:0xfff0b0,discD:[-.6,.3,-1],stars:0,cloud:.9,hemi:[0xffffff,0x7c9be8,.8],sunC:0xfff4d6,sunI:.6,sun:[-6,12,5],fog:[0x9fd4f2,20,48],reach:20},
+    fish:{top:0x3a3f9e,mid:0xffa27a,bot:0x2a6a9a,disc:0xffe39a,discD:[.12,.1,-1],stars:.35,cloud:.7,hemi:[0xfff0e0,0x3f6fb0,.78],sunC:0xffe0b8,sunI:.6,sun:[-4,9,5],fog:[0xf09a80,22,52]},
+    bell:{top:0x160f3c,mid:0x7a3a8e,bot:0x24124e,disc:0xffe9b0,discD:[-.35,.42,-1],stars:1,cloud:.35,hemi:[0xffe2f0,0x3a2a7a,.72],sunC:0xffe6c0,sunI:.6,sun:[3,11,5],fog:[0x5a2f7c,20,44]},
+    snake:{top:0x3a8fe0,mid:0xbdf0e0,bot:0x7ccf8a,disc:0xfff6c0,discD:[-.5,.3,-1],cloud:.9,hemi:[0xffffff,0x7fbf6a,.78],sunC:0xfff4d0,sunI:.62,sun:[-5,11,4],fog:[0xa8e4cc,22,50]},
+    snake2:{top:0x5a4bd0,mid:0xffc0d8,bot:0xd08ad8,disc:0xfff0c0,discD:[.5,.25,-1],stars:.3,cloud:.9,hemi:[0xfff2fa,0xb07ad0,.8],sunC:0xfff0e0,sunI:.6,sun:[5,11,4],fog:[0xf0b0d4,22,50]},
+    dungeon:{top:0x120a2c,mid:0x4a2352,bot:0x3a1030,disc:0,stars:.5,cloud:.2,hemi:[0xe6d8ff,0x5a2f50,.72],sunC:0xffdcb0,sunI:.6,sun:[-4,11,5],fog:[0x33183f,17,38]},
+    boss:{top:0x0d0a2e,mid:0x5a2a9a,bot:0x1a0c3c,disc:0xc9a6ff,discD:[.35,.4,-1],stars:.8,cloud:.8,hemi:[0xe2d8ff,0x40207a,.74],sunC:0xffe8d0,sunI:.6,sun:[4,12,6],fog:[0x3a1f70,24,50]},
+    tower:{top:0x3a8fe8,mid:0xc8ecff,bot:0x8fd0a0,disc:0xfff0b0,discD:[.4,.35,-1],stars:0,cloud:.9,hemi:[0xffffff,0x90b8e0,.8],sunC:0xfff4dc,sunI:.6,sun:[5,10,7],fog:[0xb0def5,20,52]}};
+  function env(T,sc,name){const E=ENV[name],u=sc.userData;u.envT=E;if(!u.sky)u.sky=sky(T,sc,E);setSky(u.sky,E,E,0);const S=u.sky.material.uniforms;if(E.discD)S.sunD.value.set(...E.discD);
+    if(u.hemi){u.hemi.color.setHex(E.hemi[0]);u.hemi.groundColor.setHex(E.hemi[1]);u.hemi.intensity=E.hemi[2]*.72;}if(u.sun){u.sun.color.setHex(E.sunC);u.sun.intensity=E.sunI*.86;}
+    if(sc.fog){sc.fog.color.setHex(E.fog[0]);sc.fog.near=E.fog[1];sc.fog.far=E.fog[2];}if(sc.background&&sc.background.isColor)sc.background.setHex(E.fog[0]);else sc.background=new T.Color(E.fog[0]);}
+  let ca,cb;function setSky(s,A,B,k){const S=s.material.uniforms;ca=ca||S.top.value.clone();cb=cb||ca.clone();['top','mid','bot'].forEach(q=>S[q].value.copy(ca.setHex(A[q])).lerp(cb.setHex(B[q]),k));S.sunC.value.copy(ca.setHex(A.disc||0)).lerp(cb.setHex(B.disc||0),k);S.stars.value=(A.stars||0)+((B.stars||0)-(A.stars||0))*k;S.cloud.value=(A.cloud||0)+((B.cloud||0)-(A.cloud||0))*k;}
+  /* --- 바닥 무늬 --- */
+  const tc={};function tex(T,kind){if(tc[kind])return tc[kind];const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');let sd=7;const R=()=>(sd=(sd*16807)%2147483647)/2147483647;
+    if(kind==='stone'){x.fillStyle='#f4f4f4';x.fillRect(0,0,128,128);for(let i=0;i<90;i++){x.fillStyle=`rgba(${R()<.5?'0,0,0':'255,255,255'},${.03+R()*.05})`;x.beginPath();x.arc(R()*128,R()*128,3+R()*14,0,7);x.fill();}
+      const g=(a,b,w,h,s)=>{x.fillStyle=s;x.fillRect(a,b,w,h);};g(0,0,128,7,'#ffffffcc');g(0,0,7,128,'#ffffff99');g(0,119,128,9,'#00000038');g(119,0,9,128,'#0000002c');x.strokeStyle='#00000022';x.lineWidth=2;x.beginPath();x.moveTo(30,20);x.lineTo(44,40);x.lineTo(38,56);x.stroke();}
+    else if(kind==='grass'){x.fillStyle='#f2f2f2';x.fillRect(0,0,128,128);for(let i=0;i<150;i++){const a=R()*128,b=R()*128;x.strokeStyle=R()<.5?'#00000016':'#ffffff';x.lineWidth=3;x.beginPath();x.moveTo(a,b);x.lineTo(a+(R()-.5)*8,b-7-R()*7);x.stroke();}}
+    else if(kind==='brick'){x.fillStyle='#d5d5d5';x.fillRect(0,0,128,128);for(let j=0;j<4;j++)for(let i=-1;i<3;i++){const v=225+R()*30|0;x.fillStyle=`rgb(${v},${v},${v})`;x.fillRect(i*64+(j%2)*32+2,j*32+2,60,28);x.fillStyle='#ffffff88';x.fillRect(i*64+(j%2)*32+2,j*32+2,60,4);x.fillStyle='#00000022';x.fillRect(i*64+(j%2)*32+2,j*32+26,60,4);}}
+    const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=4;return tc[kind]=t;}
+  const RAMP={};
+  function rim(m,k=.34){m.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <dithering_fragment>',`#include <dithering_fragment>
+     float rm=smoothstep(.55,.95,1.-clamp(dot(normalize(vViewPosition),normal),0.,1.));gl_FragColor.rgb+=(gl_FragColor.rgb*.55+vec3(.16,.18,.24))*rm*.8*${k.toFixed(2)}*clamp(normal.y*.7+.55,0.,1.);`);};return m;}
+  return {wrap,env,ENV,setSky,tex,rim,get level(){return level;}};})();
+/* 배경 소품: 나무·꽃·구름·떠 있는 섬·등불 */
+function props(V){const {T,toon,emi,bas,rb}=V,P={};const g0={};const geo=(k,f)=>g0[k]||(g0[k]=f());
+  const OLm=new T.MeshBasicMaterial({color:0x1b1d40,side:T.BackSide});
+  P.ball=(r,m,x,y,z,par,ol=true,sx=1,sy=1,sz=1)=>{const b=new T.Mesh(geo('s'+r,()=>new T.SphereGeometry(r,24,18)),m);b.position.set(x,y,z);b.scale.set(sx,sy,sz);par.add(b);if(ol){const e=new T.Mesh(b.geometry,OLm);const k=1+.03/r;e.scale.set(k,k,k);b.add(e);}return b;};
+  P.tree=(par,x,z,s=1,c=0x4fc46a,y=0)=>{const g=new T.Group();const tr=new T.Mesh(geo('tr',()=>new T.CylinderGeometry(.14,.22,1,8)),toon(0x8a5a34));tr.position.y=.5;g.add(tr);const m=toon(c),m2=toon(V.tint(c,0xffffff,.22));P.ball(.75,m,0,1.45,0,g,false);P.ball(.55,m,.5,1.2,.1,g,false);P.ball(.55,m,-.48,1.25,-.1,g,false);P.ball(.45,m2,.08,1.95,.12,g,false);g.position.set(x,y,z);g.scale.setScalar(s);g.rotation.y=Math.random()*6;par.add(g);return g;};
+  P.pine=(par,x,z,s=1,c=0x2f9e78,y=0)=>{const g=new T.Group();const tr=new T.Mesh(geo('tr',()=>new T.CylinderGeometry(.14,.22,1,8)),toon(0x6a4428));tr.position.y=.4;g.add(tr);[[1,1.1,1.15],[.78,1,1.75],[.52,.9,2.35]].forEach(([r,h,y2],i)=>{const k=new T.Mesh(geo('pn'+i,()=>new T.ConeGeometry(r,h,8)),toon(i%2?V.tint(c,0xffffff,.14):c));k.position.y=y2;g.add(k);});g.position.set(x,y,z);g.scale.setScalar(s);par.add(g);return g;};
+  P.flower=(par,x,z,c,y=0,s=1)=>{const g=new T.Group();const st=new T.Mesh(geo('st',()=>new T.CylinderGeometry(.025,.03,.3,5)),toon(0x3fa04f));st.position.y=.15;g.add(st);for(let i=0;i<5;i++){const a=i/5*6.28;const p=new T.Mesh(geo('pt',()=>new T.SphereGeometry(.075,8,6)),toon(c));p.position.set(Math.cos(a)*.1,.32,Math.sin(a)*.1);g.add(p);}const m=new T.Mesh(geo('pt',()=>0),toon(0xffd23f));m.position.y=.35;g.add(m);g.position.set(x,y,z);g.scale.setScalar(s);par.add(g);return g;};
+  P.cloud=(par,x,y,z,s=1,c=0xffffff)=>{const g=new T.Group(),m=toon(c);[[0,0,0,.9],[.9,-.12,.1,.65],[-.95,-.1,0,.7],[.35,.4,-.1,.6],[-.4,.35,.1,.55],[1.5,-.25,0,.4],[-1.55,-.25,0,.42]].forEach(([a,b,d,r])=>{const o=new T.Mesh(geo('cl',()=>new T.SphereGeometry(1,16,12)),m);o.position.set(a,b,d);o.scale.set(r,r*.8,r);o.userData.shd=1;g.add(o);});g.position.set(x,y,z);g.scale.setScalar(s);par.add(g);return g;};
+  P.isle=(par,x,y,z,s=1,c=0x6fd07a)=>{const g=new T.Group();const a=new T.Mesh(geo('ia',()=>new T.CylinderGeometry(1.6,1.35,.45,10)),toon(c));g.add(a);const b=new T.Mesh(geo('ib',()=>new T.ConeGeometry(1.4,2.2,9)),toon(0x9a6fb0));b.rotation.x=Math.PI;b.position.y=-1.3;g.add(b);P.tree(g,.4,-.2,.7,0x4fc48a,.2);P.tree(g,-.7,.2,.45,0xff9fc8,.2);g.position.set(x,y,z);g.scale.setScalar(s);par.add(g);return g;};
+  P.lantern=(par,x,y,z,c=0xff7a4a,s=1)=>{const g=new T.Group();const b=new T.Mesh(geo('ln',()=>new T.SphereGeometry(.42,14,10)),emi(c,c,.75));b.scale.y=1.12;g.add(b);[-.45,.45].forEach(q=>{const k=new T.Mesh(geo('lc',()=>new T.CylinderGeometry(.2,.2,.1,10)),toon(0xffd23f));k.position.y=q;g.add(k);});const tl=new T.Mesh(geo('lt',()=>new T.CylinderGeometry(.03,.06,.4,5)),toon(0xffd23f));tl.position.y=-.7;g.add(tl);g.position.set(x,y,z);g.scale.setScalar(s);par.add(g);return g;};
+  P.mush=(par,x,z,s=1,c=0xff5f7a,y=0)=>{const g=new T.Group();const st=new T.Mesh(geo('ms',()=>new T.CylinderGeometry(.16,.22,.5,10)),toon(0xfff2dc));st.position.y=.25;g.add(st);const cp=new T.Mesh(geo('mc',()=>new T.SphereGeometry(.5,16,8,0,6.3,0,Math.PI/2)),toon(c));cp.position.y=.42;g.add(cp);for(let i=0;i<5;i++){const a=i*1.26,d=new T.Mesh(geo('pt',()=>0),toon(0xffffff));d.position.set(Math.cos(a)*.36,.72,Math.sin(a)*.36);g.add(d);}g.position.set(x,y,z);g.scale.setScalar(s);par.add(g);return g;};
+  geo('pt',()=>new T.SphereGeometry(.075,8,6));
+  return P;}
+/* ================= 안내 친구들 (12지신이 아닌, 동굴에 사는 새 캐릭터) ================= */
+/* ================= 묶어 그리기: 움직이지 않는 조각들을 재질별로 합쳐 태블릿에서도 가볍게 ================= */
+const Bake=(()=>{
+  function merge(T,list,rootInv){const by=new Map();list.forEach(m=>{const k=m.material.uuid;(by.get(k)||by.set(k,[]).get(k)).push(m);});const out=[],M=new T.Matrix4(),N=new T.Matrix3(),a=new T.Vector3();
+    by.forEach(ms=>{let vc=0,ic=0;ms.forEach(m=>{const g=m.geometry;vc+=g.attributes.position.count;ic+=g.index?g.index.count:g.attributes.position.count;});const mat=ms[0].material,p=new Float32Array(vc*3),n=new Float32Array(vc*3),uv=mat.map?new Float32Array(vc*2):null,ix=new Uint32Array(ic);let v=0,i=0;
+      ms.forEach(m=>{const g=m.geometry,gp=g.attributes.position,gn=g.attributes.normal,gu=g.attributes.uv,c=gp.count;M.multiplyMatrices(rootInv,m.matrixWorld);N.getNormalMatrix(M);const flip=M.determinant()<0;
+        for(let k=0;k<c;k++){a.fromBufferAttribute(gp,k).applyMatrix4(M);p[(v+k)*3]=a.x;p[(v+k)*3+1]=a.y;p[(v+k)*3+2]=a.z;a.fromBufferAttribute(gn,k).applyMatrix3(N).normalize();n[(v+k)*3]=a.x;n[(v+k)*3+1]=a.y;n[(v+k)*3+2]=a.z;if(uv&&gu){uv[(v+k)*2]=gu.getX(k);uv[(v+k)*2+1]=gu.getY(k);}}
+        const q=g.index?g.index.count:c;for(let k=0;k<q;k+=3){const A=g.index?g.index.getX(k):k,B=g.index?g.index.getX(k+1):k+1,C=g.index?g.index.getX(k+2):k+2;ix[i++]=v+A;ix[i++]=v+(flip?C:B);ix[i++]=v+(flip?B:C);}v+=c;});
+      const G=new T.BufferGeometry();G.setAttribute('position',new T.BufferAttribute(p,3));G.setAttribute('normal',new T.BufferAttribute(n,3));if(uv)G.setAttribute('uv',new T.BufferAttribute(uv,2));G.setIndex(new T.BufferAttribute(ix,1));const o=new T.Mesh(G,mat);o.userData.baked=1;if(ms[0].userData.shd)o.userData.shd=1;out.push(o);});return out;}
+  const ok=m=>m.isMesh&&!m.isInstancedMesh&&m.material&&!Array.isArray(m.material)&&!m.material.transparent&&m.geometry.attributes.normal&&m.visible;
+  /* 관절(userData에 적힌 묶음)은 그대로 두고 그 안의 조각만 합친다 */
+  function joints(T,root){const keep=new Set([root]),add=x=>{if(x&&x.isObject3D)keep.add(x);else if(Array.isArray(x))x.forEach(add);};Object.values(root.userData).forEach(add);root.updateMatrixWorld(true);const g=new Map();
+    (function walk(o,J){for(const c of o.children){const K=keep.has(c);if(!K&&ok(c))(g.get(J)||g.set(J,[]).get(J)).push(c);walk(c,K?c:J);}})(root,root);
+    g.forEach((ms,J)=>{const inv=new T.Matrix4().copy(J.matrixWorld).invert(),nw=merge(T,ms,inv),left=[];ms.forEach(m=>{m.children.slice().forEach(c=>{if(!ms.includes(c))left.push([c,m]);});});left.forEach(([c])=>J.attach(c));ms.forEach(m=>m.parent&&m.parent.remove(m));nw.forEach(m=>J.add(m));});return root;}
+  /* 배경 묶음: z 방향으로 나누어 합치기 */
+  function stat(T,grp,chunk=0){grp.updateMatrixWorld(true);const inv=new T.Matrix4().copy(grp.matrixWorld).invert(),B=new Map(),w=new T.Vector3(),rest=[];grp.traverse(m=>{if(m===grp)return;if(ok(m)){w.setFromMatrixPosition(m.matrixWorld);const k=chunk?Math.floor(w.z/chunk):0;(B.get(k)||B.set(k,[]).get(k)).push(m);}else if(!m.children.length&&!m.isGroup)rest.push(m);});
+    const nw=[];B.forEach(ms=>nw.push(...merge(T,ms,inv)));rest.forEach(m=>grp.attach(m));grp.children.slice().forEach(c=>{if(!rest.includes(c))grp.remove(c);});nw.forEach(m=>grp.add(m));return grp;}
+  function free(o){o&&o.traverse(m=>{if(m.userData.baked)m.geometry.dispose();});}
+  return {joints,stat,free};})();

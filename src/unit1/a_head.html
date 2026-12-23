@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>십이지 탐험대 · 큰 수</title>
+<meta name="claude:search" content="초등 4학년 1학기 1단원 '큰 수' 수학 게임 앱입니다. 3D 로비에서 직접 만든 블록 캐릭터로 탐험 지도를 따라 이야기, 개념 탐구 미션, 던전 탈출, 숫자 뱀, 보스전을 차례로 깹니다. 한 기기에서 1~4인 대결과 3단계 난이도, 오늘의 도전, 캐릭터 꾸미기를 지원합니다. 교육용 게임, 자릿값 학습, 파티 게임.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#10133a;--card:#1b1f52;--ink:#eef0ff;--soft:#a9aee0;--line:#2e3470;--indigo:#3b41b8;--deep:#151a4a;--gold:#ffcf3a;--cyan:#55dcff;--pink:#ff8fc7;--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+h1,h2,h3,.jua{font-family:Jua,"Noto Sans KR",sans-serif;font-weight:400;line-height:1.15;margin:0}
+button{font:inherit;cursor:pointer;border:0;color:inherit;-webkit-tap-highlight-color:transparent}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+[hidden]{display:none!important}
+.screen{position:fixed;inset:0;z-index:30;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+.scroll-screen{position:fixed;inset:0;z-index:30;overflow-y:auto;background:radial-gradient(120% 70% at 50% 0%,#2a2f8f 0%,#141846 55%,#0b0e30 100%)}
+.gbtn{font-family:Jua;font-size:20px;min-height:54px;padding:8px 20px;border-radius:18px;background:linear-gradient(#ffe77a,#f5b400);color:#3b2a00;border:3px solid #fff3b8;box-shadow:0 6px 0 #9c7300,0 10px 18px #0006}
+.gbtn:active{transform:translateY(4px);box-shadow:0 2px 0 #9c7300}
+.gbtn.b{background:linear-gradient(#7fe9ff,#2fb2ee);color:#062a46;border-color:#d4f7ff;box-shadow:0 6px 0 #1a6f99,0 10px 18px #0006}
+.gbtn.g{background:linear-gradient(#a6f08f,#4fc23a);color:#0f3a06;border-color:#e2ffd6;box-shadow:0 6px 0 #2c7a1d,0 10px 18px #0006}
+.gbtn.p{background:linear-gradient(#ffb3d9,#ff5fa8);color:#4a0828;border-color:#ffe0ef;box-shadow:0 6px 0 #a8326a,0 10px 18px #0006}
+.gbtn.v{background:linear-gradient(#c3a8ff,#7a52f0);color:#fff;border-color:#e6dcff;box-shadow:0 6px 0 #4a2ca8,0 10px 18px #0006}
+.gbtn.ghost{background:#ffffff1c;color:#fff;border-color:#ffffff55;box-shadow:0 5px 0 #0006}
+.pill{background:linear-gradient(#232a7a,#151a52);color:#fff;border:2px solid #4b56c8;box-shadow:0 3px 0 #0a0d33,inset 0 1px 0 #ffffff30;border-radius:14px;padding:3px 10px;font-family:Jua;font-size:17px;display:flex;align-items:center;gap:5px;white-space:nowrap;min-height:38px}
+.pill svg{flex:none}
+.pill.ib{width:40px;justify-content:center;padding:0;cursor:pointer;font-size:18px}
+.sp{flex:1}
+.bar{position:sticky;top:0;z-index:5;display:flex;gap:6px;align-items:center;padding:calc(var(--sat) + 8px) 10px 8px;background:linear-gradient(#0b0e30f2,#0b0e30c0 70%,#0b0e3000)}
+.bar h2{font-size:22px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.thumb{width:40px;height:40px;border-radius:12px;background:#ffffff18;flex:none;object-fit:cover}
+img.pimg{object-fit:contain}.av img.pimg{width:100%;height:100%}
+@keyframes bob{50%{transform:translateY(-8px)}}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#orbReset{position:fixed;left:12px;top:calc(var(--sat) + 92px);z-index:45;font-family:Jua;font-size:16px;color:#fff;background:#1b1f52d9;border:2px solid #ffffff66;border-radius:999px;padding:8px 14px}#orbReset[hidden]{display:none}
+</style>
+</head>
+<body>

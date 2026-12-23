@@ -1,0 +1,44 @@
+/* ================= 1단원 오프닝: 살금살금 보석 동굴 → 루미가 수를 깨움 → 1억에 금화가 쏟아짐 ================= */
+const INTRO=(()=>{const N=[['1','일'],['10','십'],['100','백'],['1,000','천'],['10,000','만!'],['100,000','십만'],['1,000,000','백만'],['10,000,000','천만'],['100,000,000','1억!!']],S0=4,DT=.3;let tiles=[],C={},rain=[],cart;
+  const cl=x=>Math.max(0,Math.min(1,x)),ez=k=>k*k*(3-2*k);
+  const face=(X,d)=>{const {v,T}=X;return new T.MeshBasicMaterial({map:v.canvasTex(128,128,x=>{const g=x.createLinearGradient(0,0,0,128);g.addColorStop(0,'#fff6c8');g.addColorStop(1,'#ffc93a');x.fillStyle=g;x.fillRect(0,0,128,128);x.strokeStyle='#b97a00';x.lineWidth=10;x.strokeRect(5,5,118,118);x.font='100px Jua, sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillStyle='#2a1f6e';x.fillText(d,64,70);})});};
+  return {cave:1,LG:7.7,env:'cave',ground:[0x8f7be0,0x4a3490,0xc9b2ff],cap:[[.3,2.5,'쉿… 여기가 큰 수 동굴이야'],[2.7,3.9,'보석 요정 루미가 나타났다!'],[4,6.4,'0이 하나씩 늘어난다…!'],[6.5,7.6,'1억 금화가 와르르!']],
+    cam:(d,pt)=>[[0,[-4.6,1.5,pt?14:8.5],[-4.4,2,1.5]],[2.5,[.4,2,pt?15.5:9.5],[.2,2.3,1.5]],[3.8,[0,3,pt?18:11],[0,3.6,0]],[6.5,[-1.4,4.4,pt?d*.93:12.8],[0,4,-1]]],
+    shake:t=>t>6.35&&t<7.3?.07*(7.3-t):t>S0+3.9*DT&&t<S0+5.2*DT?.05:0,
+    build(X){const {T,v,sc,st,P,toon,rb}=X;X.count=0;
+      for(let i=0;i<34;i++){const a=Math.PI*(i/33),r=12.5+(i%3)*1.4,m=new T.Mesh(new T.DodecahedronGeometry(2+(i%4)*.55),toon([0x5a429e,0x6a50b4,0x4c378c][i%3]));m.position.set(Math.cos(a)*r,Math.sin(a)*r*.95-.6,-9-(i%2)*2);m.rotation.set(i,i*2,0);st.add(m);}
+      for(let i=0;i<15;i++){const x=(i-7)*1.75,h=1.8+((i*7)%5)*.7,m=new T.Mesh(new T.ConeGeometry(.5,h,7),toon(0x7a60c4));m.rotation.x=Math.PI;m.position.set(x,12.6-Math.abs(x)*.42-h/2,-8);st.add(m);}
+      [[-6.4,-3.6,2.7,0],[6.5,-3.4,2.9,1],[-4.2,-5.6,2.2,2],[4.3,-5.8,2.3,3],[-8.2,-.6,1.7,1],[8.3,-.4,1.8,2],[0,-6.6,1.9,0]].forEach(([x,z,s,c])=>v.crystal(st,x,z,s,c));
+      const gm=toon(0xffcf3a),gd=toon(0xe8a41a);[[-3.6,-2.8],[3.7,-2.7],[-6.2,1.6],[6.3,1.8]].forEach(([x,z],q)=>{for(let k=0;k<26;k++){const a=k*2.4,r=(1-k/26)*1.25,c=new T.Mesh(new T.CylinderGeometry(.24,.24,.08,14),k%3?gm:gd);c.position.set(x+Math.cos(a)*r,.06+k*.045,z+Math.sin(a)*r*.8);c.rotation.set((k%5-2)*.16,0,(k%4-1.5)*.2);st.add(c);}});
+      // 달려 들어오는 금화 수레
+      cart=new T.Group();sc.add(cart);const cb=toon(0x6a4a8a);rb(3.1,1.05,1.9,.16,cb,0,1.0,0,cart);rb(3.3,.18,2.1,.07,toon(0xffcf3a),0,1.5,0,cart);cart.userData.w=[-.95,.95].map(x=>{const w=new T.Group();w.position.set(x,.42,.9);cart.add(w);const q=new T.Mesh(new T.CylinderGeometry(.42,.42,.18,18),toon(0x3a3560));q.rotation.x=Math.PI/2;w.add(q);rb(.66,.1,.22,.03,toon(0xffcf3a),0,0,.02,w,false);return w;});
+      const H=X.H;C={ti:H.who('tiger',{zoutfit:'basic'},1.4),ra:H.who('rabbit',{zoutfit:'chima',zcol:'yellow'},1.4),mo:H.who('monkey',{zoutfit:'rain',zcol:'mint',zhat:'none'},1.4),rat:H.who('rat',{zoutfit:'sport',zcol:'sky'},1.1),pig:H.who('pig',{zoutfit:'basic'},1.1),ru:H.spirit('rumi',1.12),mm:H.spirit('moa',.8),kr:H.spirit('kri',.85)};
+      // 호랑이의 등불, 원숭이가 번쩍 드는 1억 금화
+      const lp=new T.Group();lp.position.set(0,-.62,.12);C.lp=lp;C.ti.userData.ar.add(lp);rb(.3,.08,.3,.03,toon(0x5a3a8a),0,.2,0,lp);P.ball(.17,v.emi(0xffe9a0,0xffb000,.9),0,0,0,lp);rb(.3,.08,.3,.03,toon(0x5a3a8a),0,-.2,0,lp);
+      const bc=new T.Group();sc.add(bc);C.coin=bc;const q0=new T.Mesh(new T.CylinderGeometry(.8,.8,.2,28),toon(0xffc93a));q0.rotation.x=Math.PI/2;bc.add(q0);const q1=new T.Mesh(new T.CircleGeometry(.64,28),new T.MeshBasicMaterial({map:v.canvasTex(128,128,x=>{x.fillStyle='#ffe58a';x.fillRect(0,0,128,128);x.font='70px Jua, sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillStyle='#b06a00';x.fillText('1억',64,70);})}));q1.position.z=.11;bc.add(q1);
+      const cg=new T.CylinderGeometry(.2,.2,.06,12),cm=toon(0xffd23f);rain=Array.from({length:46},(_,i)=>{const c=new T.Mesh(cg,cm);c.userData={x:(Math.sin(i*12.9)*.5)*11,z:-3+((i*7)%10)*.55,d:((i*13)%46)/46*1.3,s:2+i%5};sc.add(c);return c;});
+      const sd=v.toon(0xf0b020),one=face(X,'1'),zero=face(X,'0');tiles=N.map((_,i)=>{const b=new T.Mesh(new T.BoxGeometry(1.15,1.15,.5),[sd,sd,sd,sd,i?zero:one,sd]);sc.add(b);const a=Math.PI*(.9-i/8*.8);b.userData.F=[Math.cos(a)*5.2,1.9+Math.sin(a)*4.1,-3.4,(a-Math.PI/2)*.55];return b;});},
+    reset(){tiles.forEach(b=>b.userData.hit=0);rain.forEach(c=>c.userData.g=0);},
+    count:t=>{if(t<S0||t>7.5)return '';const k=Math.min(8,Math.floor((t-S0)/DT));return `${N[k][0]}<small>${N[k][1]}</small>`;},
+    update(X,t0,dt,t){tiles.forEach((b,i)=>{const u=b.userData,k=Math.max(0,Math.min(1,(t0-S0-i*DT+.2)/.25)),[x,y,z,rz]=u.F;b.visible=k>0;b.position.set(x,y+(1-k)*7+(k>=1?Math.sin(t*2+i*.6)*.12:0),z);b.rotation.set(0,k>=1?Math.sin(t*1.3+i)*.18:(1-k)*5,rz);if(k>=1&&!u.hit){u.hit=1;if(t0<7.4){beep(330*Math.pow(2,i/7),.14,'triangle',.08);X.fx.burst(x,y,z+.6,[0xffd23f,0xffffff,0x8fe3ff],i===4||i===8?46:16,i===4||i===8?9:5);}}});
+      const H=X.H,{ti,ra,mo,rat,pig,ru,mm,kr,coin}=C,n=Math.floor((t0-S0)/DT),D=t0>9.2;
+      // 1막: 살금살금 - 용감한 호랑이, 겁난 토끼, 두리번 원숭이
+      if(t0<2.6){const k=cl(t0/2.5);[[ti,-3.2,-.75,2.2,0],[ra,-5.9,-3.2,1.7,.4],[mo,-7.9,1.6,.3,.9]].forEach(([m,a,b,z,o])=>{H.walk(m,a+(b-a)*k,z,1.0,t+o,.95,.05);m.rotation.x=.1;});
+        ti.userData.ar.rotation.set(-1.35,0,.1);H.ex(ti,'brave','smile');ra.userData.al.rotation.set(-1.7,0,.5);ra.userData.ar.rotation.set(-1.7,0,-.5);ra.userData.head.rotation.z=Math.sin(t*24)*.03;H.ex(ra,'sad','frown');mo.userData.head.rotation.y=Math.sin(t*2.6)*.75;H.ex(mo,'dot','o');coin.visible=false;}
+      else{const up=t0<S0+.2,big=n>=4;
+        H.stand(ti,-.75,2.2,D?.35:0,t);const u=ti.userData;if(up){u.head.rotation.x=-.3;H.ex(ti,'wow','o');u.ar.rotation.set(-1.35,0,.1);}else{u.head.rotation.x=-.2;u.ar.rotation.set(0,0,2.0+Math.sin(t*3)*.15);u.al.rotation.set(-.4,0,-.5);H.ex(ti,'brave',big?'grin':'smile');if(D)u.head.rotation.y=Math.sin(t*.9)*.35;}
+        // 토끼: 만에서 깜짝 놀라 엉덩방아, 나중엔 앉아서 금화를 센다
+        const f=cl((t0-S0-4*DT)/.35);H.stand(ra,-3.3,1.9,.3,t);const r=ra.userData;if(up||!big){r.al.rotation.set(-1.6,0,.45);r.ar.rotation.set(-1.6,0,-.45);r.head.rotation.x=-.2;H.ex(ra,up?'sad':'wow','o');}else{ra.position.y=-.3*f+Math.sin(f*3.14)*.8;r.ll.rotation.x=r.lr.rotation.x=-1.4;r.al.rotation.set(.5,0,-.5);r.ar.rotation.set(.5,0,.5);r.head.rotation.x=-.16;H.ex(ra,'wow','o');if(D){const c=Math.floor(t*1.6)%2;r.ar.rotation.set(-1.1-(c?.35:0),0,.1);r.al.rotation.set(-1.1-(c?0:.35),0,-.1);r.head.rotation.x=.1;H.ex(ra,'sparkle','smile');}}
+        // 원숭이: 떨어진 1억 금화를 받아 번쩍
+        H.stand(mo,1.75,1.8,-.3,t);const m=mo.userData,g=cl((t0-6.6)/.45);if(t0<6.5){m.ar.rotation.set(-1.9,0,-.3);m.head.rotation.z=.16;m.head.rotation.x=-.15;H.ex(mo,big?'star':'dot',big?'o':'smile');}else{m.al.rotation.z=-2.35;m.ar.rotation.z=2.35;mo.position.x+=Math.sin(t*2.2)*.09;mo.rotation.z=Math.sin(t*2.2)*.05;H.ex(mo,'star','grin');}
+        coin.visible=g>0;coin.position.set(mo.position.x,3.75+(1-g*g)*7,1.8);coin.rotation.y=(1-g)*9-.15+Math.sin(t*2.2)*.12;}
+      // 루미: 나선으로 내려와 지팡이로 수를 깨운다
+      ru.visible=t0>2.2;if(ru.visible){const k=ez(cl((t0-2.2)/1.35)),a=(1-k)*7;H.fly(ru,Math.sin(a)*4*(1-k),2.75+(1-k)*7,.2+Math.cos(a)*2*(1-k),(1-k)*3,t);const w=ru.userData;if(t0<6.6&&t0>S0-.35){const c=((t0-S0)/DT)%1;w.ar.rotation.set(0,0,2.3-Math.max(0,c)*.9);H.ex(ru,'sparkle','smile');}else if(t0>6.6){w.ar.rotation.set(0,0,2.2+Math.sin(t*2)*.12);H.ex(ru,t0<8?'happy':'sparkle',t0<8?'grin':'smile');}if(k<1&&Math.random()<dt*40)X.fx.burst(ru.position.x,ru.position.y+.6,ru.position.z,[0x8ff4ff,0xff9fdc,0xffffff],3,2);}
+      // 금화 비
+      rain.forEach(c=>{const u=c.userData,q=t0-6.45-u.d;c.visible=q>0;if(q>0){const h=11-q*q*8,y=Math.max(.05,h);c.position.set(u.x,y,u.z);y>.06?c.rotation.set(q*u.s*2,0,q*u.s):c.rotation.set(0,0,0);if(h<=.05&&!u.g){u.g=1;if(t0<8.6&&u.s<4)beep(1200+u.s*170,.05,'triangle',.03);}}});
+      // 수레를 탄 쥐(별눈)와 돼지(신남)
+      const k=cl((t0-6.7)/.95),cx=12-(12-4.2)*(1-(1-k)**3);cart.position.set(cx,0,-.9);cart.rotation.z=k>0&&k<1?Math.sin(t*30)*.03:0;cart.userData.w.forEach(w=>w.rotation.z=(12-cx)*2);cart.visible=t0>6.6;[[rat,-.75],[pig,.75]].forEach(([m,o],i)=>{m.visible=cart.visible;H.stand(m,cx+o,-.9,-.25,t+i);m.position.y=.95;const u=m.userData;if(k<1){u.al.rotation.z=-2.7;u.ar.rotation.z=2.7;H.ex(m,'wow','o');}else if(i){u.ar.rotation.z=2.5+Math.sin(t*7)*.3;H.ex(m,'happy','grin');}else{u.head.rotation.x=.2;u.al.rotation.x=u.ar.rotation.x=-1.1+Math.sin(t*5)*.2;H.ex(m,'star','cat');}});
+      // 모아와 크리는 마지막에 합류
+      [[mm,-2.7,2.9,-1],[kr,3.7,3.7,-1.6]].forEach(([m,x,y,z],i)=>{const k=ez(cl((t0-7.2-i*.25)/.9));m.visible=k>0;if(k)H.fly(m,x+(i?1:-1)*(1-k)*7,y,z,.3,t+1+i);if(k&&!i)m.userData.ar.rotation.z=1.9+Math.sin(t*4)*.25;});
+      C.lp.rotation.x=-ti.userData.ar.rotation.x;C.lp.rotation.z=-ti.userData.ar.rotation.z;C.lp.visible=t0<S0+.2;
+    }};})();

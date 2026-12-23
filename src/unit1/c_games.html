@@ -1,0 +1,186 @@
+
+<!-- ========== 게임 공용 ========== -->
+<style>
+.gscreen{background:#0d1135}
+.gscreen>canvas.view{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hud{position:absolute;left:8px;right:8px;top:calc(var(--sat) + 8px);display:flex;gap:6px;z-index:3;align-items:center;pointer-events:none;flex-wrap:wrap}
+.hud>*{pointer-events:auto}
+.hearts{display:flex;gap:2px}.hearts svg{width:20px;height:20px}
+.chips{display:flex;gap:4px;flex-wrap:wrap}
+.chip{display:flex;align-items:center;gap:4px;border-radius:12px;padding:2px 8px 2px 2px;font-family:Jua;font-size:15px;color:#1b1d40;border:2px solid #fff;box-shadow:0 3px 0 #0006;min-height:34px}
+.chip img{width:28px;height:28px;border-radius:8px;background:#fff8}
+.joy{position:absolute;width:112px;height:112px;margin:-56px 0 0 -56px;border-radius:50%;background:radial-gradient(#ffffff10,#ffffff22);border:3px solid var(--jc,#ffffff55);z-index:4;pointer-events:none;opacity:.4;transition:opacity .15s}
+.joy.on{opacity:1}
+.joy .knob{position:absolute;left:50%;top:50%;width:50px;height:50px;margin:-25px 0 0 -25px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--jc,#dfe3ff));box-shadow:0 4px 0 #0006;display:grid;place-items:center;font-family:Jua;font-size:14px;color:#1b1d40}
+.zline{position:absolute;z-index:2;pointer-events:none;background:#ffffff25}
+.jhint{position:absolute;left:50%;bottom:calc(var(--sab) + 6px);transform:translateX(-50%);font-size:12px;font-weight:800;color:#aeb4ef;z-index:3;pointer-events:none;white-space:nowrap}
+.campanel{position:absolute;right:10px;top:calc(var(--sat) + 64px);z-index:8;background:#fffdf2;color:#1b1d40;border:3px solid #ffd96b;box-shadow:0 5px 0 #b98d12,0 10px 24px #0008;border-radius:18px;padding:8px;display:grid;gap:6px;width:170px;animation:pop .25s}
+.campanel[hidden]{display:none}.campanel b{font-family:Jua;font-weight:400;font-size:17px;text-align:center}
+.campanel .cpr{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.campanel button{min-height:52px;border-radius:12px;background:#ecebff;border:2px solid #c9ccf5;box-shadow:0 3px 0 #8f95d8;font-family:Jua;font-size:22px;color:#1b1d40;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.campanel button small{font-size:12px;margin-top:2px}
+.campanel button.wide{grid-column:1/-1;font-size:16px;min-height:42px}
+.campanel button:active{transform:translateY(2px);box-shadow:0 1px 0 #8f95d8}
+.acts{position:absolute;right:14px;bottom:calc(var(--sab) + 22px);display:flex;gap:10px;z-index:4;align-items:flex-end}
+.act{position:relative;width:64px;height:64px;border-radius:50%;font-family:Jua;font-size:17px;color:#fff;background:radial-gradient(circle at 35% 30%,#4fd0b5,#23806c);box-shadow:0 5px 0 #165244,0 8px 16px #0007;border:3px solid #a6f0de}
+.act.g{background:radial-gradient(circle at 35% 30%,#ffe77a,#f5b400);color:#3b2a00;box-shadow:0 6px 0 #9c7300,0 8px 16px #0007;border-color:#fff3b8;width:82px;height:82px;font-size:20px}
+.act:active{transform:translateY(4px);box-shadow:0 1px 0 #0006}
+.act.j{background:radial-gradient(circle at 35% 30%,#ffb3e0,#e0569b);box-shadow:0 5px 0 #8a2a5c,0 8px 16px #0007;border-color:#ffd6ee;width:72px;height:72px;font-size:18px}
+.ppad{position:absolute;z-index:4;display:flex;gap:6px}.ppad button{width:60px;height:60px;border-radius:50%;font-family:Jua;font-size:13px;letter-spacing:-.5px;color:#1b1d40;border:3px solid #fff;box-shadow:0 4px 0 #0006;position:relative;overflow:hidden}.ppad .cd{position:absolute;inset:0;background:conic-gradient(#0008 var(--p,0%),transparent 0)}
+.act .cd{position:absolute;inset:0;border-radius:50%;background:conic-gradient(#0008 var(--p,0%),transparent 0)}
+.toast{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%) scale(.6);font-family:Jua;font-size:clamp(30px,9vw,48px);color:#fff;text-shadow:0 5px 0 #1b1d40;pointer-events:none;z-index:7;opacity:0;transition:opacity .2s,transform .25s cubic-bezier(.3,1.6,.5,1);white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.flash{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:0}
+.ov{position:absolute;inset:0;z-index:10;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#2b3290d8,#0b0e30f0);color:#fff;padding:20px;text-align:center;overflow:auto}
+.ov .box{max-width:520px;width:100%}
+.ov h2{font-size:clamp(40px,11vw,62px);color:var(--gold);text-shadow:0 6px 0 #5a3c00}
+.ov p{color:#d6daff;font-size:16px}
+.rev{background:#ffffff14;border:2px solid #ffffff30;border-radius:16px;padding:6px 10px;margin:10px auto 0;text-align:left;max-width:480px}.rev summary{font-family:Jua;font-size:18px;color:#ffd23f;cursor:pointer;padding:4px}.rev .ri{background:#fffdf2;color:#1b1d40;border-radius:12px;padding:8px 10px;margin:6px 0;font-size:14px;line-height:1.4}.rev .rq{font-weight:800}.rev .rq small{display:inline;font-weight:600;color:#5a5f8f}.rev .ra s{color:#d0406a}.rev .ra b{color:#2a8a3a}.rev .rw{color:#4a4f7a;margin-top:2px}.revok{color:#b9f28c!important;font-weight:800}
+.ov .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.rank{display:grid;gap:6px;margin:12px 0}
+.rank div{display:flex;align-items:center;gap:10px;background:#ffffff14;border:2px solid #ffffff25;border-radius:16px;padding:6px 12px 6px 6px;font-weight:800;text-align:left}
+.rank div.first{background:#ffd23f30;border-color:#ffd23f}
+.rank img{width:46px;height:46px;border-radius:12px;background:#ffffff30}
+.rank .no{font-family:Jua;font-size:26px;width:30px;text-align:center;color:var(--gold)}
+.rank .sc{margin-left:auto;font-family:Jua;font-size:20px;display:flex;align-items:center;gap:4px}
+.reward{display:inline-flex;gap:10px;background:#ffffff18;border-radius:999px;padding:6px 16px;font-family:Jua;font-size:22px;margin-top:4px}
+.reward span{display:flex;align-items:center;gap:4px}
+.qcard{position:absolute;left:50%;top:calc(var(--sat) + 54px);transform:translateX(-50%);width:min(540px,calc(100% - 16px));background:linear-gradient(#fffdf2,#fff3c8);color:#1b1d40;border-radius:18px;padding:8px 10px 10px;border:3px solid #ffd96b;box-shadow:0 5px 0 #b98d12,0 12px 30px #0009;z-index:3}
+.qhead{display:flex;align-items:center;gap:8px}
+.qhead .av{width:36px;height:36px;border-radius:10px;background:#24306e;display:grid;place-items:center}.qhead .av svg{width:30px}
+.qtype{font-family:Jua;font-size:15px;color:#6a4b00}
+.qtext{font-family:Jua;font-size:clamp(20px,5.4vw,28px);line-height:1.2;margin:4px 0 6px;word-break:keep-all;overflow-wrap:anywhere;text-align:center}
+.qtext small{display:block;font-size:.6em;color:#4b4f80}
+.qtext mark{background:var(--gold);border-radius:6px;padding:0 3px;text-decoration:underline 3px}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.opt{border-radius:10px;padding:5px;font-weight:800;font-size:clamp(11.5px,3.3vw,14px);line-height:1.25;color:#1b1d40;overflow-wrap:anywhere;word-break:keep-all;text-align:center;border:2px solid #0000001a;box-shadow:0 2px 0 #0002}
+.opt b{display:block;font-family:Jua;font-weight:400;font-size:15px}
+.o0{background:#9ee9ff}.o1{background:#ffc4e1}.o2{background:#ffe27a}
+.opt.x{opacity:.3;text-decoration:line-through}
+.hint{position:absolute;left:10px;right:10px;bottom:calc(var(--sab) + 120px);margin:auto;max-width:540px;background:#fffbe9;color:#1b1d40;border-radius:18px;padding:12px 14px;z-index:6;box-shadow:0 6px 0 #c8a42a,0 10px 30px #0009;border:3px solid #ffd96b}
+.hint h3{font-size:20px;margin-bottom:4px}.hint p{margin:4px 0}.hint .cd{background:#ecebff}
+.loading{position:absolute;inset:0;display:grid;place-items:center;color:#cfd3ff;font-weight:800;z-index:2}
+</style>
+
+<!-- ========== 던전 ========== -->
+<section id="dungeon" class="screen gscreen" hidden aria-label="던전 탈출 게임">
+  <div class="loading" id="dload">던전을 불러오는 중…</div>
+  <canvas id="dcv" class="view"></canvas>
+  <div class="hud">
+    <button class="pill ib" data-exit aria-label="그만하기">←</button>
+    <div class="pill" id="dHearts"><span class="hearts" id="hearts"></span></div>
+    <div class="chips" id="dChips"></div>
+    <div class="sp"></div>
+    <button class="pill ib" id="camBtn" aria-label="카메라 시점 바꾸기" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24"><rect x="2" y="7" width="15" height="11" rx="3" fill="#fff"/><path d="M17 11l5-3v9l-5-3z" fill="#fff"/><circle cx="9.5" cy="12.5" r="3" fill="#3b41b8"/></svg></button>
+    <div class="pill"><svg width="18" height="18" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2" fill="#ffd23f"/><rect x="6" y="7" width="3" height="14" fill="#9c7300"/><rect x="11" y="7" width="3" height="14" fill="#9c7300"/><rect x="16" y="7" width="3" height="14" fill="#9c7300"/></svg><span id="gate">1/8</span></div>
+    <button class="pill ib music" aria-label="음악 켜고 끄기">♪</button>
+  </div>
+  <div class="campanel" id="camPanel" hidden role="group" aria-label="카메라 시점">
+    <b>카메라 시점</b>
+    <div class="cpr"><button data-cam="up" aria-label="위에서 내려다보기">▲<small>위에서</small></button><button data-cam="down" aria-label="낮게 보기">▼<small>낮게</small></button></div>
+    <div class="cpr"><button data-cam="in" aria-label="가까이">＋<small>가까이</small></button><button data-cam="out" aria-label="멀리">－<small>멀리</small></button></div>
+    <div class="cpr"><button data-cam="top" class="wide">위에서 한눈에</button></div>
+    <div class="cpr"><button data-cam="reset" class="wide">처음대로</button></div>
+  </div>
+  <div class="qcard" id="qcard" hidden>
+    <div class="qhead"><div class="av"><svg viewBox="0 0 120 130" data-peng></svg></div><span class="qtype" id="qtype"></span><span class="sp"></span><span class="qtype" id="clock">00:00</span></div>
+    <div class="qtext" id="qtext"></div><div class="opts" id="opts"></div>
+  </div>
+  <div class="acts" id="dActs"><button class="act" id="hintBtn">힌트</button><button class="act j" id="jumpBtn">점프</button><button class="act g" id="dashBtn">달리기<i class="cd"></i></button></div>
+  <div id="dPads"></div>
+  <div class="flash" id="dflash"></div><div class="toast" id="toast"></div><div class="hint" id="hint" hidden></div>
+  <div class="ov" id="dov" hidden></div>
+</section>
+
+<!-- ========== 숫자 뱀 ========== -->
+<style>
+.snum{position:absolute;left:8px;right:8px;top:calc(var(--sat) + 54px);z-index:3;background:linear-gradient(#232a7ae8,#151a52e8);border:2px solid #4b56c8;box-shadow:0 3px 0 #0a0d33;border-radius:16px;padding:5px 12px 8px;color:#fff;text-align:center;pointer-events:none}
+.snum .n{font-family:Jua;font-size:clamp(24px,7vw,36px);line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.snum .r{font-size:clamp(12px,3.4vw,15px);color:var(--gold);font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prog{position:relative;height:10px;background:#ffffff22;border-radius:6px;margin-top:5px;overflow:hidden}.prog i{display:block;height:100%;background:linear-gradient(90deg,#b9f28c,#8fe3ff,#ff9fcf,#ffd166);border-radius:6px;transition:width .3s}
+.gscreen canvas.mm{position:absolute;right:10px;bottom:calc(var(--sab) + 118px);width:86px;height:86px;z-index:3;border-radius:14px;border:2px solid #4b56c8;background:#0b0f33c8;pointer-events:none}
+.sq{position:absolute;inset:0;z-index:8;display:grid;place-items:center;background:#05072099;padding:14px}
+.sq .card{width:min(480px,100%);background:linear-gradient(#fffdf2,#fff3c8);color:#1b1d40;border-radius:22px;padding:14px 16px 16px;border:3px solid #ffd96b;box-shadow:0 6px 0 #b98d12;text-align:center;animation:pop .35s cubic-bezier(.3,1.6,.5,1)}
+.sq h3{font-size:clamp(24px,6.6vw,30px)}
+.sq .who{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:2px 12px 2px 2px;font-family:Jua;font-size:17px;color:#1b1d40;margin-bottom:4px}
+.sq .who img{width:30px;height:30px;border-radius:50%;background:#fff}
+.sq .vs{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;margin:10px 0}
+.sq .vs div{border-radius:12px;padding:6px 10px;font-weight:800;text-align:left;font-size:14px;border:2px solid #0000001a}
+.sq .vs b{display:block;font-family:Jua;font-weight:400;font-size:clamp(22px,6.4vw,28px);word-break:break-all}
+.sq .ch{display:grid;gap:8px;margin-top:8px}
+.sq .ch button{min-height:52px;border-radius:14px;font-family:Jua;font-size:clamp(17px,4.8vw,21px);padding:8px 10px;color:#1b1d40;word-break:keep-all;border:2px solid #0000001f;box-shadow:0 4px 0 #0003}
+.sq .exp,.exp{margin-top:10px;font-size:15px;background:#ecebff;color:#1b1d40;border-radius:12px;padding:10px;text-align:left}
+.exp b{color:#3b41b8}
+.sq .go{margin-top:10px;width:100%}
+.cheer{position:absolute;left:50%;bottom:calc(var(--sab) + 190px);transform:translateX(-50%) translateY(20px);z-index:6;display:flex;align-items:center;gap:8px;background:#fffbe9;color:#1b1d40;border-radius:18px;padding:8px 14px 8px 8px;border:3px solid #ffd96b;box-shadow:0 5px 0 #b98d12;opacity:0;transition:.3s;pointer-events:none;width:max-content;max-width:calc(100% - 20px)}
+.cheer.on{opacity:1;transform:translateX(-50%)}
+.cheer .av{width:44px;height:44px;border-radius:12px;background:#24306e;display:grid;place-items:center;flex:none}.cheer .av svg{width:38px}
+.cheer span{font-weight:800;font-size:15px;line-height:1.35}
+</style>
+<section id="snake" class="screen gscreen" hidden aria-label="숫자 뱀 게임">
+  <div class="loading" id="sload">불러오는 중…</div>
+  <canvas id="sc" class="view"></canvas>
+  <div class="hud">
+    <button class="pill ib" data-exit aria-label="그만하기">←</button>
+    <div class="pill" id="slen">1자리</div>
+    <div class="chips" id="sChips"></div>
+    <div class="sp"></div>
+    <div class="pill" id="sTime" hidden>3:00</div>
+    <button class="pill ib music" aria-label="음악 켜고 끄기">♪</button>
+  </div>
+  <div class="snum" id="snum"><div class="n" id="snumN">1</div><div class="r" id="snumR">일</div><div class="prog"><i id="sprog"></i></div></div>
+  <canvas class="mm" id="mm" width="172" height="172"></canvas>
+  <div class="acts" id="sActs"><button class="act g" id="boostBtn">부스트<i class="cd"></i></button></div>
+  <div class="cheer" id="cheer"><div class="av"><svg viewBox="0 0 120 130" data-peng></svg></div><span id="cheerT"></span></div>
+  <div class="flash" id="sflash"></div><div class="toast" id="stoast"></div>
+  <div class="sq" id="sq" hidden></div>
+  <div class="ov" id="sov" hidden></div>
+</section>
+
+<!-- ========== 보스전 ========== -->
+<style>
+.bossbar{position:absolute;left:50%;top:calc(var(--sat) + 56px);transform:translateX(-50%);width:min(420px,calc(100% - 20px));z-index:3;text-align:center;color:#fff;pointer-events:none}
+.bossbar b{font-family:Jua;font-weight:400;font-size:20px;text-shadow:0 3px 0 #1b1d40}
+.bq .cbar{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0}.bq .cbar b{font-family:Jua;font-weight:400;font-size:20px;color:#fff;background:linear-gradient(#ff8fc7,#e0569b);border-radius:999px;padding:2px 12px}.bq .cbar span{font-size:13px;font-weight:800;background:#ecebff;border-radius:999px;padding:3px 10px;color:#3b41b8}.bq .cbar .fast{background:#ffe27a;color:#7a4b00}
+.bq .skg{display:grid;grid-template-columns:1fr 1fr;gap:5px}.bq .skg button{position:relative;display:grid;grid-template-columns:34px 1fr auto;grid-template-rows:auto auto;align-items:center;text-align:left;gap:0 6px;padding:5px 8px;border-radius:12px;background:linear-gradient(#fff,#f3f1ff);border:3px solid var(--sc);box-shadow:0 4px 0 #8f95d8;color:#1b1d40}
+.bq .skg button i{grid-row:1/3;font-style:normal;font-size:19px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--sc)}.bq .skg button b{font-family:Jua;font-weight:400;font-size:15px;white-space:nowrap}.bq .skg button small{grid-column:2;font-size:10px;font-weight:700;color:#5a5f8f}.bq .skg button em{grid-row:1/3;grid-column:3;font-style:normal;font-family:Jua;font-size:18px;color:#e0569b}
+.bq .skg button.ult{grid-column:1/-1;background:linear-gradient(90deg,#fff6c0,#ffd23f,#fff6c0);animation:pop .5s,glowu 1.2s ease-in-out infinite}.bq .skg button:active{transform:translateY(3px);box-shadow:0 1px 0 #8f95d8}
+@keyframes glowu{50%{box-shadow:0 4px 0 #b98d12,0 0 22px #ffd23f}}
+.ben{position:absolute;left:10px;right:10px;bottom:calc(var(--sab) + 4px);z-index:3;display:flex;align-items:center;gap:8px;max-width:560px;margin:0 auto;pointer-events:none}
+.ben b{font-family:Jua;font-weight:400;color:#8fe3ff;font-size:15px;white-space:nowrap}.ben .eb{flex:1;height:12px;border-radius:6px;background:#0b0f33;border:2px solid #8fe3ff;overflow:hidden}.ben .eb i{display:block;height:100%;width:30%;background:linear-gradient(90deg,#55dcff,#b9f2ff);transition:width .4s}
+.ben span{font-family:Jua;color:#fff;min-width:28px}.ben.full .eb{box-shadow:0 0 12px #ffd23f}.ben.full .eb i{background:linear-gradient(90deg,#ffd23f,#fff6c0);animation:glowu 1s infinite}
+#boss .bq{bottom:calc(var(--sab) + 34px)}
+#boss.rage .bossbar b{color:#fff3c8;text-shadow:0 2px 0 #7a0c1a,0 0 14px #ffb040;animation:shake .5s infinite}#boss.rage .hp i{background:linear-gradient(#ff8f8f,#e0304a)}
+#boss.rage::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;box-shadow:inset 0 0 80px #ff203099;animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:inset 0 0 140px #ff2030cc}}
+.bq .skg button:disabled{opacity:.42;filter:grayscale(.6)}.bq .skg button u{position:absolute;right:6px;top:-9px;text-decoration:none;font-size:11px;font-weight:800;background:#1b1d40;color:#8fe3ff;border-radius:999px;padding:1px 6px}
+.bq .skg{grid-template-columns:repeat(3,1fr);gap:9px 6px;margin-top:10px}.bq .skg button{display:flex;flex-direction:column;align-items:center;text-align:center;gap:0;padding:4px 2px 3px;min-height:64px;justify-content:center}.bq .skg button i{width:26px;height:26px;font-size:16px}.bq .skg button small{display:none}.bq .skg button b{font-size:14px;line-height:1.2}.bq .skg button em{font-size:15px;line-height:1}
+.bq .skg button.ult{order:9;flex-direction:row;gap:8px;min-height:40px}
+.bq .skg button.chg{background:linear-gradient(#e9fbff,#d4f4ff)}.bq .cbar .en{background:#1b1d40;color:#8fe3ff}
+.bskill{position:absolute;left:0;right:0;top:34%;z-index:6;text-align:center;pointer-events:none;font-family:Jua;font-size:clamp(34px,10vw,60px);color:var(--sc,#ffe14d);text-shadow:0 5px 0 #1b1d40,0 0 24px var(--sc,#ffe14d);opacity:0;line-height:1.05}
+.bskill small{display:block;font-size:clamp(15px,4vw,20px);color:#fff;text-shadow:0 2px 0 #1b1d40}
+.bskill::before{content:"";position:absolute;left:0;right:0;top:-10px;bottom:-10px;background:linear-gradient(90deg,transparent,#0b0f33cc 20%,#0b0f33cc 80%,transparent);z-index:-1}
+.bskill.on{animation:bsk 1.3s cubic-bezier(.2,.9,.3,1) forwards}.bskill.enemy{color:#c9a8ff}
+@keyframes bsk{0%{opacity:0;transform:translateX(-60%) skewX(-12deg)}15%{opacity:1;transform:translateX(0) skewX(-8deg)}75%{opacity:1;transform:translateX(4%) skewX(-8deg)}100%{opacity:0;transform:translateX(60%) skewX(-12deg)}}
+#bHearts.hit{animation:shake .4s 2}
+.hp span{position:absolute;inset:0;font-family:Jua;font-size:12px;line-height:12px;color:#fff;text-shadow:0 1px 0 #1b1d40}
+.hp{position:relative;height:18px;border-radius:9px;background:#0b0f33;border:3px solid #fff;overflow:hidden;margin-top:4px;box-shadow:0 3px 0 #0008}.hp i{display:block;height:100%;background:linear-gradient(#c3a8ff,#7a52f0);transition:width .4s}
+.bq{position:absolute;left:8px;right:8px;bottom:calc(var(--sab) + 10px);z-index:4;max-width:560px;margin:0 auto;background:linear-gradient(#fffdf2,#fff3c8);color:#1b1d40;border-radius:20px;padding:10px 12px 12px;border:3px solid #ffd96b;box-shadow:0 5px 0 #b98d12;text-align:center}
+.bq .turn{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:2px 12px 2px 2px;font-family:Jua;font-size:16px;color:#1b1d40}
+.bq .turn img{width:28px;height:28px;border-radius:50%;background:#fff}
+.bq .qtext{margin:4px 0 8px}
+.bq .ch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.bq .ch button{min-height:56px;border-radius:14px;font-family:Jua;font-size:clamp(12px,3.5vw,18px);padding:6px;color:#1b1d40;border:2px solid #0000001f;box-shadow:0 4px 0 #0003;word-break:keep-all;overflow-wrap:break-word;line-height:1.15}.bq .ch button.lg{white-space:nowrap;font-size:clamp(9px,3vw,15px);padding:6px 2px;letter-spacing:-.4px}.bq .ch button.xl{white-space:nowrap;font-size:clamp(8px,2.35vw,14px);padding:6px 1px;letter-spacing:-.5px}
+.btimer{height:6px;border-radius:3px;background:#e0d6a8;margin-top:8px;overflow:hidden}.btimer i{display:block;height:100%;background:#ff8fc7}
+</style>
+<section id="boss" class="screen gscreen" hidden aria-label="보스전">
+  <div class="loading" id="bload">불러오는 중…</div>
+  <canvas id="bcv" class="view"></canvas>
+  <div class="hud"><button class="pill ib" data-exit aria-label="그만하기">←</button><div class="pill"><span class="hearts" id="bHearts"></span></div><div class="chips" id="bChips"></div><div class="sp"></div><button class="pill ib music" aria-label="음악 켜고 끄기">♪</button></div>
+  <div class="bossbar"><b>큰 수 대왕 다크몽</b><div class="hp"><i id="bhp"></i><span id="bhpN"></span></div></div>
+  <div class="ben" id="ben"><b>⚡ 에너지</b><div class="eb"><i id="benI"></i></div><span id="benN">0</span></div>
+  <div class="bskill" id="bskill"></div>
+  <div class="bq" id="bq" hidden></div>
+  <div class="flash" id="bflash"></div><div class="toast" id="btoast"></div>
+  <div class="ov" id="bov" hidden></div>
+</section>
