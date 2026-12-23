@@ -1,7 +1,9 @@
 /* ================= 5학년 1단원 소품: 식 타일 · 밤의 박물관 ================= */
 const OC=[0x2fae60,0x3a72ea,0xf07a1e,0xe23a86],oi=o=>'+−×÷'.indexOf(o);
+/* 연산 기호를 굵은 도형으로 그린다 (글꼴에 ×, ÷, − 가 없어 가늘게 나오는 것을 막음) */
+const opDraw=(q,o,x,y,r,c='#fff')=>{q.save();q.translate(x,y);q.fillStyle=q.strokeStyle=c;q.lineWidth=r*.42;q.lineCap='round';const L=(a,b,d,e)=>{q.beginPath();q.moveTo(a*r,b*r);q.lineTo(d*r,e*r);q.stroke();};if(o==='+'){L(-.8,0,.8,0);L(0,-.8,0,.8);}else if(o==='×'){L(-.6,-.6,.6,.6);L(.6,-.6,-.6,.6);}else{L(-.8,0,.8,0);if(o==='÷')[-1,1].forEach(s=>{q.beginPath();q.arc(0,s*r*.66,r*.23,0,6.3);q.fill();});}q.restore();};
 const Case={
-  tex(X,x,c){const k='ct'+x;X.v._ct=X.v._ct||{};return X.v._ct[k]||(X.v._ct[k]=X.v.canvasTex(192,192,q=>{q.textAlign='center';q.textBaseline='middle';let f=isN(x)?120:140;q.font=f+'px Jua';while(q.measureText(String(x)).width>168){f-=4;q.font=f+'px Jua';}q.fillStyle=isN(x)||x==='('||x===')'?'#1b1d40':'#fff';q.fillText(String(x),96,102);}));},
+  tex(X,x,c){const k='ct'+x;X.v._ct=X.v._ct||{};return X.v._ct[k]||(X.v._ct[k]=X.v.canvasTex(192,192,q=>{q.textAlign='center';q.textBaseline='middle';let f=isN(x)?120:140;q.font=f+'px Jua';while(q.measureText(String(x)).width>168){f-=4;q.font=f+'px Jua';}q.fillStyle=isN(x)||x==='('||x===')'?'#1b1d40':'#fff';isO(x)?opDraw(q,x,96,96,52):q.fillText(String(x),96,102);}));},
   /* 식의 한 칸: 수는 흰색, 기호는 색 */
   tile(X,x,s=1){const {T,v}=X,g=new T.Group(),br=x==='('||x===')',c=isN(x)?0xfffdf2:br?0xe6dcff:OC[oi(x)];const b=v.rb(br?.62:.98,.98,.34,.12,v.toon(c),0,0,0,g);const f=new T.Mesh(new T.PlaneGeometry(br?.6:.82,.82),new T.MeshBasicMaterial({map:Case.tex(X,x,'#'+c.toString(16).padStart(6,'0')),transparent:true}));f.position.z=.178;if(br)f.scale.x=1.36;g.add(f);g.scale.setScalar(s);g.userData={x,w:br?.7:1.08,b};return g;},
   /* 바둑판 바닥 */
