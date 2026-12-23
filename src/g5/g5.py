@@ -45,6 +45,8 @@ def make(H,c):
     # 음악: 살금살금 탐정 가락
     h=re.sub(r"    lobby:\{bpm:96[^\n]*\n","    lobby:{bpm:112,ch:[[57,60,64],[53,57,60],[50,53,57],[52,56,59]],drum:{k:[0,8],s:[4,12],h:[2,6,7,10,14,15]},bass:[0,3,4,7,8,11,12,14],arp:[2,3,7,10,11,15],arpW:'triangle',arpO:12},\n",h,1)
     h=re.sub(r"    game:\{bpm:124[^\n]*\n","    game:{bpm:126,ch:[[57,60,64],[55,59,62],[53,57,60],[52,56,59]],drum:{k:[0,6,8],s:[4,12],h:[0,2,4,6,8,10,12,14]},bass:[0,2,3,6,8,10,11,14],arp:[0,3,6,10,13],arpW:'square',arpO:12,lead:1},\n",h,1)
+    R('60/T.bpm/4','60/(T.bpm*(window.MUSR||1))/4')
+    R("Music.play('lobby');}\naddEventListener('hashchange',route);","{window.MUSR=1;Music.play('lobby');}}\naddEventListener('hashchange',route);")
     # 말 바꾸기
     for a,b in [('<span>탐험대 이야기</span>','<span>사건 접수</span>'),('aria-label="탐험대 이야기"','aria-label="사건 접수"'),('aria-label="탐험 지도"','aria-label="사건판"'),('aria-label="지도로"','aria-label="사건판으로"'),('aria-label="로비로"','aria-label="본부로"'),('>지도로</button>','>사건판으로</button>'),('>로비로</button>','>본부로</button>'),('data-go="lobby">로비</button>','data-go="lobby">본부</button>'),("'탐험 시작!'","'수사 시작!'"),('탐험대 이야기를 들었어요','사건을 접수했어요'),("${tot?'이어서':'탐험'} 시작!","${tot?'이어서':'수사'} 시작!"),("'모험 지도로'","'사건판으로'"),('지도로 가기','사건판으로'),('함께하는 탐험','함께하는 수사'),('누가 탐험할까요?','누가 수사할까요?'),('새 탐험가','새 탐정'),(" · 황금 탐험가 의상 열림",""),('단원 탐험 <small>','단원 수사 <small>'),('<b id="meName">탐험가</b>','<b id="meName">탐정</b>'),('십이지 탐험대','십이지 탐정단')]:
         assert a in h,a;h=h.replace(a,b)
