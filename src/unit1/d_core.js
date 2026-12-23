@@ -63,7 +63,7 @@ document.querySelectorAll('svg[data-peng]').forEach(s=>s.innerHTML=PENG);
 const PENG_URI='data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 130">${PENG}</svg>`);
 
 /* ================= 저장 (캐릭터·기록) ================= */
-const SKINS=[{id:'s1',n:'밝은',h:'#ffe3cc'},{id:'s2',n:'복숭아',h:'#f9cba6'},{id:'s3',n:'살구',h:'#e8ad80'},{id:'s4',n:'갈색',h:'#c08458'},{id:'s5',n:'진갈색',h:'#8e5a36'},{id:'s6',n:'블록 노랑',h:'#ffd75e'}];
+const SKINS=[{id:'s1',n:'밝은',h:'#ffd6b6'},{id:'s2',n:'복숭아',h:'#f9cba6'},{id:'s3',n:'살구',h:'#e8ad80'},{id:'s4',n:'갈색',h:'#c08458'},{id:'s5',n:'진갈색',h:'#8e5a36'},{id:'s6',n:'블록 노랑',h:'#ffd75e'}];
 const HAIRS=[{id:'short',n:'짧은 머리'},{id:'side',n:'옆으로 넘김'},{id:'spiky',n:'삐죽 머리'},{id:'mohawk',n:'모히칸'},{id:'bob',n:'단발'},{id:'long',n:'긴 머리'},{id:'twin',n:'양갈래'},{id:'pony',n:'포니테일'},{id:'bun',n:'똥머리'},{id:'curly',n:'곱슬'},{id:'wolf',n:'울프컷'},{id:'part',n:'가르마 펌'},{id:'flow',n:'올림 머리'},{id:'bowl',n:'바가지'},{id:'wave',n:'긴 웨이브'},{id:'braid',n:'땋은 머리'},{id:'space',n:'양만두'},{id:'sidepony',n:'옆 묶음'},{id:'none',n:'민머리'}];
 const HAIRC=[{id:'black',n:'검정',h:'#2c2433'},{id:'brown',n:'갈색',h:'#7a4a2e'},{id:'blond',n:'금발',h:'#f5c85a'},{id:'pink',n:'분홍',h:'#ff9ccc'},{id:'blue',n:'파랑',h:'#5aaeff'},{id:'mint',n:'민트',h:'#5fdcbc'},{id:'purple',n:'보라',h:'#a77bff'},{id:'white',n:'은색',h:'#e9ecf7'}];
 const CLOTH=[{id:'navy',n:'남색',h:'#3445b8'},{id:'sky',n:'하늘',h:'#4aa8ff'},{id:'mint',n:'민트',h:'#36c9a6'},{id:'lime',n:'연두',h:'#7bd64a'},{id:'yellow',n:'노랑',h:'#ffc928'},{id:'orange',n:'주황',h:'#ff9547'},{id:'pink',n:'분홍',h:'#ff78b6'},{id:'purple',n:'보라',h:'#9466ff'},{id:'white',n:'흰색',h:'#f3f5ff'},{id:'gray',n:'회색',h:'#727797'},{id:'black',n:'검정',h:'#2d3048'},{id:'denim',n:'청바지',h:'#4462a3'}];

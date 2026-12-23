@@ -22,8 +22,11 @@ def save(name,h):
     except FileNotFoundError:e='(node 없음: 문법 검사 건너뜀)'
     print(name,e[:900] or 'OK',len(h))
 save('4-1-1',''.join(open(S+'/unit1/'+f,encoding='utf-8').read() for f in U1))
-import assemble
-save('4-1-2',assemble.build())
+import importlib.util
+def load(n,p):
+    q=importlib.util.spec_from_file_location(n,p);m=importlib.util.module_from_spec(q);sys.modules[n]=m;q.loader.exec_module(m);return m
+save('4-1-2',load('u2',S+'/unit2/assemble.py').build())
+save('4-1-3',load('u3',S+'/unit3/assemble.py').build())
 
 # 첫 화면(단원 하늘섬): 그림 엔진만 가져와 만든다
 def hub():

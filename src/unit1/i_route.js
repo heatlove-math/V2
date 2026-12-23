@@ -13,7 +13,9 @@ addEventListener('hashchange',route);
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){location.hash=g.dataset.go;return;}const x=e.target.closest('[data-exit]');if(x)location.hash='adv';});
 function boot(d){if(d&&d.tool)Tool.restore(d.tool);route();}
 window.claude?.hot?.snapshot?.(()=>({tool:Tool.snapshot()}));
-window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+/* 글꼴이 준비된 뒤에 시작: 3D 이름표와 숫자가 처음부터 바른 글꼴로 그려진다 */
+const fontsOK=document.fonts&&document.fonts.load?Promise.race([Promise.all([document.fonts.load('40px Jua','1'),document.fonts.load('40px Jua','가')]),new Promise(r=>setTimeout(r,1800))]).catch(()=>{}):Promise.resolve();
+fontsOK.then(()=>window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{}));
 }
 </script>
 </body>

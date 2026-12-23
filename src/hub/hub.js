@@ -3,7 +3,7 @@
 const UNITS=[
  {t:'큰 수',w:'보석 동굴',d:'0이 하나 늘 때마다 세상이 열 배로 커져요. 만에서 억, 조까지 세어 봐요.',url:'4-1-1/',key:'4-1-1',stages:13,c:'#5a35c8'},
  {t:'각도',w:'각도 왕국',d:'삐딱이가 왕국을 통째로 기울였어요. 각도를 재서 90°로 바로 세워요.',url:'4-1-2/',key:'4-1-2',stages:14,c:'#2f6fd8'},
- {t:'곱셈과 나눗셈',w:'열 배 항구',d:'산더미 같은 짐을 배에 나누어 실어요.',c:'#1b7f8f'},
+ {t:'곱셈과 나눗셈',w:'열 배 항구',d:'한 번에 열 배! 산더미 같은 짐을 배에 똑같이 나누어 실어요.',url:'4-1-3/',key:'4-1-3',stages:13,c:'#1b7f8f'},
  {t:'평면도형의 이동',w:'거울 연못',d:'밀고, 뒤집고, 돌려서 조각을 맞춰요.',c:'#b0428f'},
  {t:'막대그래프',w:'막대 도시',d:'높이로 말하는 도시에서 자료를 읽어요.',c:'#c25a2a'},
  {t:'규칙 찾기',w:'규칙 숲',d:'숲에 숨은 수와 모양의 규칙을 찾아요.',c:'#2f8a4a'}];
@@ -61,7 +61,7 @@ const Hub=(()=>{const cv=$('hubCv');let v,T,r,sc,cam,fx,P,toon,rb,emi,t=0,last=0
   function leave(e){const U=UNITS[cur];if(!U.url){e.preventDefault();return;}if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();if(going)return;going=.001;document.body.classList.add('go');chord([523,659,784,1047],.14,'triangle',.07,70);I[cur]&&I[cur].A.forEach(m=>m.userData.hop=1);setTimeout(()=>location.href=U.url,calm?60:620);}
   function start(){$('rail').innerHTML=UNITS.map((u,i)=>`<li><button type="button" class="${u.url?'open':''}" aria-label="${i+1}단원 ${u.t}${u.url?'':' (만드는 중)'}"><b>${i+1}</b>${u.t}</button></li>`).join('');$('rail').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick([...$('rail').querySelectorAll('button')].indexOf(b));});
     let s=0;try{s=+localStorage.getItem('supeng-hub')||0;}catch(e){}cur=Math.max(0,Math.min(UNITS.length-1,s));pick(cur);$('go').addEventListener('click',leave);$('pv').onclick=()=>pick(cur-1);$('nx').onclick=()=>pick(cur+1);addEventListener('keydown',e=>{if(e.key==='ArrowRight')pick(cur+1);else if(e.key==='ArrowLeft')pick(cur-1);});
-    let known=false;try{known=!!localStorage.getItem('supeng-prog-4-1-1')||!!localStorage.getItem('supeng-prog-4-1-2');}catch(e){}
+    let known=false;try{known=UNITS.some(u=>u.key&&localStorage.getItem('supeng-prog-'+u.key));}catch(e){}
     let ok=false;try{ok=build();}catch(e){console.error(e);}if(!ok)return;const G=goal(cur);camP.set(G.p[0]+(calm?0:16),G.p[1]+(calm?0:12),G.p[2]+(calm?0:26));camL.set(G.l[0]+(calm?0:9),G.l[1]+(calm?0:3),G.l[2]);intro=calm?0:2.4;balloon.position.set(pos(cur)[0]+22,8,-3.5);addEventListener('resize',size);
     cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,l:e.clientX,v:0};try{cv.setPointerCapture(e.pointerId);}catch(_){}});cv.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1;}if(!drag)return;drag.v+=e.clientX-drag.l;drag.l=e.clientX;if(Math.abs(e.clientX-drag.x)>10)drag.m=1;});
     const up=e=>{if(!drag)return;const d=e.clientX-drag.x;if(Math.abs(d)>Math.min(120,innerWidth*.14))pick(cur+(d<0?1:-1));else if(!drag.m&&I[cur]){/* 섬을 누르면 친구들이 깡충 */I[cur].A.forEach((m,i)=>setTimeout(()=>m.userData.hop=.9,i*90));chord([660,880,1100],.1,'triangle',.05,60);const p=pos(cur);fx.burst(p[0],p[1]+3,2,[0xffd23f,0xffffff,0x8fe3ff,0xff9fdc],40,8);}drag=null;};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',()=>drag=null);
