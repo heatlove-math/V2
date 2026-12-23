@@ -98,7 +98,8 @@ if(!DB.list.length){const p=newProfile();DB.active=p.id;save();}
 const prof=id=>DB.list.find(p=>p.id===id);
 const me=()=>prof(DB.active)||DB.list[0];
 const stageStars=(pid,sid)=>(PR[pid]&&PR[pid][sid])||0;
-function award(pids,sid,starsBy,gemsBy,opt={}){const gains={};pids.forEach(pid=>{const p=prof(pid);if(!p)return;p.stats=p.stats||{};const s=starsBy[pid]||0,g=(gemsBy&&gemsBy[pid])||0;PR[pid]=PR[pid]||{};let gain=s;
+let CLEARED=null;/* 방금 통과한 단계: 지도에서 다음 칸으로 걸어가는 장면에 쓴다 */
+function award(pids,sid,starsBy,gemsBy,opt={}){const gains={};if(sid&&pids.some(x=>(starsBy[x]||0)>0))CLEARED=sid;pids.forEach(pid=>{const p=prof(pid);if(!p)return;p.stats=p.stats||{};const s=starsBy[pid]||0,g=(gemsBy&&gemsBy[pid])||0;PR[pid]=PR[pid]||{};let gain=s;
   if(sid){const prev=PR[pid][sid]||0;gain=s>prev?s:(s>0?1:0);if(s>prev)PR[pid][sid]=s;if(opt.D!=null&&s>0&&(!opt.clear||opt.clear.includes(pid))){const k=sid+'@'+opt.D;if(!PR[pid][k]){PR[pid][k]=1;gain+=opt.D;}}}
   p.stars+=gain;p.gems+=g;gains[pid]=gain;});save();wallet();setTimeout(()=>Ach.check(pids),900);return gains;}
 const gainTxt=(g,max)=>`<p class="gainl">${STAR(20)} 별 +${g} 받았어요${g<max?'<small>이미 깬 단계는 별 1개 · 더 높은 난이도를 처음 깨면 보너스!</small>':''}</p>`;
@@ -449,7 +450,7 @@ function getV(){if(V)return V;const T=window.THREE;if(!T)return null;const mc={}
       update(dt){for(let i=list.length-1;i>=0;i--){const p=list[i];p.t-=dt;if(p.ring){const k=1-p.t/.45;p.m.scale.setScalar(.3+p.ring*(1-(1-k)*(1-k)));p.m.material.opacity=.85*(1-k);}else if(p.sp){p.v.multiplyScalar(1-dt*2.6);p.v.y-=3*dt;p.m.position.addScaledVector(p.v,dt);const q=p.s*Math.min(1,p.t*3);p.m.scale.set(q,q,1);}else if(p.txt){p.m.position.addScaledVector(p.v,dt);p.m.material.opacity=Math.min(1,p.t*2);}
           else{p.v.y-=16*dt;p.m.position.addScaledVector(p.v,dt);p.m.rotation.x+=p.spin*dt;p.m.rotation.y+=p.spin*dt;if(p.m.position.y<.05){p.m.position.y=.05;p.v.y*=-.35;p.v.x*=.7;p.v.z*=.7;}if(p.t<.3)p.m.scale.multiplyScalar(.9);}
           if(p.t<=0){scene.remove(p.m);if(p.txt)p.m.material.map.dispose();if(p.ring)p.m.material.dispose();list.splice(i,1);}}}};}
-  function renderer(cv,o={}){const r=new T.WebGLRenderer(Object.assign({canvas:cv,antialias:true,powerPreference:'high-performance'},o));return Gfx.wrap(T,r);}
+  function renderer(cv){return Gfx.view(T,cv);}
   function lights(scene){const hm=new T.HemisphereLight(0xc6d4ff,0x2a2060,.72);scene.add(hm);scene.userData.hemi=hm;const d=new T.DirectionalLight(0xffffff,.55);d.position.set(4,10,6);scene.add(d);scene.add(d.target);scene.userData.sun=d;d.castShadow=true;d.shadow.mapSize.set(1024,1024);const sc=d.shadow.camera;sc.left=sc.bottom=-13;sc.right=sc.top=13;sc.near=.5;sc.far=40;d.shadow.normalBias=.05;d.shadow.bias=-.0006;d.shadow.radius=3;const f=new T.DirectionalLight(0xfff4e8,.12);f.position.set(-2,3,10);scene.add(f);const p=new T.PointLight(0x7fe0ff,.45,10);scene.add(p);return p;}
   function setMood(ch,m){const u=ch.userData;if(!u.face)return;u.bl=null;const n=u.mouth==='none',map={idle:[u.eyes||'sparkle',u.mouth],happy:['happy',n?'none':'grin'],sad:['sad',n?'none':'frown'],wow:['wow',n?'none':'o'],blink:['blink',u.mouth],talk:[u.eyes||'sparkle',n?'none':'grin']};const a=map[m]||map.idle;u.face.material=faceMat(a[0],a[1],u.ec||'purple');}
   V={setMood,se,canvasTex,lock,tuft,facePatch,surfZ,OL,HN,faceMat,T,lam,emi,bas,box,tint,label,digitMat,orbMat,character,penguin3D,zodiac,villain,rb,toon,slime,crystal,books,fxSystem,renderer,lights};V.props=props(V);V.guide=k=>Bake.joints(T,guideMesh(V,k));{const c0=V.character,z0=V.zodiac,v0=V.villain;V.character=l=>Bake.joints(T,c0(l));V.zodiac=(k,l)=>Bake.joints(T,z0(k,l));V.villain=k=>Bake.joints(T,v0(k));}V.env=(sc,n)=>Gfx.env(T,sc,n);V.tex=k=>Gfx.tex(T,k);return V;}

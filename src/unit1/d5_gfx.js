@@ -16,10 +16,10 @@ const Gfx=(()=>{
       B=[4,4,10,10].map(d=>new T.WebGLRenderTarget(Math.max(2,W/d|0),Math.max(2,H/d|0),{...o,depthBuffer:false}));}
     function apply(){my=level;const L=LV[level];r.setPixelRatio(Math.min(devicePixelRatio||1,L.dpr));r.shadowMap.enabled=L.sh>0;}
     r.shadowMap.type=T.PCFSoftShadowMap;apply();
-    r.render=(sc,cam)=>{const back=Orbit.begin(T,r.domElement,sc,cam);draw(sc,cam);back&&back();};
+    r.render=(sc,cam)=>draw(sc,cam);
     const draw=(sc,cam)=>{
       const now=performance.now(),dt=now-last;last=now;if(!Q&&dt<400){acc+=dt;if(++cnt>=50){const a=acc/cnt;acc=cnt=0;if(a>27&&level<3)level++;}}
-      if(my!==level){const was=r.shadowMap.enabled;apply();if(was!==r.shadowMap.enabled)sc.traverse(o=>{if(o.material)[].concat(o.material).forEach(m=>m.needsUpdate=true);});if(sc.userData.sun)sc.userData.sun.castShadow=LV[level].sh>0;}
+      if(my!==level)apply();{/* 화면마다 그림자 설정을 맞춘다 */const on=LV[level].sh>0,u=sc.userData;if(u.shOn!==on){if(u.shOn!==undefined)sc.traverse(o=>{if(o.material)[].concat(o.material).forEach(m=>m.needsUpdate=true);});u.shOn=on;if(u.sun)u.sun.castShadow=on;}}
       frame(T,sc,cam,now);
       if(!LV[level].post){r.setRenderTarget(null);raw(sc,cam);return;}
       r.getDrawingBufferSize(sz);if(sz.x!==W||sz.y!==H||!A){W=sz.x;H=sz.y;alloc();}
@@ -77,7 +77,16 @@ const Gfx=(()=>{
   const RAMP={};
   function rim(m,k=.34){m.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <dithering_fragment>',`#include <dithering_fragment>
      float rm=smoothstep(.55,.95,1.-clamp(dot(normalize(vViewPosition),normal),0.,1.));gl_FragColor.rgb+=(gl_FragColor.rgb*.55+vec3(.16,.18,.24))*rm*.8*${k.toFixed(2)}*clamp(normal.y*.7+.55,0.,1.);`);};return m;}
-  return {wrap,env,ENV,setSky,tex,rim,get level(){return level;}};})();
+  /* 3D 그림판은 앱 전체에 하나만 둔다. 화면마다 따로 만들면 기기의 한도를 넘어 먼저 만든 화면(지도)이 하얗게 지워진다.
+     보이는 화면의 canvas 바로 뒤로 그림판을 옮겨 그리고, 원래 canvas 는 투명한 채로 누르기만 받는다 */
+  let R0=null,own=null,lostT=0;
+  function make(T){const g=document.createElement('canvas');g.className='glboard';g.style.cssText='position:absolute;pointer-events:none;display:block;margin:0;border:0';const r=new T.WebGLRenderer({canvas:g,antialias:true,powerPreference:'high-performance'});
+    g.addEventListener('webglcontextlost',()=>{clearTimeout(lostT);lostT=setTimeout(()=>{if(R0&&R0.g===g&&R0.r.getContext().isContextLost()){g.remove();R0=own=null;}},900);});return {g,r:wrap(T,r)};}
+  function view(T,cv){if(!R0)R0=make(T);const V={domElement:cv,w:0,h:0,setSize(w,h){V.w=w;V.h=h;if(own===V)place();},
+      render(sc,cam){if(!cv.clientWidth)return;if(!R0){try{R0=make(T);}catch(e){return;}}if(own!==V||R0.g.nextSibling!==cv){own=V;place();}const back=Orbit.begin(T,cv,sc,cam);R0.r.render(sc,cam);back&&back();}};
+    function place(){const {g,r}=R0,w=V.w||cv.clientWidth,h=V.h||cv.clientHeight;if(g.nextSibling!==cv)cv.parentNode.insertBefore(g,cv);Object.assign(g.style,{left:cv.offsetLeft+'px',top:cv.offsetTop+'px',width:w+'px',height:h+'px',zIndex:getComputedStyle(cv).zIndex});if(r._w!==w||r._h!==h){r._w=w;r._h=h;r.setSize(w,h,false);}}
+    return V;}
+  return {wrap,view,env,ENV,setSky,tex,rim,get level(){return level;}};})();
 /* 배경 소품: 나무·꽃·구름·떠 있는 섬·등불 */
 function props(V){const {T,toon,emi,bas,rb}=V,P={};const g0={};const geo=(k,f)=>g0[k]||(g0[k]=f());
   const OLm=new T.MeshBasicMaterial({color:0x1b1d40,side:T.BackSide});
