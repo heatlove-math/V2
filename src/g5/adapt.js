@@ -36,8 +36,11 @@ const Act5=(()=>{const F={hello:'smile',wave:'smile',cheer:'joy',jump:'joy',danc
       Hero5.anim(m,Hero5.POSE[p]?p:'stand',dt,t,n==='run'||n==='sneak'||n==='walk'?0:u.ph);return [y,ry];}};})();
 /* 얼굴 사진 */
 const Thumb=(()=>{let r,sc,cam,cache={};
+  /* 꾸미기 조각 그림: head 얼굴 가까이 · body 온몸 · top 윗몸 */
+  const FR={near:[.22,3.0,2.75,2.97],head:[.34,3.12,3.55,2.98],body:[.6,2.35,7.3,1.86],top:[.5,2.4,5.0,2.12]};
   function get(look,frame){const gd=look&&look.guide;if(!gd)look=norm5(look);const k=gd?'G'+gd:key5(look)+(frame||'');if(cache[k])return cache[k];const v=getV();if(!v)return PENG_URI;const T=v.T;
     try{if(!r){const c=document.createElement('canvas');c.width=c.height=192;r=new T.WebGLRenderer({canvas:c,antialias:true,alpha:true,preserveDrawingBuffer:true});r.setSize(192,192,false);sc=new T.Scene();sc.add(new T.HemisphereLight(0xffffff,0x7a78c8,.72));const d=new T.DirectionalLight(0xffffff,.55);d.position.set(2,4,5);sc.add(d);cam=new T.PerspectiveCamera(30,1,.1,30);}
       const h=gd==='bot'?2.45:3.0;cam.position.set(.4,h+.05,gd==='bot'?3.7:3.75);cam.lookAt(0,h-(gd==='bot'?0:.02),0);
-      const ch=gd?v.guide(gd):v.character(look);ch.rotation.y=gd?-.12:-.25;sc.add(ch);r.render(sc,cam);cache[k]=r.domElement.toDataURL('image/png');sc.remove(ch);Bake.free(ch);}catch(e){console.error(e);cache[k]=PENG_URI;}return cache[k];}
-  return {get,peng:()=>get({guide:'bot'}),guide:kind=>get({guide:GK[kind]||GK.bandi})};})();
+      if(FR[frame]){const f=FR[frame];cam.position.set(f[0],f[1],f[2]);cam.lookAt(0,f[3],0);}const ch=gd?v.guide(gd):v.character(look);ch.rotation.y=gd?-.12:-.25;sc.add(ch);r.render(sc,cam);cache[k]=r.domElement.toDataURL('image/png');sc.remove(ch);Bake.free(ch);}catch(e){console.error(e);cache[k]=PENG_URI;}return cache[k];}
+  const has=(l,f)=>cache[key5(norm5(l))+(f||'')];
+  return {get,has,peng:()=>get({guide:'bot'}),guide:kind=>get({guide:GK[kind]||GK.bandi})};})();

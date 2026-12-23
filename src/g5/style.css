@@ -40,3 +40,6 @@
 #intro .utitle h1{font-size:clamp(32px,9vw,64px)!important;word-break:keep-all}
 .tqt .xp b,.tqt .fx b,.tqt .wk b{font-size:1em!important;margin:0!important;line-height:inherit}.qq5 .xp,.qq5 .qe{font-size:var(--fx,36px)!important}.tqt .xp i,.tqt .fx i{font-size:1em}
 .xp .p0,.xp .p1,.xp .p2,.xp .p3,.opb,.mkc .op,.mk5 .op{font-family:'Noto Sans KR',system-ui,'Malgun Gothic',sans-serif!important;font-weight:900!important}
+
+/* 꾸미기 조각 그림 */
+.chips.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:8px}.chips.pics button{flex-direction:column;justify-content:flex-start;gap:4px;padding:5px 4px 8px;border-radius:16px;font-size:14px;text-align:center;line-height:1.15;border:3px solid transparent}.chips.pics img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;background:linear-gradient(#d9d0ff,#b9acf4);opacity:.45;transition:opacity .2s}.chips.pics.tl5 img{aspect-ratio:.86}.chips.pics img.on{opacity:1}.chips.pics button[aria-pressed=true]{border-color:#ffd23f}
