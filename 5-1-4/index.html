@@ -193,6 +193,8 @@ img.pimg{object-fit:contain}.av img.pimg{width:100%;height:100%}
 @media(max-width:560px){.znm{display:none}}
 
 .tgtoast{word-break:keep-all}
+/* 짧은 세로 화면(앱 안 브라우저): 안내 글을 점프 단추 왼쪽 빈 곳으로 */
+@media(orientation:portrait) and (max-height:700px){#runner .tgtoast,#climb .tgtoast,#hook .tgtoast,#cargo .tgtoast,#laser .tgtoast,#boss .tgtoast{top:auto!important;bottom:calc(var(--sab) + 22px)!important;left:12px!important;right:124px!important;width:auto!important;max-width:none!important;transform:none!important;font-size:16px;padding:9px 12px}}
 .fr5{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-family:Jua;line-height:1;margin:0 .12em;font-weight:400}.fr5 i{font-style:normal;padding:.06em .18em;min-width:1em;text-align:center}.fr5 i:first-child{border-bottom:.09em solid currentColor}.bigx .fr5{font-size:.82em}.fr5.on{background:#ffd23f;border-radius:.25em;padding:.1em .12em;color:#1b1d40}
 .tgtoast .fr5,.mnote .fr5,.gmiss .fr5{font-size:.82em}
 .chain{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;font-family:Jua;font-size:clamp(26px,7.4vw,38px)}.chain em{font-style:normal;font-size:.6em;color:#d9264a}.chain u,.brw u,.fnd2 u{text-decoration:none}.fnd2{display:flex;justify-content:center;align-items:center;gap:10px;font-family:Jua;font-size:25px;margin-top:4px}.fnd2 b{width:36px;height:44px;border-radius:10px;background:#e6e2f6;color:#a8a0cc!important;display:grid;place-items:center;font-weight:400!important}

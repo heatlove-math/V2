@@ -7,3 +7,5 @@
 @media(max-width:560px){.znm{display:none}}
 
 .tgtoast{word-break:keep-all}
+/* 짧은 세로 화면(앱 안 브라우저): 안내 글을 점프 단추 왼쪽 빈 곳으로 */
+@media(orientation:portrait) and (max-height:700px){#runner .tgtoast,#climb .tgtoast,#hook .tgtoast,#cargo .tgtoast,#laser .tgtoast,#boss .tgtoast{top:auto!important;bottom:calc(var(--sab) + 22px)!important;left:12px!important;right:124px!important;width:auto!important;max-width:none!important;transform:none!important;font-size:16px;padding:9px 12px}}
