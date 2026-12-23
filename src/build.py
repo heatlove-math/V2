@@ -27,6 +27,10 @@ def load(n,p):
     q=importlib.util.spec_from_file_location(n,p);m=importlib.util.module_from_spec(q);sys.modules[n]=m;q.loader.exec_module(m);return m
 save('4-1-2',load('u2',S+'/unit2/assemble.py').build())
 save('4-1-3',load('u3',S+'/unit3/assemble.py').build())
+sys.path.insert(0,S+'/common')
+for k in (4,5,6):
+    p=S+'/unit%d/assemble.py'%k
+    if os.path.exists(p):save('4-1-%d'%k,load('u%d'%k,p).build())
 
 # 첫 화면(단원 하늘섬): 그림 엔진만 가져와 만든다
 def hub():
