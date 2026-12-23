@@ -209,6 +209,7 @@ const MapV=(()=>{const cv=$('mcv');let v,T,r,scene,cam,world,ch,guide,ring,fx,re
     el.innerHTML=`<div class="sch"><span class="scn" style="background:${on?s.c:'#8088a8'}">${i<STAGES.length?i+1:'∞'}</span><div><b>${s.t}</b><small>${s.d}</small></div>${i<STAGES.length?`<span class="scs">${[0,1,2].map(k=>k<st?STAR(22):STAR0(22).replace(/#ffffff22/,'#1b1d4020').replace(/#ffffff55/,'#1b1d4055')).join('')}</span>`:''}</div>
       <p>${on?msg:i<STAGES.length?'앞 단계에서 별을 받으면 열려요.':'큰 수 대왕을 물리치면 열려요.'}</p>${on?`<button class="gbtn" id="stGo">${st?'다시 하기':'시작!'}</button>`:''}`;
     const go=$('stGo');if(go)go.onclick=()=>{beep(700,.07,'triangle',.05);if(s.type==='story')location.hash='intro';else if(s.type==='man'){Man.open(s);location.hash='man';}else if(s.type==='tool'){Tool.open(s);location.hash='tool';}else if(s.type==='endless')location.hash='tower';else Setup.open(s);};}
+  if(/[?&]t=/.test(location.search))window.__card=i=>card(i<0?NODES.length-1:i);
   function goTo(j){if(walk)return;if(!nodeOpen(j)){toastAll(j<STAGES.length?'앞 단계를 먼저 깨요':'큰 수 대왕을 먼저 물리쳐요');beep(200,.12,'sawtooth',.04);card(j);return;}
     if(j===at){card(j);ch.userData.hop=.5;return;}$('stcard').hidden=true;const seq=[],dir=j>at?1:-1;for(let k=at;k!==j;k+=dir){const [ax,az]=POS[k],[bx,bz]=POS[k+dir],n=6,side=((dir>0?k+1:k)%2?1:-1);for(let m=1;m<=n;m++){const f=m/n,ff=dir>0?f:1-f;seq.push([ax+(bx-ax)*f+Math.sin(ff*Math.PI)*side*.8*(dir>0?1:1),az+(bz-az)*f]);}}
     walk={seq,k:0,from:[ch.position.x,ch.position.z],p:0,to:j};beep(600,.06,'triangle',.04);}

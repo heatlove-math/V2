@@ -131,7 +131,7 @@ const Music=(()=>{const mf=m=>440*Math.pow(2,(m-69)/12);
     tower:{bpm:112,ch:[[62,66,69],[57,61,64],[59,62,66],[55,59,62]],drum:{k:[0,8],s:[4,12],h:[0,2,4,6,8,10,12,14]},bass:[0,4,8,12],arp:[0,2,4,6,8,10,12,14],arpW:'triangle',arpO:12,lead:1}};
   let cur=null,iv=null,next=0,step=0;
   function pick(){const v=typeof VIEW==='string'?VIEW:'';return v==='boss'?'boss':v==='tower'?'tower':['title','dash','lobby','adv','intro','man','tool','daily',''].includes(v)?'lobby':'game';}
-  function sched(){const T=TR[cur],sp=60/T.bpm/4,M=BUS.mus;while(next<AC.currentTime+.12){const t=next,bar=Math.floor(step/16)%4,s=step%16,c=T.ch[bar];
+  function sched(){const T=TR[cur],sp=60/(T.bpm*(window.MUSR||1))/4,M=BUS.mus;while(next<AC.currentTime+.12){const t=next,bar=Math.floor(step/16)%4,s=step%16,c=T.ch[bar];
       if(T.drum.k.includes(s)){const o=AC.createOscillator(),g=AC.createGain();o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(42,t+.12);g.gain.setValueAtTime(.55,t);g.gain.exponentialRampToValueAtTime(.0001,t+.25);o.connect(g);g.connect(M);o.start(t);o.stop(t+.3);}
       if(T.drum.s.includes(s)){noise(t,.16,.32,M,'bandpass',1800,.8);tone(190,t,.1,'triangle',.12,M);}
       if(T.drum.h.includes(s))noise(t,.04,.12,M,'highpass',7000);

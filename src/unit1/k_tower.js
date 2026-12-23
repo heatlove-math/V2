@@ -14,9 +14,9 @@ const Tower=(()=>{
     const base=new T.Mesh(new T.CylinderGeometry(7,5,1.2,24),toon(0x7ad46c));base.position.y=-.9;scene.add(base);const bs2=new T.Mesh(new T.ConeGeometry(5.6,6,12),toon(0xa87a58));bs2.rotation.x=Math.PI;bs2.position.y=-4.4;scene.add(bs2);for(let i=0;i<12;i++){const a=i/12*6.28;(i%2?P.tree:P.pine)(scene,Math.cos(a)*5.9,Math.sin(a)*5.9,.8,[0x4fc46a,0x2fa58a,0xff9fc8][i%3],-.3);}
     {const sg=new T.Group();scene.children.slice().forEach(c=>{if(c.isGroup)sg.add(c);});scene.add(sg);Bake.stat(T,sg);}
     ready=true;$('tload').hidden=true;resize();return true;}
-  /* 올라갈수록 낮 → 노을 → 밤 → 우주 */
-  const HS=[[1,Gfx.ENV.tower,0xb0def5],[6,{top:0x4a4bb8,mid:0xffb08a,bot:0xe87ba0,disc:0xffe39a,stars:.3,cloud:.9},0xf5a890],[12,{top:0x0c1240,mid:0x4a3f9e,bot:0x2a2470,disc:0xfff2c8,stars:1,cloud:.5},0x3a3488],[20,{top:0x05030f,mid:0x3a1460,bot:0x0a0f3a,disc:0xa0e8ff,stars:1.4,cloud:.25},0x1c1040]];let sk=1,fa,fb;
-  function skyAt(n){sk+=(n-sk)*.02;let i=0;while(i<HS.length-2&&sk>HS[i+1][0])i++;const a=HS[i],b=HS[i+1],k=Math.max(0,Math.min(1,(sk-a[0])/(b[0]-a[0])));Gfx.setSky(scene.userData.sky,a[1],b[1],k);fa=fa||new T.Color();fb=fb||new T.Color();scene.fog.color.copy(fa.setHex(a[2])).lerp(fb.setHex(b[2]),k);}
+  /* 5층마다 새로운 구역: 하늘·빛·날씨·음악 빠르기가 바뀐다 */
+  const ZN=['아침 하늘','노을 하늘','별밤 하늘','오로라 하늘','눈꽃 하늘','불꽃 하늘','우주 끝'];let zs=null;
+  function zoneAt(show){const z=Math.floor((G.floor-1)/5);if(!zs)zs=Zones.make(T,scene,cam);if(z!==zs.i)Zones.to(zs,z,ZN,show);}
   function makePlat(n){const {toon,emi,label}=v,g=new T.Group(),p=fpos(n),boss=n%5===0&&n>0,col=boss?0xff5f6d:[0x55c8ff,0x7bd64a,0xffd23f,0xff8fc7,0xb48cff][n%5];g.position.copy(p);
     const top=new T.Mesh(new T.CylinderGeometry(1.25,1.25,.3,6),toon(col));g.add(top);const rim=new T.Mesh(new T.CylinderGeometry(1.32,1.1,.5,6),toon(0xa87a58));rim.position.y=-.32;g.add(rim);
     const lb=label(`${n}층${boss?' · 보스':''}`,boss?'#ff8fa0':'#fffbe9','#1b1d40',boss?2.8:2);lb.position.set(0,-1.1,0);g.add(lb);
@@ -24,11 +24,11 @@ const Tower=(()=>{
     scene.add(g);plats[n]=g;}
   function ensure(n){for(let k=Math.max(0,n-3);k<=n+6;k++)if(!plats[k])makePlat(k);}
   function begin(){if(!ready&&!build())return;plats.forEach(p=>p&&scene.remove(p));plats=[];if(ch)scene.remove(ch);ch=v.character(me().look);ch.scale.setScalar(.8);scene.add(ch);
-    G={ca:null,floor:1,hp:3,over:false,miss:[],solved:0,need:3,time:0,tmax:0,q:null,lock:false,jump:null,bestOld:(me().stats&&me().stats.towerBest)||0,total:0};ensure(1);placeCh(0);camY=fpos(1).y+2;
+    if(zs)Zones.clear(zs);G={ca:null,floor:1,hp:3,over:false,miss:[],solved:0,need:3,time:0,tmax:0,q:null,lock:false,jump:null,bestOld:(me().stats&&me().stats.towerBest)||0,total:0};ensure(1);placeCh(0);camY=fpos(1).y+2;
     $('tov').hidden=true;startFloor(true);last=performance.now();cancelAnimationFrame(raf);loop();Music.play();}
   function placeCh(n){const p=fpos(n);ch.position.set(p.x,p.y+.15,p.z);ch.rotation.y=Math.atan2(p.x,p.z);}
   function diff(){return G.floor<4?0:G.floor<10?1:2;}
-  function startFloor(first){const n=G.floor,boss=n%5===0;G.need=boss?5:3;G.solved=0;G.tmax=Math.max(14,(boss?44:32)-n*0.8);G.time=G.tmax;ensure(n);
+  function startFloor(first){const n=G.floor,boss=n%5===0;G.need=boss?5:3;G.solved=0;G.tmax=Math.max(14,(boss?44:32)-n*0.8);G.time=G.tmax;ensure(n);zoneAt(true);
     if(first){placeCh(n-1);jumpTo(n,()=>{big(`${n}층`,boss?'보스 층! 5문제':'3문제를 풀어요');nextQ();});}else nextQ();hud();}
   function hud(){$('tFloor').textContent=`${G.floor}층`;$('tDots').innerHTML=Array.from({length:G.need},(_,k)=>`<i class="${k<G.solved?'on':''}"></i>`).join('');$('tHearts').innerHTML=[0,1,2].map(k=>HEART(k<G.hp)).join('');
     $('tBest').textContent=`최고 ${Math.max(G.bestOld,G.floor-1)}층`;}
@@ -63,8 +63,8 @@ const Tower=(()=>{
     fx.update(dt);shake=Math.max(0,shake-dt);
     if(ch){camY+=((ch.position.y+2.4)-camY)*Math.min(1,dt*3);const a=Math.atan2(ch.position.x,ch.position.z),portrait=cv.clientHeight>cv.clientWidth,d=portrait?17:13;G.ca=(G.ca??a)+(((a+.5)-(G.ca??a)+Math.PI*3)%(Math.PI*2)-Math.PI)*Math.min(1,dt*2);
       cam.position.set(Math.sin(G.ca)*d+(Math.random()-.5)*shake,camY+4.5,Math.cos(G.ca)*d);cam.lookAt(Math.sin(a)*RAD*.4,camY+(portrait?-1.2:0),Math.cos(a)*RAD*.4);}
-    skyAt(G.floor);renderer.render(scene,cam);}
+    Zones.tick(zs,dt,t);renderer.render(scene,cam);}
   function resize(){if(!ready)return;const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);cam.aspect=w/h;cam.fov=h>w?60:46;cam.updateProjectionMatrix();}
   new ResizeObserver(resize).observe(scr);
-  if(/[?&]t=1/.test(location.search)){window.__tower=()=>G.q&&G.q.ans;window.__towerT=(x,f)=>{if(f)G.floor=f;G.time=x;};}
+  if(/[?&]t=1/.test(location.search)){window.__tower=()=>G.q&&G.q.ans;window.__towerT=(x,f)=>{if(f){G.floor=f;ensure(f);zoneAt(true);}G.time=x;};}
   return {show(){if(!ready&&!build())return;resize();begin();},hide(){cancelAnimationFrame(raf);Music.stop();G.over=true;}};})();
