@@ -21,7 +21,7 @@ python3 src/build.py
 - `src/unit1/` 1단원 원본이자 두 단원이 함께 쓰는 부분(캐릭터, 그래픽, 로비, 지도)
 - `src/unit2/` 2단원 전용 게임과 개념 탐구, `assemble.py` 는 공통 부분에 2단원 내용을 끼워 넣는 파일
 - `lib/three.min.js` 3D 라이브러리 Three.js r128 (MIT License)
-- `index.html` 단원 고르기 화면
+- `src/hub/` 첫 화면(하늘섬). 새 단원은 `hub.js` 의 `UNITS` 에 주소를 넣으면 열림
 
 ## 기록 저장
 

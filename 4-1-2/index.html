@@ -198,7 +198,7 @@ img.pimg{object-fit:contain}.av img.pimg{width:100%;height:100%}
 <section id="adv" class="screen" hidden aria-label="탐험 지도">
   <canvas id="mcv"></canvas>
   <div class="advhud"><button class="pill ib" data-go="lobby" aria-label="로비로">←</button><div class="advtitle">2단원 각도 왕국<small id="advSum"></small></div><span class="sp"></span><div class="pill" data-icon="star"><span class="wStars">0</span></div></div>
-  <div class="maphint">위아래로 끌면 이동 · 옆으로 끌면 회전<br>두 손가락이나 마우스 휠로 확대</div>
+  <div class="maphint">끌면 카메라가 옆·위아래로 돌아요<br>두 손가락(오른쪽 버튼)으로 끌면 이동, 벌리면(휠) 확대</div>
   <div class="stcard" id="stcard" hidden></div>
 </section>
 
@@ -1342,8 +1342,8 @@ const Bake=(()=>{
   function free(o){o&&o.traverse(m=>{if(m.userData.baked)m.geometry.dispose();});}
   return {joints,stat,free};})();
 /* ================= 시점 조절: 손가락(두 손가락 끌기·벌리기)·마우스(오른쪽 끌기·휠)로 돌리고 기울이고 확대 =================
-   one:'orbit' 은 한 손가락/왼쪽 끌기로도 돌리기, 'map' 은 옆으로 돌리기(위아래는 지도 이동), 없으면 두 손가락·오른쪽 버튼만 */
-const Orbit=(()=>{const CF={mcv:{one:'map',yaw:9,zoom:[.5,1.8],el:[14,78]},lc:{one:'tilt',yaw:0,zoom:[.6,1.5],el:[4,62]},bcv:{one:'orbit',yaw:1.1,zoom:[.6,1.5],el:[8,70]},tcv:{one:'orbit',yaw:1.2,zoom:[.6,1.6],el:[-8,70]},bossCv:{one:'orbit',yaw:.75,zoom:[.6,1.5],el:[4,55]},clockCv:{one:'orbit',yaw:1.5,zoom:[.55,1.7],el:[2,82]},cannonCv:{yaw:.5,zoom:[.65,1.4],el:[2,45]},magicCv:{yaw:.7,zoom:[.6,1.4],el:[25,88]},railCv:{yaw:.7,zoom:[.6,1.5],el:[14,80]},glideCv:{yaw:.35,zoom:[.7,1.5],el:[2,50],pz:0},fcv:{yaw:.45,zoom:[.65,1.4],el:[12,75]},bellcv:{yaw:.7,zoom:[.6,1.4],el:[12,75]}};
+   one:'orbit' 은 한 손가락/왼쪽 끌기로도 돌리기(옆)·기울이기(위아래), 없으면 두 손가락·오른쪽 버튼만. pan 이면 두 손가락·오른쪽 끌기는 화면 옮기기 */
+const Orbit=(()=>{const CF={mcv:{one:'orbit',pan:1,yaw:9,zoom:[.5,1.8],el:[7,84]},lc:{one:'tilt',yaw:0,zoom:[.6,1.5],el:[4,62]},bcv:{one:'orbit',yaw:1.1,zoom:[.6,1.5],el:[8,70]},tcv:{one:'orbit',yaw:1.2,zoom:[.6,1.6],el:[-8,70]},bossCv:{one:'orbit',yaw:.75,zoom:[.6,1.5],el:[4,55]},clockCv:{one:'orbit',yaw:1.5,zoom:[.55,1.7],el:[2,82]},cannonCv:{yaw:.5,zoom:[.65,1.4],el:[2,45]},magicCv:{yaw:.7,zoom:[.6,1.4],el:[25,88]},railCv:{yaw:.7,zoom:[.6,1.5],el:[14,80]},glideCv:{yaw:.35,zoom:[.7,1.5],el:[2,50],pz:0},fcv:{yaw:.45,zoom:[.65,1.4],el:[12,75]},bellcv:{yaw:.7,zoom:[.6,1.4],el:[12,75]}};
   const S={},pts=new Map();let act=null,btn,sv=[],tmp;
   const get=id=>S[id]||(S[id]={id,c:CF[id],yaw:0,pit:0,zoom:1,ty:0,tp:0,tz:1});
   const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
@@ -1363,8 +1363,8 @@ const Orbit=(()=>{const CF={mcv:{one:'map',yaw:9,zoom:[.5,1.8],el:[14,78]},lc:{o
   addEventListener('pointerdown',e=>{const cv=cvOf(e);if(!cv)return;const o=get(cv.id);if(e.pointerType==='mouse'){if(e.button===2||e.button===1||(e.button===0&&e.shiftKey)){e.stopPropagation();e.preventDefault();act={o,m:1,x:e.clientX,y:e.clientY,id:e.pointerId};try{cv.setPointerCapture(e.pointerId);}catch(_){}}else if(o.c.one)act={o,one:1,x:e.clientX,y:e.clientY,id:e.pointerId,ax:0};return;}
     if(pts.size&&pts.cv!==cv)pts.clear();pts.cv=cv;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pts.size===2){e.stopPropagation();/* 첫 손가락이 하던 게임 조작은 취소 */const first=[...pts.keys()][0];cv.dispatchEvent(new PointerEvent('pointercancel',{pointerId:first,bubbles:false}));act={o,two:1,...mid()};}else if(pts.size===1&&o.c.one)act={o,one:1,x:e.clientX,y:e.clientY,id:e.pointerId,ax:0};else if(pts.size>2)e.stopPropagation();},true);
   addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'&&pts.has(e.pointerId))pts.set(e.pointerId,{x:e.clientX,y:e.clientY});if(!act)return;const o=act.o;
-    if(act.two){if(pts.size<2)return;e.stopPropagation();const m=mid();let da=m.a-act.a;da=Math.atan2(Math.sin(da),Math.cos(da));o.ty+=-(m.x-act.x)*.007+da;o.tp+=(m.y-act.y)*.006;if(act.d>20)o.tz*=m.d/act.d;Object.assign(act,m);lim(o);return;}
-    if(act.id!==e.pointerId)return;const dx=e.clientX-act.x,dy=e.clientY-act.y;if(act.m){e.stopPropagation();o.ty-=dx*.007;o.tp+=dy*.006;act.x=e.clientX;act.y=e.clientY;lim(o);return;}
+    if(act.two){if(pts.size<2)return;e.stopPropagation();const m=mid();let da=m.a-act.a;da=Math.atan2(Math.sin(da),Math.cos(da));if(o.c.pan&&o.pan){o.pan(m.x-act.x,m.y-act.y);o.ty+=da;}else{o.ty+=-(m.x-act.x)*.007+da;o.tp+=(m.y-act.y)*.006;}if(act.d>20)o.tz*=m.d/act.d;Object.assign(act,m);lim(o);return;}
+    if(act.id!==e.pointerId)return;const dx=e.clientX-act.x,dy=e.clientY-act.y;if(act.m){e.stopPropagation();if(o.c.pan&&o.pan&&!e.shiftKey)o.pan(dx,dy);else{o.ty-=dx*.007;o.tp+=dy*.006;}act.x=e.clientX;act.y=e.clientY;lim(o);return;}
     if(!act.ax){if(Math.hypot(dx,dy)<9)return;act.ax=Math.abs(dx)>Math.abs(dy)?1:2;act.x=e.clientX;act.y=e.clientY;return;}
     if(o.c.one==='orbit'||(o.c.one==='map'&&act.ax===1))o.ty-=dx*.007;if(o.c.one==='orbit'||(o.c.one==='tilt'&&act.ax===2))o.tp+=dy*.006;act.x=e.clientX;act.y=e.clientY;lim(o);},true);
   const up=e=>{const two=act&&act.two;pts.delete(e.pointerId);if(two){e.stopPropagation();if(!pts.size)act=null;}else if(act&&act.id===e.pointerId){if(act.m)e.stopPropagation();act=null;}};
@@ -1747,11 +1747,13 @@ const MapV=(()=>{const cv=$('mcv');let v,T,r,scene,cam,world,ch,guide,ring,fx,re
     world.children.forEach(g=>{if(g.userData.icon){const ic=g.userData.icon;ic.rotation.y+=dt*.9;ic.position.y=1.5+Math.sin(t*2+g.position.z)*.12;}if(g.userData.bob!==undefined)g.position.y=-.08+Math.sin(t*2+g.userData.bob)*.04;});
     const rp=POS[at];ring.position.set(rp[0],.2,rp[1]);ring.scale.setScalar(1+Math.sin(t*4)*.04);ring.material.opacity=.5+Math.sin(t*4)*.3;ring.visible=!walk;
     guide.rotation.y=Math.atan2(cam.matrixWorld.elements[12]-guide.position.x,cam.matrixWorld.elements[14]-guide.position.z)+Math.sin(t*1.2)*.08;walkAnim(guide,false,t);guide.position.y=.4+Math.sin(t*2)*.12;guide.userData.al.rotation.z=-.4-Math.abs(Math.sin(t*3))*.6;
-    fx.update(dt);const portrait=cv.clientHeight>cv.clientWidth;const cy=portrait?13:9,cz=portrait?12:9.5;cam.position.x+=(fx0*.45-cam.position.x)*.08;cam.position.y=cy;cam.position.z+=(fz+cz-cam.position.z)*.08;cam.lookAt(cam.position.x,0,cam.position.z-cz-(portrait?2.2:1.2));{/* 시점의 중심: 내 캐릭터, 지도를 멀리 옮겼으면 보고 있는 곳 */const pv=scene.userData.pivot||(scene.userData.pivot=new T.Vector3()),k=Math.max(0,Math.min(1,(Math.abs(fz-ch.position.z)-3)/4)),cx=cam.position.x,cc=cam.position.z-cz-(portrait?2.2:1.2);pv.set(ch.position.x+(cx-ch.position.x)*k,.8,ch.position.z+(cc-ch.position.z)*k);}r.render(scene,cam);}
+    fx.update(dt);const portrait=cv.clientHeight>cv.clientWidth;const cy=portrait?13:9,cz=portrait?12:9.5;cam.position.x+=(fx0*.45-cam.position.x)*.08;cam.position.y=cy;cam.position.z+=(fz+cz-cam.position.z)*.08;cam.lookAt(cam.position.x,0,cam.position.z-cz-(portrait?2.2:-1.3));{/* 시점의 중심: 내 캐릭터, 지도를 멀리 옮겼으면 보고 있는 곳 */const pv=scene.userData.pivot||(scene.userData.pivot=new T.Vector3()),k=Math.max(0,Math.min(1,(Math.abs(fz-ch.position.z)-3)/4)),cx=cam.position.x,cc=cam.position.z-cz-(portrait?2.2:-1.3);pv.set(ch.position.x+(cx-ch.position.x)*k,.8,ch.position.z+(cc-ch.position.z)*k);}r.render(scene,cam);}
   function resize(){if(!ready)return;const w=cv.clientWidth,h=cv.clientHeight;if(!w)return;r.setSize(w,h,false);cam.aspect=w/h;cam.fov=h>w?56:44;cam.updateProjectionMatrix();}
   new ResizeObserver(resize).observe($('adv'));
   cv.addEventListener('pointerdown',e=>{drag={y:e.clientY,x:e.clientX,z:fz,fx:fx0,moved:false};try{cv.setPointerCapture(e.pointerId)}catch(_){}});
-  cv.addEventListener('pointermove',e=>{if(!drag||walk)return;const dy=e.clientY-drag.y,dx=e.clientX-drag.x;if(Math.hypot(dx,dy)>8)drag.moved=true;if(drag.moved&&!Orbit.side())fz=Math.max(ZMIN,Math.min(1,drag.z-dy*.05*(Math.cos(Orbit.yaw('mcv'))<0?-1:1)));});
+  cv.addEventListener('pointermove',e=>{if(!drag||walk)return;const dy=e.clientY-drag.y,dx=e.clientX-drag.x;if(Math.hypot(dx,dy)>8)drag.moved=true;});
+  /* 두 손가락·마우스 오른쪽 끌기: 보고 있는 방향 기준으로 지도 옮기기 */
+  Orbit.state('mcv').pan=(dx,dy)=>{if(walk)return;const a=Orbit.yaw('mcv'),c=Math.cos(a),s=Math.sin(a),k=.035/Orbit.state('mcv').zoom;fz=Math.max(ZMIN,Math.min(2,fz-(dy*c-dx*s)*k));fx0=Math.max(-14,Math.min(14,fx0-(dx*c+dy*s)*k*2.2));};
   cv.addEventListener('pointercancel',()=>drag=null);
   cv.addEventListener('pointerup',e=>{if(drag&&!drag.moved&&ready){const rc=cv.getBoundingClientRect(),m=new T.Vector2((e.clientX-rc.left)/rc.width*2-1,-(e.clientY-rc.top)/rc.height*2+1),ray=new T.Raycaster();ray.setFromCamera(m,cam);const hit=ray.intersectObjects(picks,false)[0];if(hit)goTo(hit.object.userData.idx);}drag=null;});
   return {show(){if(!ready&&!build())return;at=Math.min(DB.mapAt2??curIdx(),NODES.length-1);if(!nodeOpen(at))at=curIdx();const c=curIdx();if(DB.mapAt2==null)at=c;rebuild();fz=POS[at][1];fx0=POS[at][0];resize();last=performance.now();cancelAnimationFrame(raf);loop();card(at);

@@ -17,3 +17,14 @@ def save(name,h):
 save('4-1-1',''.join(open(S+'/unit1/'+f,encoding='utf-8').read() for f in U1))
 import assemble
 save('4-1-2',assemble.build())
+
+# 첫 화면(단원 하늘섬): 그림 엔진만 가져와 만든다
+def hub():
+    rd=lambda p:open(S+'/'+p,encoding='utf-8').read()
+    h=rd('hub/hub.html')+''.join(rd('unit1/'+f) for f in ['d_core.js','d5_gfx.js','d7_orbit.js','d6_spirit.js'])+rd('hub/hub.js')+'document.fonts&&document.fonts.load?Promise.race([Promise.all([document.fonts.load("40px Jua","가1"),document.fonts.load("40px Jua","억")]),new Promise(r=>setTimeout(r,1500))]).then(Hub.start,Hub.start):Hub.start();\n}\n</script>\n</body>\n</html>\n'
+    assert h.count(CDN)==1;h=h.replace(CDN,'lib/three.min.js');open(ROOT+'/index.html','w',encoding='utf-8').write(h)
+    p=os.path.join(tempfile.gettempdir(),'chk_hub.js');open(p,'w',encoding='utf-8').write('\n'.join(re.findall(r'<script>([\s\S]*?)</script>',h)))
+    try:e=subprocess.run(['node','--check',p],capture_output=True,text=True).stderr
+    except FileNotFoundError:e=''
+    print('첫 화면',e[:900] or 'OK',len(h))
+hub()

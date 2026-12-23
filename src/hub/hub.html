@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>십이지 탐험대</title>
+<meta name="description" content="하늘섬을 날아다니며 배우는 초등 4학년 수학. 개념 탐구와 3D 게임. 만든 이 SmartVibe">
+<meta property="og:title" content="십이지 탐험대"><meta property="og:description" content="하늘섬을 날아다니며 배우는 초등 4학년 수학"><meta property="og:image" content="https://heatlove-math.github.io/V2/assets/4-1-2.jpg">
+<meta name="theme-color" content="#2a1f6e">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐯</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@500;800&display=swap">
+<style>
+:root{--ink:#241a5e;--gold:#ffd23f;--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--c:#7a52f0;color-scheme:light}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:#7a63d8;color:#fff;font:500 17px/1.5 "Noto Sans KR",system-ui,sans-serif;word-break:keep-all}
+button,a{font:inherit;color:inherit}button{border:0;background:none;cursor:pointer;padding:0}
+#poster,#hubCv,#veil,#shade{position:fixed;inset:0;width:100%;height:100%}
+#poster{object-fit:cover;filter:blur(14px) saturate(1.1);transform:scale(1.08);transition:opacity .9s}.on #poster{opacity:0}
+#hubCv{display:block;opacity:0;transition:opacity .9s;touch-action:none;cursor:grab}#hubCv:active{cursor:grabbing}.on #hubCv{opacity:1}
+#shade{pointer-events:none;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 78%,#140c3c) 0,color-mix(in srgb,var(--c) 40%,#140c3c00) 30%,#0000 52%),linear-gradient(0deg,#160e42cc 0,#160e4200 26%);opacity:.86;transition:opacity .5s}
+#veil{pointer-events:none;background:#fff;opacity:0;transition:opacity .55s ease-in}.go #veil{opacity:1}
+header{position:fixed;left:0;right:0;top:0;z-index:4;display:flex;align-items:center;justify-content:space-between;padding:calc(var(--sat) + 22px) clamp(18px,3.6vw,56px) 0;font-family:Jua,sans-serif;pointer-events:none}
+.logo{margin:0;font-weight:400;font-size:clamp(26px,2.6vw,40px);line-height:1;-webkit-text-stroke:.2em var(--ink);paint-order:stroke fill}.logo b{font-weight:400;color:var(--gold)}
+.me{display:flex;align-items:center;gap:8px;font-size:18px;background:#1b1350b8;border-radius:999px;padding:5px 16px 5px 6px}.me img{width:36px;height:36px;border-radius:50%;background:#fff3}
+main{position:fixed;z-index:3;left:clamp(18px,3.6vw,56px);bottom:calc(var(--sab) + 168px);width:min(42vw,560px);transition:opacity .25s,transform .35s cubic-bezier(.2,.9,.3,1)}
+main.sw{opacity:0;transform:translateX(-26px)}
+main p{margin:0}
+.wh{font-family:Jua,sans-serif;font-size:clamp(19px,1.7vw,26px);line-height:1.2;color:#fff}
+h2{margin:.04em 0 .1em;font-family:Jua,sans-serif;font-weight:400;font-size:clamp(66px,8.6vw,150px);line-height:.98;letter-spacing:-.02em;text-wrap:balance;-webkit-text-stroke:.1em var(--ink);paint-order:stroke fill}
+h2.long{font-size:clamp(48px,5.6vw,98px)}
+.ds{font-weight:800;font-size:clamp(16px,1.25vw,20px);max-width:27em;text-shadow:0 1px 8px #160e4299}
+.row{display:flex;align-items:center;gap:18px;margin-top:20px;flex-wrap:wrap}
+#go{display:inline-flex;align-items:center;justify-content:center;min-height:68px;padding:0 40px;font-family:Jua,sans-serif;font-size:29px;color:#3b2a00;text-decoration:none;background:linear-gradient(#ffec8a,#ffc21a);border-radius:22px;box-shadow:0 7px 0 #a86f00,0 16px 30px #160e4266;transition:transform .12s,box-shadow .12s}
+#go:hover{transform:translateY(-3px);box-shadow:0 10px 0 #a86f00,0 20px 34px #160e4266}#go:active{transform:translateY(5px);box-shadow:0 2px 0 #a86f00}
+#go[aria-disabled=true]{background:#d9d5ee;color:#5b5485;box-shadow:0 7px 0 #8f88b8;cursor:default}
+.st{font-family:Jua,sans-serif;font-size:21px;line-height:1.2}.st i{display:block;width:150px;height:10px;margin-top:6px;border-radius:5px;background:#1b1350aa;overflow:hidden}.st i u{display:block;height:100%;background:var(--gold);border-radius:5px}
+nav{position:fixed;z-index:4;left:clamp(18px,3.6vw,56px);right:clamp(18px,3.6vw,56px);bottom:calc(var(--sab) + 40px)}
+nav ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);position:relative}
+nav ol::before,nav ol::after{content:'';position:absolute;top:21px;height:6px;border-radius:3px;left:calc(100%/12);background:#ffffff4d}nav ol::before{right:calc(100%/12)}nav ol::after{width:calc(var(--k,0)*100%/6);background:var(--gold);transition:width .7s cubic-bezier(.3,.8,.3,1)}
+nav button{position:relative;z-index:1;width:100%;display:grid;justify-items:center;gap:13px;font-family:Jua,sans-serif;font-size:clamp(14px,1.25vw,19px);line-height:1.15;color:#ffffffd9}
+nav b{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#4a3a9c;color:#cfc8f5;font-weight:400;font-size:23px;box-shadow:0 0 0 4px #ffffff40;transition:.3s cubic-bezier(.3,1.6,.5,1)}
+nav .open b{background:#fff;color:var(--ink)}nav [aria-current=true]{color:#fff}nav [aria-current=true] b{background:var(--gold);color:#3b2a00;transform:scale(1.22);box-shadow:0 0 0 5px #fff}
+.ar{position:fixed;z-index:4;top:46%;width:60px;height:60px;border-radius:50%;background:#ffffffe0;color:var(--ink);display:grid;place-items:center;box-shadow:0 5px 0 #1b135066;transition:transform .12s}.ar:active{transform:translateY(3px)}.ar svg{width:26px}#nx{right:clamp(14px,2.4vw,38px)}#pv{right:calc(clamp(14px,2.4vw,38px) + 74px)}.ar:disabled{opacity:.35}
+footer{position:fixed;z-index:4;right:clamp(18px,3.6vw,56px);bottom:calc(var(--sab) + 6px);font-family:Jua,sans-serif;font-size:15px;color:#ffffffc7}footer b{font-weight:400;color:#ffe27a}
+:focus-visible{outline:4px solid #fff;outline-offset:4px;border-radius:16px}
+@media(orientation:portrait){#shade{background:linear-gradient(0deg,color-mix(in srgb,var(--c) 72%,#140c3c) 0,color-mix(in srgb,var(--c) 58%,#140c3c33) 34%,#0000 56%)}
+main{left:22px;right:22px;width:auto;bottom:calc(var(--sab) + 122px);text-align:center}h2{font-size:clamp(68px,21vw,150px)}h2.long{font-size:clamp(42px,12.5vw,96px)}.ds{margin:0 auto}.row{justify-content:center;margin-top:16px}#go{width:min(100%,380px)}.st{width:min(100%,380px);text-align:center;font-size:18px}.st i{width:100%}
+nav{left:8px;right:8px;bottom:calc(var(--sab) + 38px)}nav button{font-size:0}nav b{width:40px;height:40px;font-size:20px}nav ol::before,nav ol::after{top:17px}footer{right:0;left:0;text-align:center;font-size:14px}
+.ar{top:30%;width:50px;height:50px}#pv{right:auto;left:10px}#nx{right:10px}header{padding-top:calc(var(--sat) + 16px)}.me{font-size:16px}}
+@media(orientation:landscape) and (max-height:560px){main{bottom:calc(var(--sab) + 100px)}h2{font-size:min(17vh,84px)}h2.long{font-size:min(12vh,58px)}.ds{font-size:15px}.row{margin-top:10px}#go{min-height:50px;font-size:22px;padding:0 26px}nav{bottom:calc(var(--sab) + 24px)}nav button{font-size:13px;gap:8px}nav b{width:34px;height:34px;font-size:17px}nav ol::before,nav ol::after{top:14px}footer{bottom:2px;font-size:12px}header{padding-top:12px}}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<img id="poster" src="assets/4-1-1.jpg" alt=""><canvas id="hubCv" aria-label="단원 섬들이 떠 있는 하늘. 좌우로 끌어 섬을 옮겨 다녀요."></canvas><div id="shade"></div>
+<header><h1 class="logo">십이지 <b>탐험대</b></h1><div class="me" id="me" hidden></div></header>
+<main id="info" aria-live="polite"><p class="wh" id="wh">4학년 1학기 1단원, 보석 동굴</p><h2 id="ti">큰 수</h2><p class="ds" id="ds">0이 하나 늘 때마다 세상이 열 배로 커져요. 만에서 억, 조까지 세어 봐요.</p><div class="row"><a id="go" href="4-1-1/">탐험 시작</a><div class="st" id="st" hidden></div></div></main>
+<button class="ar" id="pv" aria-label="이전 단원"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4 7 12l8 8"/></svg></button><button class="ar" id="nx" aria-label="다음 단원"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 4 8 8-8 8"/></svg></button>
+<nav aria-label="단원 고르기"><ol id="rail"></ol></nav>
+<footer>만든 이 <b>SmartVibe</b></footer>
+<div id="veil"></div>
+<noscript><p style="position:fixed;inset:auto 0 0;z-index:9;background:#fff;color:#000;padding:20px;margin:0"><a href="4-1-1/">1단원 큰 수</a> · <a href="4-1-2/">2단원 각도</a></p></noscript>
