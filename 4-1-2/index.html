@@ -47,6 +47,7 @@ img.pimg{object-fit:contain}.av img.pimg{width:100%;height:100%}
 <style>
 body{word-break:keep-all;overflow-wrap:break-word}body:has(#setup:not([hidden])) #adminBar{display:none!important}
 @media(orientation:landscape){.tgask.top:not([hidden])~.tgtoast{top:auto!important;bottom:calc(var(--sab,0px) + 16px);max-width:46vw}}
+@media(orientation:landscape) and (max-height:430px){section .tgtoast{font-size:17px;line-height:1.3;padding:7px 14px;border-width:3px}}
 
 #lobby{background:radial-gradient(90% 60% at 50% 45%,#3a3fb0 0%,#1a1f5c 55%,#0b0e30 100%)}
 #lobby canvas{position:absolute;inset:0;width:100%;height:100%}
@@ -1985,7 +1986,7 @@ const MapV=(()=>{const cv=$('mcv');let v,T,r,scene,cam,world,ch,guide,ring,fx,re
     if(ch)scene.remove(ch);ch=v.character(p.look);ch.scale.setScalar(.75);scene.add(ch);const pp=POS[at];ch.position.set(pp[0],.18,pp[1]+.3);}
   function curIdx(){const p=me();let c=STAGES.findIndex((s,i)=>unlocked(i)&&!stageStars(p.id,s.id));return c<0?STAGES.length-1:c;}
   function card(i){const s=NODES[i],on=nodeOpen(i),p=me(),st=i<STAGES.length?stageStars(p.id,s.id):0,best=(p.stats&&p.stats.endBest)||0,el=$('stcard');el.hidden=false;
-    const msg={man:s.msg||'',story:['rat','rabbit','monkey'].map(k=>GNAME[GK[k]]).join(', ')+'가 '+UINFO.name+'을 소개해 줘요.',tool:'개념 도구로 미션 3개를 해결해요.',game:s.gm||'혼자 또는 친구와 1~4인으로 대결해요. 난이도를 골라요.',boss:'친구와 힘을 모아 줄을 당겨요! 삐딱이 대장이 기울인 탑 3개를 90°로 세우면 이겨요.',endless:`무한 시계탑! 각도 계단을 이어 붙여 끝없이 올라가요. 오를수록 어려워지고 하트는 3개예요. 최고 ${(p.stats&&p.stats.towerBest)||0}층`}[s.type];
+    const msg={man:s.msg||'',story:['rat','rabbit','monkey'].map(k=>GNAME[GK[k]]).join(', ').replace(/(.)$/,(m,c)=>c+((c.charCodeAt(0)-44032)%28?'이 ':'가 '))+UINFO.name.replace(/(.)$/,(m,c)=>c+((c.charCodeAt(0)-44032)%28?'을':'를'))+' 소개해 줘요.',tool:'개념 도구로 미션 3개를 해결해요.',game:s.gm||'혼자 또는 친구와 1~4인으로 대결해요. 난이도를 골라요.',boss:'친구와 힘을 모아 줄을 당겨요! 삐딱이 대장이 기울인 탑 3개를 90°로 세우면 이겨요.',endless:`무한 시계탑! 각도 계단을 이어 붙여 끝없이 올라가요. 오를수록 어려워지고 하트는 3개예요. 최고 ${(p.stats&&p.stats.towerBest)||0}층`}[s.type];
     el.innerHTML=`<div class="sch"><span class="scn" style="background:${on?s.c:'#8088a8'}">${i<STAGES.length?i+1:'∞'}</span><div><b>${s.t}</b><small>${s.d}</small></div>${i<STAGES.length?`<span class="scs">${[0,1,2].map(k=>k<st?STAR(22):STAR0(22).replace(/#ffffff22/,'#1b1d4020').replace(/#ffffff55/,'#1b1d4055')).join('')}</span>`:''}</div>
       <p>${on?msg:i<STAGES.length?'앞 단계에서 별을 받으면 열려요.':'삐딱이 대장을 물리치면 열려요.'}</p>${on?`<button class="gbtn" id="stGo">${st?'다시 하기':'시작!'}</button>`:''}`;
     const go=$('stGo');if(go)go.onclick=()=>{beep(700,.07,'triangle',.05);if(s.type==='story')location.hash='intro';else if(s.type==='man'){Man.open(s);location.hash='man';}else if(s.type==='tool'){Tool.open(s);location.hash='tool';}else if(s.type==='endless'){const pl=[{p:me(),idx:0,score:0}];LASTP=pl;QSET=null;PENDING={stage:s,players:pl,D:0,cpu:0};location.hash='clock';}else Setup.open(s);};}
@@ -2226,7 +2227,7 @@ const Admin=(()=>{const bar=document.createElement('div');bar.id='adminBar';bar.
 /* ================= 차례 대결 게임 틀 (1~4인) ================= */
 function makeTurn(cf){const id=cf.id,E=n=>$(id+n),cv=E('Cv');const X={cv,E,PL:[],D:0,stage:null,G:{over:true},t:0,shake:0,anims:[],ready:false};let raf=0,last=0;
   X.anim=fn=>X.anims.push({fn,t:0});X.after=(ms,f)=>{const g=X.G;setTimeout(()=>{if(X.G===g&&!g.over&&VIEW===id)f();},ms);};
-  X.toast=(t,c='#fff',ms=2000)=>{const e=E('Toast');e.innerHTML=t;e.style.borderColor=c;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),ms);};
+  X.toast=(t,c='#fff',ms=2000)=>{const e=E('Toast');e.innerHTML=String(t).replace(/([°%])(?=[가-힣!])/g,'$1\u2060');e.style.borderColor=c;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),ms);};
   X.flash=c=>flashIn(E('Flash'),c);X.scr=o=>{const p=o.clone().project(X.cam);return {x:(p.x+1)/2*cv.clientWidth,y:(1-p.y)/2*cv.clientHeight};};
   function build(){const v=X.v=getV();if(!v)return false;const T=X.T=v.T;X.renderer=v.renderer(cv);X.scene=new T.Scene();X.scene.background=new T.Color(0);X.scene.fog=new T.Fog(0,30,90);X.cam=new T.PerspectiveCamera(50,1,.3,160);const pl=v.lights(X.scene);pl.intensity=.15;v.env(X.scene,cf.env||id);X.fx=v.fxSystem(X.scene);cf.build(X);X.ready=true;E('Load').hidden=true;resize();return true;}
   function hud(){E('Chips').innerHTML=X.PL.map(P=>chipHTML(P,P.score)).join('');E('Rd').innerHTML=(cf.rd?cf.rd(X):`${Math.min(X.G.n,X.G.N)}/${X.G.N}`)+(X.G.life!=null?` <span class="lfh${X.G.lost?' hit':''}">${HEART(X.G.life>0)}${X.G.life}</span>`:'');}X.hud=hud;

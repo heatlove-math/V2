@@ -33,6 +33,8 @@ U={1:dict(id='toll',t='용의 문',d='모험 · 1~4인 게임',c='#ff7a3d',gm='�
      icon="(K,g)=>{const r=1.45;K.ball(r,'beacon',q=>{q.fillStyle='#6a4ac8';q.fillRect(0,0,512,256);q.strokeStyle='#f4f0ff';q.lineWidth=16;q.beginPath();for(let x=0;x<=512;x+=8)q.lineTo(x,128+Math.sin(x*.0245)*44);q.stroke();});K.air(r*1.12,0xb48cff);[[.2,.3],[1.5,.2],[2.8,-.2],[-1.2,-.1]].forEach(([a,b])=>K.on3(a,b,r-.05,q=>{K.rb(.13,.5,.13,.03,K.toon(0xffffff),0,.25,0,q);K.se(.26,.26,.26,K.em(0xffe27a),0,.58,0,q,true,2);}));return r;}"),
  '4-2-1':dict(id='bridge',t='무지개 다리',d='모험 · 1~4인 게임',c='#7a7af0',gm='길이가 분수인 널빤지를 날라 끊어진 다리를 딱 맞게 이어요. 너무 길면 튕겨 나와요!',
      icon="{[0xff7a8a,0xffd23f,0x7fe08a,0x5ac0ff].forEach((c,i)=>{const m=new T.Mesh(new T.TorusGeometry(.75-i*.13,.065,8,26,Math.PI),toon(c));m.position.y=-.3;g.add(m);});}"),
+ '4-2-2':dict(id='hopper',t='트램펄린 배달',d='모험 · 1~4인 게임',c='#e8455f',gm='높은 북 위의 삼각 깃발을 트램펄린으로 가져와요. 각과 변을 살펴 알맞은 받침대에 나눠 꽂아요!',
+     icon="{const g2=Show.tramp({T,v},g,0,0,.8,-.25);g2.rotation.x=.25;const m=new T.Mesh(Show.triG(T,[[-.4,-.3],[.4,-.3],[0,.42]],.14),toon(0xff5f7a));m.position.set(0,.55,.1);g.add(m);}"),
 }
 def tgcss():
     L=rd('unit2/assemble.py').split('\n');return '\n'.join(l for l in L if re.match(r'\.(tgask|tqt|tgtime|tgtoast|tgwho|tgq)\b',l) or l.startswith('#boss .tgtime') )
