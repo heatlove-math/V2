@@ -37,13 +37,18 @@ def rd(p):
         for a,b in [("pk(OUT5,l.o,'trench')","pk(OUT5,l.o,'suit')"),("o==='trench'?'fedora':'none'","'none'"),("o:l.o||'trench'","o:l.o||'suit'"),("look:look||{}}),c)","look:look||c.look||{}}),c)"),("V.bot=(k='det')","V.bot=(k='nav')"),
             ("f:pk(FC5,l.f,'calm')};}","f:pk(FC5,l.f,'calm'),...Object.fromEntries(GR6.map(s=>[s.q,pk(s.o,l[s.q],'none')]))};}"),("'mask','f'].map(q=>l[q])","'mask','f','he','ar','lg','sh','wp','bk'].map(q=>l[q])"),("mask:L.mask,color:L.color}","mask:L.mask,color:L.color,gear:gear6(L)}"),("return mk(L,{hair","return mk({...L,hands:[L.sh!=='none'?'fist':'rest',L.wp!=='none'?'grip':'rest']},{hair")]:
             assert s.count(a)==1,a;s=s.replace(a,b)
+    if p.endswith('g5/story_a.js') and CUR['key']!='6-1-1':s+=raw(D+'scene6.js')
+    if p.endswith('g5/game5.css') and CUR['key']!='6-1-1':
+        G=[g[0] for g in CUR['games'] if g[0]!='boss' and g[0] not in CUR.get('low',())];j=lambda q:','.join('#'+g+' '+q for g in G)
+        s+=raw(D+'game6.css').replace('@ASKN@',j('.tgask:not([hidden])')).replace('@ASK@',j('.tgask')).replace('@TST@',j('.tgtoast'))
     if p.endswith('g5/kit5.js'):s+='\n'+raw(D+'kit6.js')
     return s
+CUR={}
 WORD=[('괴도가 남긴 사건! 무슨 일이 생겼는지 들어 봐요.','비상 신호가 왔어요! 무슨 일이 생겼는지 들어 봐요.'),('증거를 모으면 사건이 풀려!','별 조각을 모으면 길이 열려!'),('증거가 더 필요해요! 게임','별 조각이 더 필요해요! 게임'),('개에서 증거를 모두 모으면 출동해요','개에서 별 조각을 모두 모으면 출격해요'),('증거 획득!','별 조각 획득!'),('괴도를 잡으면 열려요','해적왕을 이기면 열려요'),
  ('날카로운 추리야!','완벽한 조종이야!'),('단서를 다시 보자!','계기판을 다시 보자!'),('자, 이번 단서!','자, 다음 신호!'),('같이 추리해 보자!','같이 계산해 보자!'),('사건 해결!','임무 성공!'),('괴도 체포!','해적왕 격파!'),('모든 사건을 해결했어요!','모든 임무를 마쳤어요!'),('사건을 접수했어요','출동 명령을 받았어요'),('사건 접수부터 해요','출동 명령부터 들어요'),
  ('사건 접수','출동 명령'),('수사 계속','항해 계속'),('사건판으로','항로 지도로'),('사건판이','항로 지도가'),('사건판','항로 지도'),('탐정 본부','격납고'),('본부','격납고'),('이어서 시작','이어서 출항'),('수사 시작','출항'),('함께하는 수사','함께하는 항해'),('누가 수사할까요','누가 출격할까요'),('단원 수사','단원 항해'),('개념 파일','개념 훈련'),('사건 카드','임무 카드'),('나는 탐정 ','나는 '),('새 탐정','새 대원'),('탐정이 한 명은','대원이 한 명은'),('탐정단 단장','함대 함장'),('탐정','대원'),('사건','임무'),('증거','별 조각'),('수사','항해')]
 def make(H,c):
-    key=c['key'];g5.rd=rd
+    key=c['key'];g5.rd=rd;CUR.clear();CUR.update(c)
     try:h=g5.make(H,c)
     finally:g5.rd=_rd
     def R(a,b,k=1):
