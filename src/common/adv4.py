@@ -37,6 +37,8 @@ U={1:dict(id='toll',t='용의 문',d='모험 · 1~4인 게임',c='#ff7a3d',gm='�
      icon=CARDS%"[['×0.5','#8fd0ff','#1b1d40'],['●','#ffffff','#9ac4f8'],['×1.5','#ff9a8a','#1b1d40']]"),
  '5-2-5':dict(id='blueprint',t='겨냥도 공사장',d='모험 · 1~4인 게임',c='#3a7ac8',gm='바닥의 커다란 겨냥도에서 지워진 모서리를 찾아요. 실선일까 점선일까? 길이도 맞는 막대를 들고 가 이어요!',
      icon=CARDS%"[['실선','#ffffff','#1b1d40'],['5','#ffc93a','#1b1d40'],['점선','#ff8fb0','#1b1d40']]"),
+ '5-2-6':dict(id='express',t='기우뚱 특급 열차',d='모험 · 1~4인 게임',c='#3a6ad0',gm='달리는 열차의 짐칸을 뛰어 건너요! 상자를 옮겨 모든 칸을 고르게 만들고, 평균으로 빈칸의 수도 알아내요.',
+     icon=CARDS%"[['5','#ff8fa8','#1b1d40'],['2','#6fb8ff','#1b1d40'],['5','#7fd89a','#1b1d40']]"),
  '6-1-1':dict(id='farm',t='별빛 농장',d='모험 · 1~4인 게임',c='#3a8ae0',gm='에너지 밭을 알맞게 잘라요. 로봇 한 대 몫만 밟아 모으고, 그 몫을 분수로 말하면 별이 빛나요!',
      icon="(K,g)=>{const r=1.45;K.ball(r,'farm',q=>{q.fillStyle='#5a7ae0';q.fillRect(0,0,512,256);for(let y=0;y<4;y++)for(let x=0;x<10;x++){q.fillStyle=(x%5)<3?'#ffd23f':'#7f94f0';q.fillRect(x*51+5,y*50+30,42,40);}});K.air(r*1.12,0xffe27a);[[.4,.5],[1.8,.1],[-1.2,.4]].forEach(([a,b])=>K.on3(a,b,r-.05,q=>{const c=new K.T.Mesh(new K.T.OctahedronGeometry(.2,0),K.em(0xfff2a0,.6));c.position.y=.3;q.add(c);}));return r;}"),
  '6-1-3':dict(id='beacon',t='별길 등대',d='모험 · 1~4인 게임',c='#7a4ad8',gm='소수 길이의 별길을 똑같이 나누는 곳마다 등대를 세워요. 나눗셈이 맞으면 모든 등대에 불이 켜져요!',
