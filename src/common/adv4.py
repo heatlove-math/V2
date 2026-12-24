@@ -39,6 +39,8 @@ U={1:dict(id='toll',t='용의 문',d='모험 · 1~4인 게임',c='#ff7a3d',gm='�
      icon="{const b=Fest.ball({T,v},.55);b.position.set(-.3,-.05,0);b.rotation.z=.5;g.add(b);const q=Fest.ball({T,v},.22,[0x4f8ae8,0xffffff,0xffd23f,0xffffff]);q.position.set(.6,-.4,.2);g.add(q);}"),
  '4-2-4':dict(id='roofs',t='옥상 사다리 대작전',d='모험 · 1~4인 게임',c='#2f8a9a',gm='평행한 두 옥상 사이의 거리를 알아내 딱 맞는 사다리를 날라요. 수직으로 놓고 건너가 친구를 구해요!',
      icon="{const l=new T.Group();[-1,1].forEach(s=>rb(.11,1.5,.11,.03,toon(0xffffff),s*.27,0,0,l));for(let i=0;i<5;i++)rb(.54,.1,.12,.03,toon(0xe8443a),0,-.56+i*.28,0,l);l.rotation.z=-.3;g.add(l);}"),
+ '4-2-5':dict(id='market',t='오르락내리락 시장',d='모험 · 1~4인 게임',c='#e0609a',gm='과일 값 꺾은선그래프를 읽어요. 쌀 때 사서 비쌀 때 팔아 한 주 동안 목표만큼 벌어요!',
+     icon="{rb(1.3,.5,.7,.08,toon(0xc88a54),0,-.4,0,g);for(let i=0;i<5;i++)rb(.27,.1,.9,.03,toon(i%2?0xffffff:0xff5a7a),-.54+i*.27,.6,0,g).rotation.x=.2;[-.55,.55].forEach(x=>rb(.08,1,.08,.02,toon(0xffffff),x,.15,-.2,g));[-.36,0,.36].forEach(x=>v.props.ball(.17,toon(0xff4a64),x,-.04,.1,g));}"),
 }
 def tgcss():
     L=rd('unit2/assemble.py').split('\n');return '\n'.join(l for l in L if re.match(r'\.(tgask|tqt|tgtime|tgtoast|tgwho|tgq)\b',l) or l.startswith('#boss .tgtime') )
