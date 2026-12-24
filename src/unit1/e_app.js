@@ -78,7 +78,7 @@ const Lobby=(()=>{let guide=null,gw=0,v,T,r,scene,cam,ch,ped,raf=0,last=0,t=0,ro
     $('lprog').innerHTML=`별 ${tot}/${max}<i><u style="width:${tot/max*100}%"></u></i>`;const nx=ni<0?null:STAGES[ni],ck=nx&&/차시/.test(nx.ch)?nx.ch+' ':'';
     $('goAdv').innerHTML=`<span>${tot===0?'모험 시작':ni<0?'모험 지도':'이어서 모험'}<small>${tot===0?'탐험대 이야기부터 들어 봐요':ni<0?'모든 섬을 열었어요!':ck+nx.t}</small></span><em><svg viewBox="0 0 24 24" fill="#fff" stroke="#fff" stroke-width="3" stroke-linejoin="round"><path d="M7 4.5 18.5 12 7 19.5z"/></svg></em>`;
     {const d=new Date();$('goDaily').classList.toggle('new',me().daily!==d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate());}Icon3D.fill($('lbtm'));}
-  return {show(){head();if(!ready&&!build())return;rebuild();resize();last=performance.now();cancelAnimationFrame(raf);loop();},hide(){cancelAnimationFrame(raf);},rebuild,head,retag,lift(v){lifted=v;if(!v)focus='full';if(tag)tag.visible=!v;resize();},focus(f){focus=f;focT=1.2;},jump(){jump=.6;}};})();
+  return {show(){head();if(!ready&&!build())return;ped.visible=true;rebuild();resize();last=performance.now();cancelAnimationFrame(raf);loop();},hide(){cancelAnimationFrame(raf);},stage(){if(!ready&&!build())return null;rebuild();cancelAnimationFrame(raf);guide.visible=ped.visible=false;return {v,T,r,cam,scene,fx,ch,cv,z:0,h:3.1};},rebuild,head,retag,lift(v){lifted=v;if(!v)focus='full';if(tag)tag.visible=!v;resize();},focus(f){focus=f;focT=1.2;},jump(){jump=.6;}};})();
 $('goAdv').onclick=()=>location.hash='adv';$('goTool').onclick=()=>{Tool.open(null);location.hash='tool';};$('goDaily').onclick=()=>location.hash='daily';
 $('goMake').onclick=()=>Maker.open();$('meBtn').onclick=()=>location.hash='dash';
 
