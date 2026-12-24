@@ -39,7 +39,7 @@ for k in ('5-1-1','5-1-2','5-1-3','5-1-4','5-1-5','5-1-6'):
     if os.path.exists(p):save(k,load('u'+k.replace('-','_'),p).build())
 
 sys.path.insert(0,S+'/g6')
-for k in ('6-1-1','6-1-2','6-1-3','6-1-4'):
+for k in ('6-1-1','6-1-2','6-1-3','6-1-4','6-1-5'):
     p=S+'/unit%s/assemble.py'%k.replace('-','_')
     if os.path.exists(p):save(k,load('u'+k.replace('-','_'),p).build())
 
