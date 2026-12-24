@@ -29,6 +29,8 @@ U={1:dict(id='toll',t='용의 문',d='모험 · 1~4인 게임',c='#ff7a3d',gm='�
      icon="q=>{q.strokeStyle='#1b1d40';q.lineWidth=6;q.fillStyle='#fffdf2';[[-26,0,24],[0,-16,28],[26,0,24],[0,10,28]].forEach(([x,y,r])=>{q.beginPath();q.arc(x,y,r,0,7);q.stroke();});[[-26,0,24],[0,-16,28],[26,0,24],[0,10,28]].forEach(([x,y,r])=>{q.beginPath();q.arc(x,y,r,0,7);q.fill();});q.fillStyle='#3a3f5a';q.beginPath();q.ellipse(0,4,18,22,0,0,7);q.fill();q.fillStyle='#fff';[-7,7].forEach(x=>{q.beginPath();q.arc(x,0,4,0,7);q.fill();});}"),
  '5-2-1':dict(id='parcel',t='놀이공원 택배',d='모험 · 1~4인 게임',c='#e0609a',gm='상자의 무게와 길이를 보고 알맞은 범위의 칸에 넣어요. 경계의 수를 조심! 물길과 회전 컵은 점프!',
      icon=CARDS%"[['이상','#ff8fb8','#1b1d40'],['●','#fffdf2','#e0356a'],['미만','#8fd0ff','#1b1d40']]"),
+ '5-2-2':dict(id='caravan',t='낙타 대상단',d='모험 · 1~4인 게임',c='#c8743a',gm='낙타마다 바라는 당근과 물이 달라요. 분수의 곱셈으로 양을 구해 딱 맞게 날라요!',
+     icon=CARDS%"[['12','#fffdf2','#1b1d40'],['×','#ffd23f','#1b1d40'],['3/4','#ff9a4a','#1b1d40']]"),
  '6-1-1':dict(id='farm',t='별빛 농장',d='모험 · 1~4인 게임',c='#3a8ae0',gm='에너지 밭을 알맞게 잘라요. 로봇 한 대 몫만 밟아 모으고, 그 몫을 분수로 말하면 별이 빛나요!',
      icon="(K,g)=>{const r=1.45;K.ball(r,'farm',q=>{q.fillStyle='#5a7ae0';q.fillRect(0,0,512,256);for(let y=0;y<4;y++)for(let x=0;x<10;x++){q.fillStyle=(x%5)<3?'#ffd23f':'#7f94f0';q.fillRect(x*51+5,y*50+30,42,40);}});K.air(r*1.12,0xffe27a);[[.4,.5],[1.8,.1],[-1.2,.4]].forEach(([a,b])=>K.on3(a,b,r-.05,q=>{const c=new K.T.Mesh(new K.T.OctahedronGeometry(.2,0),K.em(0xfff2a0,.6));c.position.y=.3;q.add(c);}));return r;}"),
  '6-1-3':dict(id='beacon',t='별길 등대',d='모험 · 1~4인 게임',c='#7a4ad8',gm='소수 길이의 별길을 똑같이 나누는 곳마다 등대를 세워요. 나눗셈이 맞으면 모든 등대에 불이 켜져요!',
