@@ -1,0 +1,27 @@
+/* 원을 n 조각으로 잘라 이어 붙인 그림 */
+const slc=(n,k)=>{/* k 0 원, 1 이어 붙임 */const R=52,a=2*Math.PI/n,C=['#ff9ac8','#ffe07a'],seg=(cx,cy,t)=>{let p=`${cx.toFixed(1)},${cy.toFixed(1)}`;for(let i=0;i<=6;i++){const b=t-a/2+a*i/6;p+=` ${(cx+Math.cos(b)*R).toFixed(1)},${(cy+Math.sin(b)*R).toFixed(1)}`;}return p;};if(!k)return `<svg class="slc" viewBox="0 0 120 116">${Array.from({length:n},(_,i)=>`<polygon points="${seg(60,58,i*a)}" fill="${C[i<n/2?0:1]}" stroke="#1b1d40" stroke-width="${n>20?.8:1.6}"/>`).join('')}</svg>`;const w=2*R*Math.sin(a/2),W=w*(n+1)/2;return `<svg class="slc w" viewBox="${-W/2-14} -8 ${W+28} ${R+40}">${Array.from({length:n},(_,i)=>{const x=-W/2+w/2+i*w/2,u=i%2;return `<polygon points="${u?seg(x,R,-Math.PI/2):seg(x,0,Math.PI/2)}" fill="${C[u]}" stroke="#1b1d40" stroke-width="${n>20?.8:1.6}"/>`;}).join('')}<text x="0" y="${R+18}" text-anchor="middle" font-family="Jua" font-size="12" fill="#d9264a">(원주) ÷ 2</text><text x="${W/2+4}" y="${R/2+4}" font-family="Jua" font-size="11" fill="#1b3ab0" text-anchor="middle" transform="rotate(90 ${W/2+6} ${R/2})">반지름</text></svg>`;};
+/* ================= 개념 훈련 (원의 둘레와 넓이 2~7차시) ================= */
+const Man=(()=>{
+  const KD={
+   /* 원마다 원주 ÷ 지름 */
+   ratio:{init(S){S.on=[];},html:(m,S,U)=>U.card(`<div class="rts">${m.L.map(([d,n],i)=>`<button data-i="${i}"><svg viewBox="0 0 70 70"><circle cx="35" cy="35" r="${8+d}" fill="${['#ffc0dc','#ffe9a0','#bfeaff'][i]}" stroke="#1b1d40" stroke-width="3"/></svg><b>${n}</b><small>지름 ${d} cm<br>원주 ${nf(d*3.14)} cm</small><i>${S.on.includes(i)?'3.14':'?'}</i></button>`).join('')}</div>`)+(S.on.length<3?'<p class="mtip">하나씩 눌러 (원주) ÷ (지름)을 구해 봐요</p>':`<div class="qbig">세 원의 (원주) ÷ (지름)은?</div><div class="mopts"><button data-x="1">모두 같아요</button><button data-x="0">큰 원이 더 커요</button></div>`),
+     click(e,m,S,A){const b=e.target.closest('[data-i]');if(b){const i=+b.dataset.i;if(!S.on.includes(i)){S.on.push(i);chord([520+i*90,700+i*90],.09,'triangle',.06,50);A.redraw();}return;}const x=e.target.closest('[data-x]');if(!x)return;if(x.dataset.x==='1')A.pass();else A.miss('아래에 나온 수를 다시 봐요!');}},
+   /* 잘게 잘라 이어 붙이기 */
+   slice:{init(S){S.n=8;S.k=0;},html:(m,S,U)=>U.card(`${slc(S.n,S.k)}<p class="ctx">${S.n}조각${S.k?'을 이어 붙였어요':''}</p>`)+(S.done?'':`<div class="nbt n3">${[8,16,32].map(n=>`<button data-n="${n}" class="${S.n===n?'ok':''}">${n}조각</button>`).join('')}</div><div class="hopbtn"><button class="gbtn" data-t>${S.k?'원으로':'이어 붙이기'}</button></div>`)+(S.n===32&&S.k?`<div class="qbig">점점 어떤 모양이 될까요?</div><div class="mopts"><button data-x="1">직사각형</button><button data-x="0">삼각형</button></div>`:'<p class="mtip">32조각으로 잘라 이어 붙여 봐요</p>'),
+     click(e,m,S,A){let b=e.target.closest('[data-n]');if(b){S.n=+b.dataset.n;beep(500+S.n*8,.07,'triangle',.06);A.redraw();return;}if(e.target.closest('[data-t]')){S.k^=1;chord([440,660],.08,'triangle',.06,50);A.redraw();return;}b=e.target.closest('[data-x]');if(!b)return;if(b.dataset.x==='1')A.pass();else A.miss('윗변과 아랫변이 점점 <b>곧아져요</b>!');}}};
+  const LES={
+   man:{title:'2~3차시 · 원주와 원주율',ms:[
+    {k:'steps',g:'rabbit',txt:'원의 둘레를 <b>원주</b>라고 해요.',st:()=>[{ask:'바퀴가 한 바퀴 구르면 간 거리는?',ans:'원주',opts:['지름','원주','반지름'],hint:'바퀴의 둘레가 바닥에 쭉 펴져요.'},{ask:'지름이 길어지면 원주는?',ans:'길어져요',opts:['길어져요','그대로예요'],hint:'큰 바퀴는 한 바퀴에 더 멀리 가요.'}],bd:n=>scH('wheel',n),note:'<b>원주</b>는 원의 둘레! 지름의 3배보다 조금 길어요.'},
+    {k:'ratio',g:'rat',L:[[5,'단추'],[10,'쿠키'],[20,'접시']],txt:'크기가 다른 원의 비밀을 찾아요.',note:'원주를 지름으로 나누면 늘 같아요. 이 수가 <b>원주율(약 3.14)</b>이에요.'},
+    {k:'q',g:'bot',gen:'ra',D:0,txt:'원주율을 떠올려요.'},{k:'q',g:'rabbit',gen:'ra',D:1,txt:'마지막! 한 번 더!'}]},
+   man2:{title:'4차시 · 원주와 지름 구하기',ms:[
+    {k:'steps',g:'bot',txt:'지름이 <b>10 cm</b>인 쿠키의 원주를 구해요.',st:()=>[{ask:'원주를 구하는 식은?',ans:'10 × 3.14',opts:['10 × 3.14','10 ÷ 3.14','5 × 3.14'],hint:'(원주) = (지름) × (원주율)'},{ask:'원주가 31.4 cm이면 지름은?',ans:'31.4 ÷ 3.14',opts:['31.4 × 3.14','31.4 ÷ 3.14'],hint:'거꾸로 나누어요.'}],bd:()=>cir({d:'10 cm',c:'원주'}),note:'(원주) = (지름) × (원주율), (지름) = (원주) ÷ (원주율)'},
+    {k:'q',g:'rat',gen:'cf',D:0,txt:'원주를 구해요.'},{k:'q',g:'rabbit',gen:'dm',D:0,txt:'이번에는 거꾸로!'},{k:'q',g:'bot',gen:'cf',D:1,txt:'원주율이 달라졌어요!'},{k:'q',g:'rat',gen:'dm',D:1,txt:'마지막! 한 번 더!'}]},
+   man3:{title:'5차시 · 원의 넓이 어림하기',ms:[
+    {k:'steps',g:'rabbit',txt:'반지름이 <b>10 cm</b>인 원의 넓이를 어림해요.',st:()=>[{ask:'원 밖 정사각형의 넓이는?',ans:'400 cm²',opts:['100 cm²','200 cm²','400 cm²'],hint:'한 변이 20 cm!'},{ask:'원 안 마름모의 넓이는 그 반!',ans:'200 cm²',opts:['100 cm²','200 cm²','300 cm²'],hint:'20 × 20 ÷ 2'},{ask:'원의 넓이는 어디쯤일까요?',ans:'200과 400 사이',opts:['200과 400 사이','400보다 넓어요'],hint:'원은 두 도형 사이에 있어요.'}],bd:()=>cir({sq:1,dia:1,r:'10 cm'}),note:'원은 <b>안쪽 도형보다 넓고 바깥 도형보다 좁아요</b>.'},
+    {k:'q',g:'rat',gen:'es',D:0,txt:'직접 어림해 봐요.'},{k:'q',g:'bot',gen:'es',D:1,txt:'마지막! 한 번 더!'}]},
+   man4:{title:'6~7차시 · 원의 넓이',ms:[
+    {k:'slice',g:'rat',txt:'피자를 <b>잘게 잘라</b> 이어 붙여요.',note:'가로는 <b>(원주) ÷ 2</b>, 세로는 <b>반지름</b>인 직사각형! 그래서 넓이는 (반지름) × (반지름) × (원주율)이에요.'},
+    {k:'steps',g:'rabbit',txt:'반지름이 <b>5 cm</b>인 원의 넓이는? (원주율 3.14)',st:()=>[{ask:'알맞은 식은?',ans:'5 × 5 × 3.14',opts:['5 × 2 × 3.14','5 × 5 × 3.14','10 × 10 × 3.14'],hint:'반지름을 두 번 곱해요.'},{ask:'넓이는?',ans:'78.5 cm²',opts:['31.4 cm²','78.5 cm²','314 cm²'],hint:'25 × 3.14'}],bd:()=>cir({r:'5 cm'}),note:'5 × 5 × 3.14 = <b>78.5 cm²</b>'},
+    {k:'q',g:'bot',gen:'ar',D:0,txt:'직접 구해 봐요.'},{k:'q',g:'rat',gen:'ar',D:1,txt:'지름이 나오면 먼저 반지름으로!'},{k:'q',g:'rabbit',gen:'us',D:1,txt:'마지막! 생활 속 문제예요.'}]}};
+  return makeMan(LES,KD);})();
