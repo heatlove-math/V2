@@ -37,6 +37,8 @@ U={1:dict(id='toll',t='용의 문',d='모험 · 1~4인 게임',c='#ff7a3d',gm='�
      icon="{const g2=Show.tramp({T,v},g,0,0,.8,-.25);g2.rotation.x=.25;const m=new T.Mesh(Show.triG(T,[[-.4,-.3],[.4,-.3],[0,.42]],.14),toon(0xff5f7a));m.position.set(0,.55,.1);g.add(m);}"),
  '4-2-3':dict(id='scaler',t='커졌다 작아졌다',d='모험 · 1~4인 게임',c='#3f9ae8',gm='10배 샘과 1/10 샘을 밟아 내 수를 바꿔요. 문이 원하는 소수가 되면 지나갈 수 있어요!',
      icon="{const b=Fest.ball({T,v},.55);b.position.set(-.3,-.05,0);b.rotation.z=.5;g.add(b);const q=Fest.ball({T,v},.22,[0x4f8ae8,0xffffff,0xffd23f,0xffffff]);q.position.set(.6,-.4,.2);g.add(q);}"),
+ '4-2-4':dict(id='roofs',t='옥상 사다리 대작전',d='모험 · 1~4인 게임',c='#2f8a9a',gm='평행한 두 옥상 사이의 거리를 알아내 딱 맞는 사다리를 날라요. 수직으로 놓고 건너가 친구를 구해요!',
+     icon="{const l=new T.Group();[-1,1].forEach(s=>rb(.11,1.5,.11,.03,toon(0xffffff),s*.27,0,0,l));for(let i=0;i<5;i++)rb(.54,.1,.12,.03,toon(0xe8443a),0,-.56+i*.28,0,l);l.rotation.z=-.3;g.add(l);}"),
 }
 def tgcss():
     L=rd('unit2/assemble.py').split('\n');return '\n'.join(l for l in L if re.match(r'\.(tgask|tqt|tgtime|tgtoast|tgwho|tgq)\b',l) or l.startswith('#boss .tgtime') )
