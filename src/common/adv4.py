@@ -2,7 +2,7 @@
 import re,os
 S=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 rd=lambda p:open(S+'/'+p,encoding='utf-8').read()
-CARDS="q=>{q.lineWidth=6;q.strokeStyle='#1b1d40';q.textAlign='center';q.textBaseline='middle';%s.forEach(([t,c,f],i)=>{const x=(i-1)*58,y=i===1?-14:12;q.save();q.translate(x,y);q.rotate((i-1)*.16);q.fillStyle=c;q.beginPath();q.rect(-27,-36,54,72);q.fill();q.stroke();q.fillStyle=f;q.font='40px Jua';q.fillText(t,0,3);q.restore();});}"
+CARDS="q=>{q.lineWidth=6;q.strokeStyle='#1b1d40';q.textAlign='center';q.textBaseline='middle';%s.forEach(([t,c,f],i)=>{const x=(i-1)*58,y=i===1?-14:12;q.save();q.translate(x,y);q.rotate((i-1)*.16);q.fillStyle=c;q.beginPath();q.rect(-27,-36,54,72);q.fill();q.stroke();q.fillStyle=f;q.font=(t.length>2?27:40)+'px Jua';q.fillText(t,0,3);q.restore();});}"
 U={1:dict(id='toll',t='용의 문',d='모험 · 1~4인 게임',c='#ff7a3d',gm='동굴에 흩어진 보석 자루를 골라 담아 통행료를 정확히 모아요. 불덩이와 바위는 점프로 피해요!',
      icon="{v.se(1.1,.95,.8,toon(0xffffff),0,-.15,0,g,true,2.4);rb(.5,.2,.4,.06,toon(0xffd23f),0,.38,0,g);[[-.2,.6,0x5fe8ff],[.2,.62,0xff8fc0]].forEach(([x,y,c])=>{const m=new T.Mesh(new T.OctahedronGeometry(.2,0),toon(c));m.position.set(x,y,0);g.add(m);});}"),
  2:dict(id='swing',t='회전 다리',d='모험 · 1~4인 게임',c='#2f9ae0',gm='도형 속 모르는 각을 구해 그만큼 다리를 돌려요. 하늘섬을 건너 성문까지 가요!',
@@ -19,6 +19,10 @@ U={1:dict(id='toll',t='용의 문',d='모험 · 1~4인 게임',c='#ff7a3d',gm='�
      icon=CARDS%"[['7','#fffdf2','#1b1d40'],['×','#ffd23f','#1b1d40'],['4','#fffdf2','#1b1d40']]"),
  '5-1-2':dict(id='beat',t='깡충 로봇 광장',d='모험 · 1~4인 게임',c='#2f8ad8',gm='두 로봇이 처음으로 같은 칸에 함께 앉는 곳에 열쇠가 떨어져요. 미리 그 칸에 가서 받아요!',
      icon=CARDS%"[['4','#ff8a5a','#fff'],['12','#ffd23f','#1b1d40'],['6','#4fb8ff','#fff']]"),
+ '5-1-3':dict(id='shadow',t='그림자 크레인',d='모험 · 1~4인 게임',c='#5a4ad0',gm='내가 선 칸에 따라 크레인이 움직여요! 숨은 규칙을 알아내 상자를 모두 들어 올려요.',
+     icon=CARDS%"[['□','#fffdf2','#1b1d40'],['×3','#ffd23f','#1b1d40'],['△','#5ac8ff','#1b1d40']]"),
+ '5-1-4':dict(id='portal',t='분수 포털 섬',d='모험 · 1~4인 게임',c='#1f8aa8',gm='크기가 같은 분수끼리 이어진 포털! 어디로 이어질지 내다보며 열쇠를 모아 탈출해요.',
+     icon=CARDS%"[['2/3','#8f7aff','#fff'],['=','#ffd23f','#1b1d40'],['4/6','#4fb8ff','#fff']]"),
 }
 def tgcss():
     L=rd('unit2/assemble.py').split('\n');return '\n'.join(l for l in L if re.match(r'\.(tgask|tqt|tgtime|tgtoast|tgwho|tgq)\b',l) or l.startswith('#boss .tgtime') )
