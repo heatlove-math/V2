@@ -6,6 +6,10 @@ U={1:dict(id='toll',t='용의 문',d='모험 · 1~4인 게임',c='#ff7a3d',gm='�
      icon="{v.se(1.1,.95,.8,toon(0xffffff),0,-.15,0,g,true,2.4);rb(.5,.2,.4,.06,toon(0xffd23f),0,.38,0,g);[[-.2,.6,0x5fe8ff],[.2,.62,0xff8fc0]].forEach(([x,y,c])=>{const m=new T.Mesh(new T.OctahedronGeometry(.2,0),toon(c));m.position.set(x,y,0);g.add(m);});}"),
  2:dict(id='swing',t='회전 다리',d='모험 · 1~4인 게임',c='#2f9ae0',gm='도형 속 모르는 각을 구해 그만큼 다리를 돌려요. 하늘섬을 건너 성문까지 가요!',
      icon="{for(let i=0;i<4;i++)rb(.26,.34,.2,.05,toon(i%2?0xffd23f:0xffffff),-.5+i*.3,-.2+i*.2,0,g).rotation.z=.58;const q=new T.Mesh(new T.TorusGeometry(.62,.07,8,20,1.2),toon(0xff5f8a));q.position.set(-.5,-.45,.1);g.add(q);}"),
+ 3:dict(id='fleet',t='꼬리 배',d='모험 · 1~4인 게임',c='#1b9ab0',gm='손님이 모두 타려면 배가 몇 척 필요할까요? 빈 배를 꼬리처럼 달고 부두로 가요!',
+     icon="{[[-.45,-.1,.5,0xffd23f],[.12,-.1,.36,0xffffff],[.55,-.1,.36,0xffffff]].forEach(([x,y,s,c])=>{v.se(s*1.25,s*.8,s,toon(c),x,y,0,g,true,2.4);});v.se(.3,.3,.3,toon(0xffd23f),-.62,.3,0,g,true,2);}"),
+ 4:dict(id='mirror',t='거울 신전',d='모험 · 1~4인 게임',c='#d8488f',gm='연잎을 건너 뒤집기와 돌리기 발판을 밟아요. 열쇠 모양이 자물쇠와 같아지면 문이 열려요!',
+     icon="{[[-.5,.3],[-.1,.3],[.3,.3],[.3,-.1]].forEach(([x,y])=>rb(.38,.38,.3,.06,toon(0xffffff),x+.1,y-.1,0,g));const r=new T.Mesh(new T.TorusGeometry(.7,.06,8,24,4),toon(0xffd23f));g.add(r);}"),
 }
 def tgcss():
     L=rd('unit2/assemble.py').split('\n');return '\n'.join(l for l in L if re.match(r'\.(tgask|tqt|tgtime|tgtoast|tgwho|tgq)\b',l) or l.startswith('#boss .tgtime') )
