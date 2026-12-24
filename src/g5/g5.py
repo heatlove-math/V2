@@ -35,7 +35,7 @@ def make(H,c):
     h=re.sub(r"const GK=\{[^\n]*\n","const GK={rat:'mau',rabbit:'tori',monkey:'hoya',tiger:'hoya',bot:'bot',cat:'grim',bandi:'tori',mong:'mau',dol:'bot'};\n",h,1)
     h=re.sub(r"const GNAME=\{[^\n]*\n","const GNAME={tori:'토리',mau:'마우',hoya:'호야',bot:'또또',grim:'괴도 그믐'};\n",h,1);h=re.sub(r"const GTAG=\{[^\n]*\n","const GTAG={tori:'탐정단 단장',mau:'해커',hoya:'행동 대장',bot:'조수 로봇',grim:'맞수'};\n",h,1)
     # 저장보다 먼저 필요한 것들(norm5)
-    i=h.index("/* ================= 저장 (캐릭터·기록)");h=h[:i]+rd(D+'../grade56/hero5.js')+rd(D+'adapt.js').split('/* 얼굴 사진 */')[0]+h[i:]
+    i=h.index("/* ================= 저장 (캐릭터·기록)");h=h[:i]+'const TERM2=%d;\n'%(key[2]=='2')+rd(D+'../grade56/hero5.js')+rd(D+'adapt.js').split('/* 얼굴 사진 */')[0]+h[i:]
     cut("/* ================= 살아 움직이는 안내자","/* ================= 단원 설정",'const Thumb='+rd(D+'adapt.js').split('/* 얼굴 사진 */')[1].split('const Thumb=',1)[1]+'\n'+rd(D+'guide.js'))
     # 본부 · 사건판
     R("const unlocked=i=>DB.teacher||i===0||stageStars(me().id,STAGES[i-1].id)>0;","const unlocked=i=>nodeOpen(i);")
@@ -55,5 +55,6 @@ def make(H,c):
     for g in c['say']:h=re.sub(*g,h)
     # 오프닝 도우미: 새 캐릭터의 표정
     R("ex(m,E,Mo){const u=m.userData,","ex(m,E,Mo){if(m.userData.h5)return mood5(m,E);const u=m.userData,")
+    if key[2]=='2':h=h.replace('look5','look52').replace('norm5(p.look52,p.look)','norm5(p.look52||p.look5,p.look)')
     R("if(prev==='adv'&&v!=='adv')MapV.hide();","if(prev==='adv'&&v!=='adv')MapV.hide();document.body.dataset.v=v;")
     return h
