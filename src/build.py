@@ -11,6 +11,7 @@ def claude(name,h):
     import base64
     h=re.sub(r'url\(@LIB@(fonts/[^)]+)\)',lambda m:'url(data:font/woff2;base64,'+base64.b64encode(open(ROOT+'/lib/'+m[1],'rb').read()).decode()+')',h);os.makedirs(OUT,exist_ok=True);open(OUT+'/'+name+'.html','w',encoding='utf-8').write(h)
 def save(name,h):
+    if name[:4]=='4-1-':import adv4;h=adv4.add(int(name[4:]),h)
     h=re.sub(r'''font-family:(["'])Noto Sans KR\1(?=[;}"])''',lambda m:'font-family:'+m[1]+'Noto Sans KR'+m[1]+(',sans-serif' if True else ''),h)
     assert h.count(CDN)==1;claude(name,h);h=h.replace(CDN,'../lib/three.min.js').replace('@LIB@','../lib/')
     # 다른 단원으로 가는 길
@@ -22,11 +23,12 @@ def save(name,h):
     try:e=subprocess.run(['node','--check',p],capture_output=True,text=True).stderr
     except FileNotFoundError:e='(node 없음: 문법 검사 건너뜀)'
     print(name,e[:900] or 'OK',len(h))
-save('4-1-1',''.join(open(S+'/unit1/'+f,encoding='utf-8').read() for f in U1))
 import importlib.util
 def load(n,p):
     q=importlib.util.spec_from_file_location(n,p);m=importlib.util.module_from_spec(q);sys.modules[n]=m;q.loader.exec_module(m);return m
-save('4-1-2',load('u2',S+'/unit2/assemble.py').build())
+sys.path.insert(0,S+'/common');load('u2',S+'/unit2/assemble.py')
+save('4-1-1',''.join(open(S+'/unit1/'+f,encoding='utf-8').read() for f in U1))
+save('4-1-2',sys.modules['u2'].build())
 save('4-1-3',load('u3',S+'/unit3/assemble.py').build())
 sys.path.insert(0,S+'/common')
 for k in (4,5,6):

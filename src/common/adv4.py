@@ -1,0 +1,35 @@
+"""4학년 모험 게임 끼우기: 완성된 단원 화면(h)에 모험 게임 하나를 더한다. 지도에서는 마지막 대장 바로 앞에 놓인다."""
+import re,os
+S=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+rd=lambda p:open(S+'/'+p,encoding='utf-8').read()
+U={1:dict(id='toll',t='용의 문',d='모험 · 1~4인 게임',c='#ff7a3d',gm='동굴에 흩어진 보석 자루를 골라 담아 통행료를 정확히 모아요. 불덩이와 바위는 점프로 피해요!',
+     icon="{v.se(1.1,.95,.8,toon(0xffffff),0,-.15,0,g,true,2.4);rb(.5,.2,.4,.06,toon(0xffd23f),0,.38,0,g);[[-.2,.6,0x5fe8ff],[.2,.62,0xff8fc0]].forEach(([x,y,c])=>{const m=new T.Mesh(new T.OctahedronGeometry(.2,0),toon(c));m.position.set(x,y,0);g.add(m);});}"),
+ 2:dict(id='swing',t='회전 다리',d='모험 · 1~4인 게임',c='#2f9ae0',gm='도형 속 모르는 각을 구해 그만큼 다리를 돌려요. 하늘섬을 건너 성문까지 가요!',
+     icon="{for(let i=0;i<4;i++)rb(.26,.34,.2,.05,toon(i%2?0xffd23f:0xffffff),-.5+i*.3,-.2+i*.2,0,g).rotation.z=.58;const q=new T.Mesh(new T.TorusGeometry(.62,.07,8,20,1.2),toon(0xff5f8a));q.position.set(-.5,-.45,.1);g.add(q);}"),
+}
+def tgcss():
+    L=rd('unit2/assemble.py').split('\n');return '\n'.join(l for l in L if re.match(r'\.(tgask|tqt|tgtime|tgtoast|tgwho|tgq)\b',l) or l.startswith('#boss .tgtime') )
+def add(k,h):
+    if k not in U:return h
+    u=U[k];i=u['id'];I=i.capitalize()
+    def R(a,b,n=1):
+        nonlocal h
+        c=h.count(a);assert c==n,('모험',k,a[:80],c);h=h.replace(a,b)
+    import u2
+    css=re.sub(r'#[a-z]+ ?\.[^{}]*\{[^{}]*\}','',tgcss()) if k==1 else ''
+    css+=''.join(l+'\n' for l in rd('g5/game5.css').split('\n') if re.match(r'\.(lstick|jbtn|zban|tgtoast)|@media\(max-width:560px\)',l))+rd('common/adv.css')+(rd('common/style.css') if k<4 and '.lfh{' not in h else '')
+    css+='#%s .tgtoast{top:44%%}@media(orientation:portrait) and (max-height:700px){#%s .tgtoast{top:auto;bottom:calc(var(--sab) + 126px);transform:translate(-50%%,0) scale(.9);font-size:17px;padding:8px 12px}#%s .tgtoast.on{transform:translate(-50%%,0)}}'%(i,i,i)
+    if i=='swing':css+='@media(orientation:portrait) and (max-height:700px){#swing .tgtoast{left:12px;right:124px;width:auto;bottom:calc(var(--sab) + 16px);transform:scale(.9)}#swing .tgtoast.on{transform:none}}'
+    sec='<style>'+css+'</style>'+u2.tg(i,u['t'],'top')
+    j=h.index('<section id="',h.index('id="%s"'%('boss'))-9);h=h[:j]+sec+h[j:]
+    m=re.search(r"\n ?\{id:'boss',type:'boss'",h);h=h[:m.start()]+"\n {id:'%s',type:'game',t:'%s',d:'%s',c:'%s',icon:'%s',ch:'단원 마무리',gm:'%s'},"%(i,u['t'],u['d'],u['c'],i,u['gm'])+h[m.start():]
+    R("const unlocked=i=>DB.teacher||i===0||","const unlocked=i=>DB.teacher||i===0||stageStars(me().id,STAGES[i].id)>0||")
+    h=re.sub(r"(    (?:else )?if\(type===')","    if(type==='%s')%s\n    else if(type==='"%(i,u['icon']),h,1) if False else h
+    m=re.search(r"\n    else if\(type==='",h);h=h[:m.start()]+"\n    else if(type==='%s')%s"%(i,u['icon'])+h[m.start():]
+    pad='function padCtl'+rd('g5/kit5.js').split('function padCtl')[1].split('/* 세로 화면: 위쪽')[0]
+    js=('' if 'function makeTurn' in h else rd('unit2/turn.js')+'\n')+pad+'\n'+rd('common/adv.js')+rd('adv4/u%d.js'%k)
+    R('/* ================= 화면 전환 ================= */',js+'/* ================= 화면 전환 ================= */')
+    R("GAMES={","GAMES={%s:%s,"%(i,I));R("'endless'],GAMES","'%s','endless'],GAMES"%i)
+    m=re.search(r"includes\(v\)\)\{bar\.hidden=true",h);a=h.rindex("['",0,m.start());h=h[:a]+"['%s',"%i+h[a+1:]
+    if k==1:R("game:'혼자 또는 친구와 1~4인으로 대결해요. 난이도를 골라요.'","game:s.gm||'혼자 또는 친구와 1~4인으로 대결해요. 난이도를 골라요.'")
+    return h
