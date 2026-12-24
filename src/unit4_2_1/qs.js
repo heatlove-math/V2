@@ -1,0 +1,31 @@
+/* ================= 분모가 같은 분수의 덧셈과 뺄셈 문제 ================= */
+const pkN=a=>a[ri(0,a.length-1)];
+const fr=(a,b,c='')=>`<span class="fr5 ${c}"><i>${a}</i><i>${b}</i></span>`,mx=(n,d)=>{const w=Math.floor(n/d),r=n-w*d;return w?`<span class="mx5"><b>${w}</b>${r?fr(r,d):''}</span>`:r?fr(r,d):'<span class="mx5"><b>0</b></span>';};
+/* 대분수로 쓰되 바꾸기 전 모습 그대로: w 와 n/d (n 이 d 보다 커도) */
+const mr=(w,n,d)=>w?`<span class="mx5"><b>${w}</b>${fr(n,d)}</span>`:fr(n,d);
+/* 말로 읽기·기록용 글 */
+const ftx=(n,d)=>{const w=Math.floor(n/d),r=n-w*d;return r?(w?w+'과 ':'')+r+'/'+d:String(w);};
+const safeF=s=>/<span class="(fr5|mx5)/.test(s)?s:esc(s);
+/* 읽을 때 마지막 소리에 맞는 조사: 분수는 분자를 끝에 읽는다 */
+const fjo=(n,d,a,b)=>{const r=n%d;return mx(n,d)+jo(String(r||Math.floor(n/d)),a,b).slice(String(r||Math.floor(n/d)).length);};
+/* 동그란 케이크 그림: n/d 만큼. o.cut 이면 온전한 케이크도 금을 긋는다 */
+const PC=['#ff9ab8','#ffd06a','#8fd4ff','#a8e08a'];
+function pieS(k,d,o={}){const s=o.s||62,R=28,cx=32,cy=32,P=[];for(let i=0;i<d;i++){const a=-Math.PI/2+i/d*6.28319,b=-Math.PI/2+(i+1)/d*6.28319,on=i<k,m=(a+b)/2,oz=o.off&&i>=k-o.off&&i<k;P.push(`<path ${o.tap&&on?`data-pc="${i}" style="cursor:pointer"`:''} d="M${cx} ${cy}L${(cx+Math.cos(a)*R).toFixed(1)} ${(cy+Math.sin(a)*R).toFixed(1)}A${R} ${R} 0 ${d===1?1:0} 1 ${(cx+Math.cos(b)*R-(d===1?.01:0)).toFixed(2)} ${(cy+Math.sin(b)*R).toFixed(1)}Z" fill="${on?oz?'#fff':o.two!=null&&i>=o.two?o.c2||PC[2]:o.c||PC[0]:'#f1ecf8'}" stroke="${on?'#7a3a56':'#d8cfe6'}" stroke-width="${on?2:1.5}" ${oz?'stroke-dasharray="3 3"':''} stroke-linejoin="round"/>${on&&!oz&&d<13?`<circle cx="${(cx+Math.cos(m)*18).toFixed(1)}" cy="${(cy+Math.sin(m)*18).toFixed(1)}" r="${d>8?2.4:3.2}" fill="#e0304f"/>`:''}`);}return `<svg class="pie4" width="${s}" height="${s}" viewBox="0 0 64 64">${P.join('')}</svg>`;}
+const whole=(o={})=>`<svg class="pie4" ${o.a||''} width="${o.s||62}" height="${o.s||62}" viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="${o.c||PC[0]}" stroke="#7a3a56" stroke-width="2.500"/><circle cx="32" cy="32" r="21" fill="#fff6fa"/>${[0,1,2,3,4,5].map(i=>`<circle cx="${32+Math.cos(i*1.047)*16}" cy="${32+Math.sin(i*1.047)*16}" r="3" fill="#e0304f"/>`).join('')}</svg>`;
+const pies=(n,d,o={})=>{const w=Math.floor(n/d),r=n-w*d;return `<span class="pies">${whole(o).repeat(w)}${r||!w?pieS(r,d,o):''}</span>`;};
+const okD=D=>pkN([[4,5,6,7,8],[5,6,7,8,9],[7,8,9,10,11,12]][D]);
+/* 보기: 흔한 실수를 넣는다. [n,d] 쌍 */
+function fOpts(a,L,n=3){const k=q=>mx(...q),s=[a],seen=new Set([k(a)]);for(const q of L){if(s.length>=n)break;if(!q||q[0]<=0||q[1]<2||seen.has(k(q)))continue;seen.add(k(q));s.push(q);}let g=1;while(s.length<n){const q=[a[0]+g,a[1]];if(!seen.has(k(q))){seen.add(k(q));s.push(q);}g=g>0?-g:-g+1;if(a[0]+g<=0)g=-g+1;}return shufA(s);}
+const mkQ=(type,text,a,L,hint,why)=>{const o=fOpts(a,L),i=o.indexOf(a);return {type,text,opts:o.map(q=>mx(...q)),ans:i,hint,why:j=>why+(j>=0&&o[j]&&o[j][1]!==a[1]?' <b>분모는 그대로</b> 두어야 해요!':'')};};
+const wr=n=>Math.floor(n);
+const QG={
+  add1(D){const d=okD(D),big=D>0||Math.random()<.35;let a,b;do{a=ri(1,d-1);b=ri(1,d-1);}while(big?a+b<=d:a+b>=d);const s=a+b;return mkQ('진분수의 덧셈',`<span class="bigx">${fr(a,d)} + ${fr(b,d)}</span>`,[s,d],[[s,2*d],[s-1,d],[Math.abs(a-b),d],[s+1,d]],'분모는 그대로 두고 <b>분자끼리</b> 더해요.',`${fr(a,d)} + ${fr(b,d)} = ${fr(s,d)}${s>=d?` = ${mx(s,d)}`:''}. 분자끼리 더하면 ${a} + ${b} = ${s}!`);},
+  addm(D){const d=okD(D),w1=ri(1,D?4:2),w2=ri(1,D?3:2),car=D===0?Math.random()<.4:Math.random()<.75;let a,b;do{a=ri(1,d-1);b=ri(1,d-1);}while(car?a+b<=d:a+b>=d);const s=(w1+w2)*d+a+b;return mkQ('대분수의 덧셈',`<span class="bigx">${mr(w1,a,d)} + ${mr(w2,b,d)}</span>`,[s,d],[a+b>d?[s-d,d]:[s+d,d],[(w1+w2)*2*d+a+b,2*d],[s+1,d],[s-1,d]],'<b>자연수끼리, 분수끼리</b> 더해요. 분수가 1을 넘으면 자연수에 1을 더해요.',`자연수 ${w1} + ${w2} = ${w1+w2}, 분수 ${fr(a,d)} + ${fr(b,d)} = ${fr(a+b,d)}${a+b>=d?` = ${mx(a+b,d)}`:''}. 모두 ${mx(s,d)}!`);},
+  sub1(D){const d=okD(D);let a,b;do{a=ri(2,d-1);b=ri(1,a-1);}while(a-b<1);return mkQ('진분수의 뺄셈',`<span class="bigx">${fr(a,d)} − ${fr(b,d)}</span>`,[a-b,d],[[a+b,d],[a-b+1,d],a-b-1?[a-b-1,d]:null,[a-b,2*d]],'분모는 그대로 두고 <b>분자끼리</b> 빼요.',`${fr(a,d)} − ${fr(b,d)} = ${fr(a-b,d)}. 분자끼리 빼면 ${a} − ${b} = ${a-b}!`);},
+  subm(D){const d=okD(D),w2=ri(1,D?3:2),w1=w2+ri(D?1:0,D?3:2);let a,b;do{a=ri(2,d-1);b=ri(1,a-1);}while(0);const s=(w1-w2)*d+a-b;return mkQ('대분수의 뺄셈',`<span class="bigx">${mr(w1,a,d)} − ${mr(w2,b,d)}</span>`,[s,d],[[s+1,d],[s+d,d],[(w1-w2)*d+a+b,d],s-1>0?[s-1,d]:null],'<b>자연수끼리, 분수끼리</b> 빼요.',`자연수 ${w1} − ${w2} = ${w1-w2}, 분수 ${fr(a,d)} − ${fr(b,d)} = ${fr(a-b,d)}. 남은 것은 ${mx(s,d)}!`);},
+  one(D){const d=okD(D),w=D===0?pkN([1,1,2]):ri(2,D>1?6:4),w2=D===0?0:ri(0,w-1),b=ri(1,d-1),s=w*d-w2*d-b;return mkQ('자연수와 분수의 뺄셈',`<span class="bigx">${mx(w*d,d)} − ${mr(w2,b,d)}</span>`,[s,d],[[s+d,d],[(w-w2)*d-d+b,d],[s+1,d],[(w-w2)*d+b,d]],`자연수에서 <b>1을 ${fr(d,d)}</b>${jo(String(d),'으로','로').slice(String(d).length)} 바꾸어 생각해요.`,`${w} = ${mr(w-1,d,d)}. ${mr(w-1,d,d)} − ${mr(w2,b,d)} = ${mx(s,d)}!`);},
+  bor(D){const d=okD(D),w2=ri(1,D?3:2),w1=w2+ri(1,D?3:2);let a,b;do{a=ri(1,d-2);b=ri(2,d-1);}while(a>=b);const s=(w1-w2)*d+a-b;return mkQ('받아내림이 있는 뺄셈',`<span class="bigx">${mr(w1,a,d)} − ${mr(w2,b,d)}</span>`,[s,d],[[(w1-w2)*d+b-a,d],[s+d,d],[s+1,d],s-1>0?[s-1,d]:null],`${fr(a,d)}에서 ${fr(b,d)}을 뺄 수 없어요. 자연수에서 <b>1을 가져와요</b>.`,`${mr(w1,a,d)} = ${mr(w1-1,a+d,d)}. ${mr(w1-1,a+d,d)} − ${mr(w2,b,d)} = ${mx(s,d)}!`);},
+  story(D){const d=okD(D),T=pkN([['케이크를 하늘이가','판','바다가','판','먹었어요'],['우유를 아침에','L','저녁에','L','마셨어요'],['리본을 몽글이가','m','빵이가','m','썼어요']]);if(Math.random()<.5){const a=ri(1,d-1)+(D?d:0),b=ri(1,d-1),s=a+b;return mkQ('생활 속 문제',`<span class="wq">${T[0]} ${mx(a,d)} ${T[1]}, ${T[2]} ${mx(b,d)} ${T[3]} ${T[4]}. <b>모두</b> 얼마일까요?</span>`,[s,d],[[s,2*d],[Math.abs(a-b)||1,d],[s+1,d]],'<b>모두</b>는 더하기예요.',`${mx(a,d)} + ${mx(b,d)} = ${mx(s,d)} ${T[1]}!`);}
+    const w=D?ri(2,4):ri(1,2),b=ri(1,d-1),s=w*d-b;return mkQ('생활 속 문제',`<span class="wq">${pkN(['밀가루가','꿀이','우유가'])} <b>${w}</b>컵 있었는데 ${mx(b,d)}컵을 썼어요. <b>남은 것</b>은?</span>`,[s,d],[[s+d,d],[(w-1)*d+b,d],[s+1,d]],'<b>남은 것</b>은 빼기예요.',`${w} − ${mx(b,d)} = ${mr(w-1,d,d)} − ${mx(b,d)} = ${mx(s,d)}컵!`);}};
+const QALL=['add1','addm','sub1','subm','one','bor','story'];
+const DIFF=[{n:'쉬움',d:'작은 분모, 진분수부터'},{n:'보통',d:'올림이 있는 대분수'},{n:'어려움',d:'받아내림과 큰 분모'}];

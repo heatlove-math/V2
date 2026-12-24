@@ -31,19 +31,21 @@ U={1:dict(id='toll',t='용의 문',d='모험 · 1~4인 게임',c='#ff7a3d',gm='�
      icon="(K,g)=>{const r=1.45;K.ball(r,'farm',q=>{q.fillStyle='#5a7ae0';q.fillRect(0,0,512,256);for(let y=0;y<4;y++)for(let x=0;x<10;x++){q.fillStyle=(x%5)<3?'#ffd23f':'#7f94f0';q.fillRect(x*51+5,y*50+30,42,40);}});K.air(r*1.12,0xffe27a);[[.4,.5],[1.8,.1],[-1.2,.4]].forEach(([a,b])=>K.on3(a,b,r-.05,q=>{const c=new K.T.Mesh(new K.T.OctahedronGeometry(.2,0),K.em(0xfff2a0,.6));c.position.y=.3;q.add(c);}));return r;}"),
  '6-1-3':dict(id='beacon',t='별길 등대',d='모험 · 1~4인 게임',c='#7a4ad8',gm='소수 길이의 별길을 똑같이 나누는 곳마다 등대를 세워요. 나눗셈이 맞으면 모든 등대에 불이 켜져요!',
      icon="(K,g)=>{const r=1.45;K.ball(r,'beacon',q=>{q.fillStyle='#6a4ac8';q.fillRect(0,0,512,256);q.strokeStyle='#f4f0ff';q.lineWidth=16;q.beginPath();for(let x=0;x<=512;x+=8)q.lineTo(x,128+Math.sin(x*.0245)*44);q.stroke();});K.air(r*1.12,0xb48cff);[[.2,.3],[1.5,.2],[2.8,-.2],[-1.2,-.1]].forEach(([a,b])=>K.on3(a,b,r-.05,q=>{K.rb(.13,.5,.13,.03,K.toon(0xffffff),0,.25,0,q);K.se(.26,.26,.26,K.em(0xffe27a),0,.58,0,q,true,2);}));return r;}"),
+ '4-2-1':dict(id='bridge',t='무지개 다리',d='모험 · 1~4인 게임',c='#7a7af0',gm='길이가 분수인 널빤지를 날라 끊어진 다리를 딱 맞게 이어요. 너무 길면 튕겨 나와요!',
+     icon="{[0xff7a8a,0xffd23f,0x7fe08a,0x5ac0ff].forEach((c,i)=>{const m=new T.Mesh(new T.TorusGeometry(.75-i*.13,.065,8,26,Math.PI),toon(c));m.position.y=-.3;g.add(m);});}"),
 }
 def tgcss():
     L=rd('unit2/assemble.py').split('\n');return '\n'.join(l for l in L if re.match(r'\.(tgask|tqt|tgtime|tgtoast|tgwho|tgq)\b',l) or l.startswith('#boss .tgtime') )
 def add(k,h):
     k=int(k[4:]) if k[:4]=='4-1-' else k
     if k not in U:return h
-    u=U[k];g4=type(k) is int;i=u['id'];I=i.capitalize()
+    u=U[k];g4=type(k) is int or k[:2]=='4-';i=u['id'];I=i.capitalize()
     def R(a,b,n=1):
         nonlocal h
         c=h.count(a);assert c==n,('모험',k,a[:80],c);h=h.replace(a,b)
     import u2
     css=re.sub(r'#[a-z]+ ?\.[^{}]*\{[^{}]*\}','',tgcss()) if k==1 else ''
-    css+=''.join(l+'\n' for l in rd('g5/game5.css').split('\n') if g4 and re.match(r'\.(lstick|jbtn|zban|tgtoast)|@media\(max-width:560px\)',l))+rd('common/adv.css')+(rd('common/style.css') if g4 and k<4 and '.lfh{' not in h else '')
+    css+=''.join(l+'\n' for l in rd('g5/game5.css').split('\n') if g4 and re.match(r'\.(lstick|jbtn|zban|tgtoast)|@media\(max-width:560px\)',l))+rd('common/adv.css')+(rd('common/style.css') if type(k) is int and k<4 and '.lfh{' not in h else '')
     css+='#%s .tgtoast{top:44%%}@media(orientation:portrait) and (max-height:700px){#%s .tgtoast{top:auto;bottom:calc(var(--sab) + 126px);transform:translate(-50%%,0) scale(.9);font-size:17px;padding:8px 12px}#%s .tgtoast.on{transform:translate(-50%%,0)}}'%(i,i,i)
     if i=='swing':css+='@media(orientation:portrait) and (max-height:700px){#swing .tgtoast{left:12px;right:124px;width:auto;bottom:calc(var(--sab) + 16px);transform:scale(.9)}#swing .tgtoast.on{transform:none}}'
     sec='<style>'+css+'</style>'+u2.tg(i,u['t'],'top')
@@ -54,7 +56,7 @@ def add(k,h):
     m=re.search(r"\n    else if\(type==='",h) if g4 else None
     if m:h=h[:m.start()]+"\n    else if(type==='%s')%s"%(i,u['icon'])+h[m.start():]
     pad='function padCtl'+rd('g5/kit5.js').split('function padCtl')[1].split('/* 세로 화면: 위쪽')[0]
-    js=('' if 'function makeTurn' in h else rd('unit2/turn.js')+'\n')+(pad if g4 else '')+('' if g4 else '(window.%s=window.%s||{}).%s=%s;'%(*(('STAR6','STAR6') if k[0]=='6' else ('ICON5','ICON5')),i,u['icon']))+'\n'+rd('common/adv.js')+rd('adv4/u%d.js'%k if g4 else 'adv5/u%s.js'%k.replace('-','_'))
+    js=('' if 'function makeTurn' in h else rd('unit2/turn.js')+'\n')+(pad if g4 else '')+('' if g4 else '(window.%s=window.%s||{}).%s=%s;'%(*(('STAR6','STAR6') if k[0]=='6' else ('ICON5','ICON5')),i,u['icon']))+'\n'+rd('common/adv.js')+rd('adv4/u%s.js'%str(k).replace('-','_') if g4 else 'adv5/u%s.js'%k.replace('-','_'))
     R('/* ================= 화면 전환 ================= */',js+'/* ================= 화면 전환 ================= */')
     R("GAMES={","GAMES={%s:%s,"%(i,I));R("'endless'],GAMES","'%s','endless'],GAMES"%i)
     m=re.search(r"includes\(v\)\)\{bar\.hidden=true",h);a=h.rindex("['",0,m.start());h=h[:a]+"['%s',"%i+h[a+1:]

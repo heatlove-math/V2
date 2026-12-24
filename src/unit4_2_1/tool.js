@@ -1,0 +1,12 @@
+/* ================= 개념 도구함: 더하기 접시 · 빼기 접시 · 1 자르기 ================= */
+const Tool=(()=>{let S={mode:'ad',d:6,a:4,b:5,n:14,m:9,w:2,k:5};
+  /*CELEBRATE*/
+  const st=(k,n,t)=>`<div class="stp"><small>${t}</small><div><span><button data-k="${k}" data-v="1">▲</button><b>${n}</b><button data-k="${k}" data-v="-1">▼</button></span></div></div>`;
+  function draw(){document.querySelectorAll('#subTabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===S.mode));const el=$('tInfo'),d=S.d;
+    if(S.mode==='ad'){const s=S.a+S.b;el.innerHTML=`<div class="tcard"><div class="pex"><span>${pies(S.a,d,{s:70})}</span>＋<span>${pies(S.b,d,{s:70,c:PC[2]})}</span></div><div class="pex">${mx(S.a,d)} + ${mx(S.b,d)} = <span style="color:#d9264a">${mx(s,d)}</span></div><div class="pex"><span>${pies(s,d,{s:58,c:PC[1]})}</span></div><div class="stps">${st('d',d,'분모')}${st('a',S.a,'앞 조각')}${st('b',S.b,'뒤 조각')}</div></div><p>분모는 그대로, 조각의 수만 더해요. ${s>=d?`${fr(s,d)} = ${mx(s,d)}`:''}</p>`;}
+    else if(S.mode==='sb'){const s=S.n-S.m,a=S.n%d,b=S.m%d,w=Math.floor(S.n/d);el.innerHTML=`<div class="tcard"><div class="pex"><span>${pies(S.n,d,{s:62})}</span></div><div class="pex">${mx(S.n,d)} − ${mx(S.m,d)} = <span style="color:#d9264a">${mx(s,d)}</span></div><div class="pex"><span>${pies(s,d,{s:58,c:PC[1]})}</span></div><div class="stps">${st('d',d,'분모')}${st('n',S.n,'처음 조각')}${st('m',S.m,'뺄 조각')}</div></div><p>${a<b?`분수끼리 뺄 수 없어요. ${mx(S.n,d)} = ${mr(w-1,a+d,d)}${JOo(a+d)} 바꾸어 빼요.`:'자연수끼리, 분수끼리 빼면 돼요.'}</p>`;}
+    else el.innerHTML=`<div class="tcard"><div class="pex"><span class="pies">${whole({s:66}).repeat(S.w-1)}${pieS(S.k===0?1:d,S.k===0?1:d,{s:66,c:PC[1]})}</span></div><div class="pex">${S.w} = ${mr(S.w-1,d,d)}</div><div class="stps">${st('w',S.w,'자연수')}${st('d',d,'자를 조각')}</div></div><p>자연수에서 <b>1</b>을 ${d}조각으로 자르면 ${fr(d,d)}! 크기는 그대로예요.</p>`;}
+  const JOo=n=>jo(String(n),'으로','로').slice(String(n).length);
+  $('tool').addEventListener('click',e=>{const g=q=>e.target.closest(q);let b;if(b=g('[data-m]'))S.mode=b.dataset.m;else if(b=g('[data-k]')){const k=b.dataset.k,v=+b.dataset.v;S[k]+=v;S.d=Math.max(2,Math.min(12,S.d));S.a=Math.max(1,Math.min(2*S.d,S.a));S.b=Math.max(1,Math.min(2*S.d,S.b));S.n=Math.max(2,Math.min(4*S.d,S.n));S.m=Math.max(1,Math.min(S.n,S.m));S.w=Math.max(1,Math.min(5,S.w));}else return;beep(520,.05,'triangle',.05);draw();});
+  $('toolBack').onclick=()=>location.hash='lobby';
+  return {open(){draw();},draw,celebrate,skip(){},snapshot:()=>S,restore(s){if(s&&s.mode)S=Object.assign(S,s);}};})();

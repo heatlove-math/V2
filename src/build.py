@@ -35,6 +35,10 @@ for k in (4,5,6):
     p=S+'/unit%d/assemble.py'%k
     if os.path.exists(p):save('4-1-%d'%k,load('u%d'%k,p).build())
 
+for k in ('4-2-1','4-2-2','4-2-3','4-2-4','4-2-5','4-2-6'):
+    p=S+'/unit%s/assemble.py'%k.replace('-','_')
+    if os.path.exists(p):save(k,load('u'+k.replace('-','_'),p).build())
+
 sys.path.insert(0,S+'/g5')
 for k in ('5-1-1','5-1-2','5-1-3','5-1-4','5-1-5','5-1-6'):
     p=S+'/unit%s/assemble.py'%k.replace('-','_')
@@ -48,7 +52,7 @@ for k in ('6-1-1','6-1-2','6-1-3','6-1-4','6-1-5','6-1-6'):
 # 첫 화면(단원 하늘섬): 그림 엔진만 가져와 만든다
 def hub():
     rd=lambda p:open(S+'/'+p,encoding='utf-8').read()
-    h=rd('hub/hub.html')+''.join(rd('unit1/'+f) for f in ['d_core.js','d5_gfx.js','d7_orbit.js','d6_spirit.js']).replace('V={setMood,se,','V={setMood,shell,bas,se,')+rd('grade56/hero5.js')+'const BAR6='+rd('g6/kit6.js').split('const BAR6=')[1]+rd('hub/hub.js')+'document.fonts&&document.fonts.load?Promise.race([Promise.all([document.fonts.load("40px Jua","가1"),document.fonts.load("40px Jua","억")]),new Promise(r=>setTimeout(r,1500))]).then(Hub.start,Hub.start):Hub.start();\n}\n</script>\n</body>\n</html>\n'
+    h=rd('hub/hub.html')+''.join(rd('unit1/'+f) for f in ['d_core.js','d5_gfx.js','d7_orbit.js','d6_spirit.js']).replace('V={setMood,se,','V={setMood,shell,bas,se,')+rd('unit4_2_1/kit.js').split('const SWEET=')[0]+rd('grade56/hero5.js')+'const BAR6='+rd('g6/kit6.js').split('const BAR6=')[1]+rd('hub/hub.js')+'document.fonts&&document.fonts.load?Promise.race([Promise.all([document.fonts.load("40px Jua","가1"),document.fonts.load("40px Jua","억")]),new Promise(r=>setTimeout(r,1500))]).then(Hub.start,Hub.start):Hub.start();\n}\n</script>\n</body>\n</html>\n'
     assert h.count(CDN)==1;h=h.replace(CDN,'lib/three.min.js').replace('@LIB@','lib/');open(ROOT+'/index.html','w',encoding='utf-8').write(h)
     p=os.path.join(tempfile.gettempdir(),'chk_hub.js');open(p,'w',encoding='utf-8').write('\n'.join(re.findall(r'<script>([\s\S]*?)</script>',h)))
     try:e=subprocess.run(['node','--check',p],capture_output=True,text=True).stderr

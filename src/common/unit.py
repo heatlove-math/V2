@@ -65,4 +65,11 @@ def make(H,c):
         for w in ['각도 왕국','삐딱','시계탑','구름 활공']:
             for m in re.finditer(w,S[f]):print('  남은 2단원 말:',n,f,S[f][max(0,m.start()-40):m.start()+40].replace('\n',' '))
     tg=base.tg;TG=''.join(tg(g[0],g[1],*g[2:]) for g in G)
-    return ''.join(S[f] for f in 'a_head.html b_screens.html c_games.html j_man.html k_fish.html k_bell.html n_title.html'.split())+TG+S['d_core.js']+S['d5_gfx.js']+open(C+'../unit3/kit.js',encoding='utf-8').read()+c.get('pre_kit','')+rd('kit.js')+S['d7_orbit.js']+S['d6_spirit.js']+S['d8_icons.js']+S['l_guide.js']+S['l2_hero.js']+S['e_app.js']+rc('man_core.js')+(c['story'][0]+rd('scene.js')+c['story'][1] if 'story' in c else '')+rd('man.js')+S['m_admin.js']+base.rd(base.U+'turn.js')+''.join(rd(f) for f in c['files'])+rd('intro.js')+S['n_title.js']+S['i_route.js']
+    H_=''.join(S[f] for f in 'a_head.html b_screens.html c_games.html j_man.html k_fish.html k_bell.html n_title.html'.split())+TG+S['d_core.js']+S['d5_gfx.js']+open(C+'../unit3/kit.js',encoding='utf-8').read()+c.get('pre_kit','')+rd('kit.js')+S['d7_orbit.js']+S['d6_spirit.js']+S['d8_icons.js']+S['l_guide.js']+S['l2_hero.js']+S['e_app.js']+rc('man_core.js')+(c['story'][0]+rd('scene.js')+c['story'][1] if 'story' in c else '')+rd('man.js')+S['m_admin.js']+base.rd(base.U+'turn.js')+''.join(rd(f) for f in c['files'])+rd('intro.js')+S['n_title.js']+S['i_route.js']
+    # 2학기: 이름·저장 열쇠를 바꾼다
+    if 'key' in c and 'term' in c and c['term'].startswith('4학년'):
+        H_=H_.replace('4학년 1학기 · %d단원'%n,'%s · %d단원'%(c['term'],n)).replace("const UNIT_KEY='4-1-%d'"%n,"const UNIT_KEY='%s'"%c['key']).replace('DB.mapAt%d'%n,'DB.mapAt'+c['key'].replace('-','_'))
+        H_=re.sub(r"const SERIES=\[[^\]]*\]","const SERIES=['1 분수의 덧셈과 뺄셈','2 삼각형','3 소수의 덧셈과 뺄셈','4 사각형','5 꺾은선그래프','6 다각형']",H_,1);assert c['key'] in H_
+        for a,b in c.get('say',[]):
+            assert re.search(a,H_),a;H_=re.sub(a,b,H_)
+    return H_
