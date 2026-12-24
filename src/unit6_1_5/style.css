@@ -1,1 +1,3 @@
 .cgn{font-size:19px;display:flex;align-items:center;justify-content:center;gap:6px;margin-top:2px}.cgn b{color:#d9264a!important;font-weight:400}
+/* 가로 화면: 문제판을 왼쪽에 두어 답 상자를 가리지 않게 */
+@media(orientation:landscape){section#boss .tgask:not([hidden]){left:calc(var(--sal,0px) + 14px)!important;right:auto!important;transform:none!important;width:min(37vw,440px)!important}#boss .tgtoast{top:auto!important;bottom:calc(var(--sab,0px) + 46px);max-width:44vw;left:57%!important}}

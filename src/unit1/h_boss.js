@@ -80,7 +80,7 @@ const Boss=(()=>{
   function loop(){raf=requestAnimationFrame(loop);const now=performance.now(),dt=Math.min(.05,(now-last)/1000);last=now;t+=dt;const u=boss.userData;
     if(!G.over&&!G.lock&&G.tmax){G.time-=dt;const b=$('btime');if(b)b.style.width=Math.max(0,G.time/G.tmax*100)+'%';if(G.time<=0)answer(-1);}
     const R=u.rage?1.8:1,hop=Math.abs(Math.sin(t*2.2*R));u.b.position.y=hop*.25;walkAnim(boss,true,t*R*.6);u.al.rotation.z=-.3-Math.sin(t*2*R)*.35;u.ar.rotation.z=.6+Math.sin(t*2.4*R)*.45;
-    if(!u.dash){boss.position.x+=((Math.sin(t*.7*R)*2.2)-boss.position.x)*.05;}boss.rotation.y=Math.atan2(-boss.position.x,6)+Math.sin(t*1.3)*.1;
+    if(!(u.dash>0)){boss.position.x+=((Math.sin(t*.7*R)*2.2)-boss.position.x)*.05;}boss.rotation.y=Math.atan2(-boss.position.x,6)+Math.sin(t*1.3)*.1;
     if(G.env){const k=u.rage?1:0;G.env.bg.lerpColors(G.env.calm,G.env.angry,(G.rageK=(G.rageK||0)+((k)-(G.rageK||0))*.03));scene.background.copy(G.env.bg);scene.fog.color.copy(G.env.bg);if(scene.userData.sky)Gfx.setSky(scene.userData.sky,Gfx.ENV.boss,RAGE,G.rageK);if(G.floor)G.floor.material.color.setRGB(1,1-.45*G.rageK,1-.5*G.rageK);if(G.rl)G.rl.intensity=G.rageK*(1.2+Math.sin(t*6)*.5);
       if(u.rage&&Math.random()<.006){flashIn($('bflash'),'#ff2040');shake=Math.max(shake,.3);beep(80,.3,'sawtooth',.04);}}
     if(u.windup>0){u.windup-=dt;u.al.rotation.z=-2.6;u.ar.rotation.z=2.6;u.b.position.y=.2;}
