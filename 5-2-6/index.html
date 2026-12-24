@@ -2387,7 +2387,7 @@ const Orbit=(()=>{const CF={mcv:{one:'map',pan:1,yaw:.55,zoom:[.6,2.4],el:[-15,5
   const side=()=>act&&act.one&&act.ax===1&&act.o.c.one==='map';
   /* 끌어서 달리는 게임은 시점을 고정한다 (이동과 시점 돌리기가 겹치지 않게) */
   const fix=id=>{delete CF[id];delete S[id];};
-  return {begin,side,fix,state:get,yaw:id=>S[id]?S[id].yaw:0};})();
+  return {begin,side,fix,add:(id,c)=>{CF[id]=c;delete S[id];},state:get,yaw:id=>S[id]?S[id].yaw:0};})();
 /* ================= 안내 요정·정령: 단원마다 다른 친구들 ================= */
 const GK={rat:'mau',rabbit:'tori',monkey:'hoya',tiger:'hoya',bot:'bot',cat:'grim',bandi:'tori',mong:'mau',dol:'bot'};
 const GNAME={tori:'토리',mau:'마우',hoya:'호야',bot:'또또',grim:'괴도 그믐'};

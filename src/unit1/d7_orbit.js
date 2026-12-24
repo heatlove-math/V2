@@ -32,4 +32,4 @@ const Orbit=(()=>{const CF={mcv:{one:'orbit',pan:1,yaw:9,zoom:[.5,1.8],el:[7,84]
   const side=()=>act&&act.one&&act.ax===1&&act.o.c.one==='map';
   /* 끌어서 달리는 게임은 시점을 고정한다 (이동과 시점 돌리기가 겹치지 않게) */
   const fix=id=>{delete CF[id];delete S[id];};
-  return {begin,side,fix,state:get,yaw:id=>S[id]?S[id].yaw:0};})();
+  return {begin,side,fix,add:(id,c)=>{CF[id]=c;delete S[id];},state:get,yaw:id=>S[id]?S[id].yaw:0};})();

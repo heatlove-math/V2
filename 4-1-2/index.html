@@ -1576,7 +1576,7 @@ const Orbit=(()=>{const CF={mcv:{one:'orbit',pan:1,yaw:9,zoom:[.5,1.8],el:[7,84]
   const side=()=>act&&act.one&&act.ax===1&&act.o.c.one==='map';
   /* 끌어서 달리는 게임은 시점을 고정한다 (이동과 시점 돌리기가 겹치지 않게) */
   const fix=id=>{delete CF[id];delete S[id];};
-  return {begin,side,fix,state:get,yaw:id=>S[id]?S[id].yaw:0};})();
+  return {begin,side,fix,add:(id,c)=>{CF[id]=c;delete S[id];},state:get,yaw:id=>S[id]?S[id].yaw:0};})();
 /* ================= 안내 요정·정령: 단원마다 다른 친구들 ================= */
 const GK={rat:'ari',rabbit:'sora',monkey:'semo',bandi:'ari',mong:'sora',dol:'semo'};
 const GNAME={rumi:'루미',moa:'모아',kri:'크리',ari:'아리',sora:'소라',semo:'세모',popo:'포포',mari:'마리',deung:'등이',bichu:'비추',pallang:'팔랑',bingle:'빙글',dodo:'도도',kokko:'콕콕',jaro:'자로',ipsae:'잎새',doto:'도토',bumi:'버미',mongle:'몽글',ppang:'빵이',syu:'슈슈',kkokkal:'꼬깔',bangul:'방울',napal:'나팔이',horu:'호루',medal:'메달이',baton:'바통이',aeng:'앵앵이',chiik:'치익이',jjuru:'쭈르',ondo:'온도리',ubi:'우비',barami:'바라미',bung:'붕붕이',banggeul:'방글이',kkul:'꿀찌'};
