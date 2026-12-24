@@ -291,7 +291,7 @@ const Daily=(()=>{let qs=[],k=0,res=[],reward=false;const today=()=>{const d=new
     if(ok){E.n++;chord([659,784,1047]);}else{E.hp--;beep(180,.2,'sawtooth',.06);}
     $('dexp').innerHTML=`<div class="exp"><b>${ok?'정답!':c<0?'시간이 끝났어요!':'아쉬워요!'}</b> ${ok?'':`정답: <b>${esc(q.opts[q.ans])}</b><br><span style="font-size:14px">${wrongWhy(q,c,false)}</span>`}</div><button class="gbtn" id="eNext" style="width:100%;margin-top:10px">${E.hp>0?'다음 문제':'결과 보기'}</button>`;$('eNext').onclick=nextE;}
   $('dwrap').addEventListener('click',ev=>{const b=ev.target.closest('[data-e]');if(!b||b.disabled||!E)return;answerE(+b.dataset.e);});
-  function timerE(){E.done=false;E.tmax=Math.max(8,22-Math.floor(E.n/2));E.left=E.tmax;let lt=performance.now();const tick=now=>{if(VIEW!=='endless'||E.done)return;E.left-=(now-lt)/1000;lt=now;const bar=$('etime'),tx=$('etimeN');if(bar){bar.style.width=Math.max(0,E.left/E.tmax*100)+'%';bar.style.background=E.left<4?'#ff5f6d':'#ff8fc7';}if(tx)tx.textContent=Math.ceil(Math.max(0,E.left))+'초';if(E.left<=0){answerE(-1);return;}E.raf=requestAnimationFrame(tick);};E.raf=requestAnimationFrame(tick);}
+  function timerE(){E.done=false;E.tmax=Math.max(16,30-Math.floor(E.n/3));E.left=E.tmax;let lt=performance.now();const tick=now=>{if(VIEW!=='endless'||E.done)return;E.left-=(now-lt)/1000;lt=now;const bar=$('etime'),tx=$('etimeN');if(bar){bar.style.width=Math.max(0,E.left/E.tmax*100)+'%';bar.style.background=E.left<4?'#ff5f6d':'#ff8fc7';}if(tx)tx.textContent=Math.ceil(Math.max(0,E.left))+'초';if(E.left<=0){answerE(-1);return;}E.raf=requestAnimationFrame(tick);};E.raf=requestAnimationFrame(tick);}
   return {start,endless};})();
 
 /* ================= 개념 도구 + 탐구 미션 ================= */

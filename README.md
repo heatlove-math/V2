@@ -31,6 +31,14 @@
 | 6학년 1학기 5단원 여러 가지 그래프 | `6-1-5/` | 별 상자 배달선, 빙글빙글 원 무대, 가짜 뉴스 추격대, 생방송 로봇 대결 |
 | 6학년 1학기 6단원 직육면체의 부피와 겉넓이 | `6-1-6/` | 슝슝 블록 점프, 구덩이 요새 탐험, 빙글빙글 상자 포장, 큐브 골렘 최종 결전 |
 
+
+## 학년별 주소
+
+- 전체: https://heatlove-math.github.io/V2/
+- 4학년만: https://heatlove-math.github.io/V2/4/
+- 5학년만: https://heatlove-math.github.io/V2/5/
+- 6학년만: https://heatlove-math.github.io/V2/6/
+
 ## 고치는 방법
 
 `4-1-1/index.html` 처럼 단원 폴더에 있는 `index.html` 은 자동으로 만들어지는 파일이라 직접 고치지 않습니다.

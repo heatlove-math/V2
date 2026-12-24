@@ -11,7 +11,7 @@ const Portal=makeAdv((()=>{const TH=[{t:0x7ae0c8,r:0x2f6a8a,c:0x8f7aff},{t:0xb8a
       A.say(`${f(q.n,q.d)} = ${f(o.n,o.d)}<br><small>약분하면 모두 ${f(e.n,e.d)}</small>`,'ok',2000);
       if(en<=0&&!(me===GOAL&&P.ks.every(k=>!k.on))){X.after(1500,()=>{if(A.phase!=='run')return;en=4;const s=m('힘을 다 썼어요');A.wrong(s,`포털 힘을 다 썼어요! 4번 더 채워 줄게요.<br>어느 섬으로 갈지 <b>먼저 내다봐요</b>`,3400);A.panel();});}return false;});}
   return {id:'portal',adv:'이 섬들',skill:'크기가 같은 분수',time:[170,190,200],win:'포털을 꿰뚫은 명탐정!',winMulti:'길을 가장 잘 내다본 탐정이에요!',names:['에메랄드 섬','보랏빛 섬','노을 섬'],intro:'<b>크기가 같은 분수</b>끼리 포털이 이어져요!',splash:[0x8ff0ff,0xffffff],fallMsg:'섬 밖으로 떨어졌어요! 포털로만 옮겨 갈 수 있어요',
-    bounds:()=>[-6.4,6.4,-13,6.4],start:()=>[IS[0][0],IS[0][1]],cam:{z0:-7,z1:.6,pw:7,px:.9,fx:.3,dz:-1.6,el:.86,ty:2.9,d:19.5},goal:()=>`같은 크기의 분수로 순간 이동! <b>${en}번</b> 안에 열쇠 ${keys.length}개를 모아 문으로 가요`,answer:()=>m(),
+    bounds:()=>[-6.4,6.4,-13,6.4],start:()=>[IS[0][0],IS[0][1]],cam:{zm:0.88,z0:-7,z1:.6,pw:7,px:.9,fx:.3,dz:-1.6,el:.86,ty:2.9,d:19.5},goal:()=>`같은 크기의 분수로 순간 이동! <b>${en}번</b> 안에 열쇠 ${keys.length}개를 모아 문으로 가요`,answer:()=>m(),
     floor(A,x,z){const [a,b]=cen();return Math.hypot(a-x,b-z)<R0?0:-9;},solid:(A,x,z)=>me===GOAL&&Math.hypot(IS[5][0]-x,IS[5][1]-1.1-z)<.75&&!P.ks.every(k=>!k.on),
     safe:A=>{const [a,b]=cen();return Math.hypot(a-A.p.x,b-A.p.z)<R0-.5;},
     make(A){const {X,T,v,wd}=A,D=A.D;H=TH[A.rd];const n=gen(D);me=0;busy=false;got=0;used=0;bolt=null;bt=4;en=mx=n+(D===2?1:D?2:3);const st=new T.Group();wd.add(st);P=[];P.hs=1;

@@ -58,4 +58,6 @@ def hub():
     try:e=subprocess.run(['node','--check',p],capture_output=True,text=True).stderr
     except FileNotFoundError:e=''
     print('첫 화면',e[:900] or 'OK',len(h))
+    for g in '456':
+        os.makedirs(ROOT+'/'+g,exist_ok=True);open(ROOT+'/%s/index.html'%g,'w',encoding='utf-8').write('<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>십이지 탐험대 · %s학년</title><meta property="og:title" content="십이지 탐험대 · %s학년 수학"><meta property="og:description" content="%s학년 단원을 게임으로 배우는 수학 모험"><meta property="og:image" content="https://heatlove-math.github.io/V2/%s/og.jpg"><meta property="og:type" content="website"><meta http-equiv="refresh" content="0;url=../?g=%s"><script>location.replace("../?g=%s")</script></head><body><a href="../?g=%s">%s학년 들어가기</a></body></html>'%((g,)*8))
 hub()
