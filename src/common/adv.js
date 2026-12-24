@@ -27,6 +27,7 @@ function makeAdv(c){const id=c.id,A={p:{x:0,z:0,y:0,vx:0,vz:0,vy:0,kx:0,kz:0,ry:
   function move(dt,t){const p=A.p,run=A.phase==='run',[dx,dz]=run?ctl.dir():[0,0],sl=c.slip?c.slip(A):12;p.vx+=(dx*SP-p.vx)*(1-Math.exp(-dt*sl));p.vz+=(dz*SP-p.vz)*(1-Math.exp(-dt*sl));p.kx*=1-Math.min(1,dt*5);p.kz*=1-Math.min(1,dt*5);const B=c.bounds(A),cl=(v,a,b)=>Math.max(a,Math.min(b,v)),nx=cl(p.x+(p.vx+p.kx)*dt,B[0],B[1]),nz=cl(p.z+(p.vz+p.kz)*dt,B[2],B[3]),bad=(x,z)=>(c.solid&&c.solid(A,x,z,R))||fl(x,z)>p.y+.42;if(!bad(nx,p.z)||bad(p.x,p.z))p.x=nx;if(!bad(p.x,nz)||bad(p.x,p.z))p.z=nz;
     const f=fl(p.x,p.z);if(p.vy<=0&&p.y>=f-.3&&p.y-f<(p.g?.3:.02)){p.y=f;p.vy=0;p.g=true;}else{p.vy-=(c.grav||25)*dt;const ny=p.y+p.vy*dt;if(p.vy<=0&&p.y>=f-.05&&ny<=f){p.y=f;p.vy=0;if(!p.g)beep(180,.05,'sine',.05);p.g=true;}else{p.y=ny;p.g=false;}}
     if(p.g&&c.carry)c.carry(A,dt);
+    if(run&&p.g&&Math.hypot(p.vx,p.vz)>2.2){A.sp=(A.sp||0)-dt;if(A.sp<=0){A.sp=.27;if(DB.sfx&&AC)try{Snd.step(AC.currentTime);}catch(e){}}}
     st-=dt;if(p.g&&st<0&&run){st=.15;const h=.55;if([[h,0],[-h,0],[0,h],[0,-h]].every(([a,b])=>Math.abs(fl(p.x+a,p.z+b)-p.y)<.3)&&(!c.safe||c.safe(A)))A.safe=[p.x,p.z];}
     if(p.y<-3.2){if(run)A.fall();else p.y=0;}}
   return makeTurn({id,manual:true,adv:c.adv,time:c.time,stars:c.stars||[42,95,145],win:c.win,winMulti:c.winMulti,rounds:(X,k)=>k===1?3:k,rd:X=>`<span class="znm">${c.names[(X.G.n-1+3)%3]} · </span>${Math.min(X.G.n,X.G.N)}/${X.G.N}`,intro:()=>c.intro,
