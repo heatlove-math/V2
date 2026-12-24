@@ -1,5 +1,5 @@
 /* ================= 소수 문제 · 표현 도우미 (수는 1/1000 단위 자연수로 다룬다) ================= */
-const pkN=a=>a[ri(0,a.length-1)],safeF=s=>/<svg/.test(s)?s:esc(s);
+const pkN=a=>a[ri(0,a.length-1)],safeF=s=>/<(svg|table)/.test(s)?s:esc(s);
 const dz=v=>{const s=(Math.round(v)/1000).toFixed(3).replace(/0+$/,'').replace(/\.$/,'');return s;},dpl=v=>{const s=dz(v),i=s.indexOf('.');return i<0?0:s.length-1-i;};
 const RD='영일이삼사오육칠팔구',rdS=v=>{const [a,b]=dz(v).split('.');const n=+a,h=n>=10?(Math.floor(n/10)>1?RD[Math.floor(n/10)]:'')+'십'+(n%10?RD[n%10]:''):RD[n];return h+(b?' 점 '+[...b].map(c=>RD[+c]).join(''):'');};
 /* 모눈: 전체 1, n 은 0.01 이 몇 개. x 를 주면 마지막 칸 안에 0.001 이 x 개 */
@@ -8,6 +8,8 @@ function grd(n,o={}){const S=o.s||150,c=S/10,P=[];for(let r=0;r<10;r++)for(let q
 function rul(a,b,v,o={}){const W=280,x=q=>20+(q-a)/(b-a)*240;let s=`<path d="M20 44H260" stroke="#2a2a55" stroke-width="4" stroke-linecap="round"/>`;for(let i=0;i<=10;i++){const X=20+i*24;s+=`<path d="M${X} ${i%5?37:32}V${i%5?51:56}" stroke="#2a2a55" stroke-width="${i%5?2.5:3.5}"/>`;}s+=`<text x="20" y="76" text-anchor="middle">${dz(a)}</text><text x="260" y="76" text-anchor="middle">${dz(b)}</text>`;if(v!=null)s+=`<path d="M${x(v)} 28L${x(v)-8} 12H${x(v)+8}Z" fill="#ff4a6a" stroke="#1b1d40" stroke-width="2"/>`;return `<svg class="rul" width="${W}" height="84" viewBox="0 0 ${W} 84" font-family="Jua" font-size="19" fill="#1b1d40">${s}${o.ex||''}</svg>`;}
 /* 세로셈: 소수점을 맞춘 자리 칸. sh 줄 이동(잘못 맞춘 보기) */
 function cl3(a,b,op,o={}){const p=o.p==null?Math.max(dpl(a),dpl(b)):o.p,f=(v,k=0)=>{const s=(v/1000).toFixed(o.raw?dpl(v):p),[i,d='']=s.split('.');let L=(i.padStart(2,' ')+(p?'.':'')+d.padEnd(p,' '));if(k)L=' '.repeat(k)+s;return L.padEnd(3+p+(k||0),' ');},row=(s,c='',pre='')=>`<tr class="${c}"><th>${pre}</th>${[...s].map(ch=>`<td class="${ch==='.'?'pt':''}">${ch===' '?'':ch}</td>`).join('')}</tr>`;return `<table class="cl3">${o.top||''}${row(f(a))}${row(f(b,o.sh),'ln',op)}${o.r!=null?row(typeof o.r==='string'?o.r:f(o.r),'rs'):''}</table>`;}
+/* 끝자리를 맞춘 잘못된 세로셈 */
+function clB(a,b,op){let A=dz(a),B=dz(b);if(dpl(a)===dpl(b))B='0'+B;const w=Math.max(A.length,B.length)+1,r=(s,c,h)=>`<tr class="${c}"><th>${h}</th>${[...s.padStart(w,' ')].map(x=>`<td${x==='.'?' style="color:#d9264a"':''}>${x.trim()}</td>`).join('')}</tr>`;return `<table class="cl3 bad">${r(A,'','')}${r(B,'ln',op)}</table>`;}
 const mkD3=(type,text,a,L,hint,why,f=dz)=>{const s=[f(a)],o=[a];for(const x of L){if(o.length>=3)break;if(x==null||x<=0||s.includes(f(x)))continue;s.push(f(x));o.push(x);}let g=1;while(o.length<3){const st=10**(3-Math.max(1,dpl(a))),x=a+g*st;if(x>0&&!s.includes(f(x))){s.push(f(x));o.push(x);}g=g>0?-g:-g+1;}const z=shufA(o);return {type,text,opts:z.map(f),ans:z.indexOf(a),hint,why:()=>why};};
 const mkS3=(type,text,a,o,hint,why)=>({type,text,opts:o,ans:o.indexOf(a),hint,why:()=>why});
 const big=s=>`<span class="bigx">${s}</span>`,wq3=s=>`<span class="wq">${s}</span>`;

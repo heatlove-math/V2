@@ -35,6 +35,8 @@ U={1:dict(id='toll',t='용의 문',d='모험 · 1~4인 게임',c='#ff7a3d',gm='�
      icon="{[0xff7a8a,0xffd23f,0x7fe08a,0x5ac0ff].forEach((c,i)=>{const m=new T.Mesh(new T.TorusGeometry(.75-i*.13,.065,8,26,Math.PI),toon(c));m.position.y=-.3;g.add(m);});}"),
  '4-2-2':dict(id='hopper',t='트램펄린 배달',d='모험 · 1~4인 게임',c='#e8455f',gm='높은 북 위의 삼각 깃발을 트램펄린으로 가져와요. 각과 변을 살펴 알맞은 받침대에 나눠 꽂아요!',
      icon="{const g2=Show.tramp({T,v},g,0,0,.8,-.25);g2.rotation.x=.25;const m=new T.Mesh(Show.triG(T,[[-.4,-.3],[.4,-.3],[0,.42]],.14),toon(0xff5f7a));m.position.set(0,.55,.1);g.add(m);}"),
+ '4-2-3':dict(id='scaler',t='커졌다 작아졌다',d='모험 · 1~4인 게임',c='#3f9ae8',gm='10배 샘과 1/10 샘을 밟아 내 수를 바꿔요. 문이 원하는 소수가 되면 지나갈 수 있어요!',
+     icon="{const b=Fest.ball({T,v},.55);b.position.set(-.3,-.05,0);b.rotation.z=.5;g.add(b);const q=Fest.ball({T,v},.22,[0x4f8ae8,0xffffff,0xffd23f,0xffffff]);q.position.set(.6,-.4,.2);g.add(q);}"),
 }
 def tgcss():
     L=rd('unit2/assemble.py').split('\n');return '\n'.join(l for l in L if re.match(r'\.(tgask|tqt|tgtime|tgtoast|tgwho|tgq)\b',l) or l.startswith('#boss .tgtime') )
