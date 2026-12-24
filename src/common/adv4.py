@@ -2,6 +2,7 @@
 import re,os
 S=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 rd=lambda p:open(S+'/'+p,encoding='utf-8').read()
+CARDS="q=>{q.lineWidth=6;q.strokeStyle='#1b1d40';q.textAlign='center';q.textBaseline='middle';%s.forEach(([t,c,f],i)=>{const x=(i-1)*58,y=i===1?-14:12;q.save();q.translate(x,y);q.rotate((i-1)*.16);q.fillStyle=c;q.beginPath();q.rect(-27,-36,54,72);q.fill();q.stroke();q.fillStyle=f;q.font='40px Jua';q.fillText(t,0,3);q.restore();});}"
 U={1:dict(id='toll',t='용의 문',d='모험 · 1~4인 게임',c='#ff7a3d',gm='동굴에 흩어진 보석 자루를 골라 담아 통행료를 정확히 모아요. 불덩이와 바위는 점프로 피해요!',
      icon="{v.se(1.1,.95,.8,toon(0xffffff),0,-.15,0,g,true,2.4);rb(.5,.2,.4,.06,toon(0xffd23f),0,.38,0,g);[[-.2,.6,0x5fe8ff],[.2,.62,0xff8fc0]].forEach(([x,y,c])=>{const m=new T.Mesh(new T.OctahedronGeometry(.2,0),toon(c));m.position.set(x,y,0);g.add(m);});}"),
  2:dict(id='swing',t='회전 다리',d='모험 · 1~4인 게임',c='#2f9ae0',gm='도형 속 모르는 각을 구해 그만큼 다리를 돌려요. 하늘섬을 건너 성문까지 가요!',
@@ -14,28 +15,34 @@ U={1:dict(id='toll',t='용의 문',d='모험 · 1~4인 게임',c='#ff7a3d',gm='�
      icon="{[[-.45,.5,0xffffff],[0,1,0xffd23f],[.45,.72,0xffffff]].forEach(([x,h,c])=>rb(.34,h,.3,.06,toon(c),x,-.5+h/2,0,g));rb(1.4,.1,.36,.04,toon(0x3a3f78),0,-.55,0,g,false);}"),
  6:dict(id='escape',t='덩굴 탈출',d='모험 · 1~4인 게임',c='#2f8a4a',gm='뒤에서 덩굴이 쫓아와요! 규칙에 맞는 수만 밟아 무너지는 돌판 길을 건너요!',
      icon="{[[-.4,-.4],[0,0],[.4,.4],[.4,-.4],[-.4,.4]].forEach(([x,y],i)=>rb(.42,.42,.24,.07,toon(i<3?0xffd23f:0xffffff),x,y,0,g));}"),
+ '5-1-1':dict(id='library',t='비밀 서재',d='모험 · 1~4인 게임',c='#7a4ad8',gm='순찰 로봇의 불빛을 피해 수와 기호 카드를 모아요. 식을 만들어 목표 수가 나오면 비밀 문이 열려요!',
+     icon=CARDS%"[['7','#fffdf2','#1b1d40'],['×','#ffd23f','#1b1d40'],['4','#fffdf2','#1b1d40']]"),
+ '5-1-2':dict(id='beat',t='깡충 로봇 광장',d='모험 · 1~4인 게임',c='#2f8ad8',gm='두 로봇이 처음으로 같은 칸에 함께 앉는 곳에 열쇠가 떨어져요. 미리 그 칸에 가서 받아요!',
+     icon=CARDS%"[['4','#ff8a5a','#fff'],['12','#ffd23f','#1b1d40'],['6','#4fb8ff','#fff']]"),
 }
 def tgcss():
     L=rd('unit2/assemble.py').split('\n');return '\n'.join(l for l in L if re.match(r'\.(tgask|tqt|tgtime|tgtoast|tgwho|tgq)\b',l) or l.startswith('#boss .tgtime') )
 def add(k,h):
+    k=int(k[4:]) if k[:4]=='4-1-' else k
     if k not in U:return h
-    u=U[k];i=u['id'];I=i.capitalize()
+    u=U[k];g4=type(k) is int;i=u['id'];I=i.capitalize()
     def R(a,b,n=1):
         nonlocal h
         c=h.count(a);assert c==n,('모험',k,a[:80],c);h=h.replace(a,b)
     import u2
     css=re.sub(r'#[a-z]+ ?\.[^{}]*\{[^{}]*\}','',tgcss()) if k==1 else ''
-    css+=''.join(l+'\n' for l in rd('g5/game5.css').split('\n') if re.match(r'\.(lstick|jbtn|zban|tgtoast)|@media\(max-width:560px\)',l))+rd('common/adv.css')+(rd('common/style.css') if k<4 and '.lfh{' not in h else '')
+    css+=''.join(l+'\n' for l in rd('g5/game5.css').split('\n') if g4 and re.match(r'\.(lstick|jbtn|zban|tgtoast)|@media\(max-width:560px\)',l))+rd('common/adv.css')+(rd('common/style.css') if g4 and k<4 and '.lfh{' not in h else '')
     css+='#%s .tgtoast{top:44%%}@media(orientation:portrait) and (max-height:700px){#%s .tgtoast{top:auto;bottom:calc(var(--sab) + 126px);transform:translate(-50%%,0) scale(.9);font-size:17px;padding:8px 12px}#%s .tgtoast.on{transform:translate(-50%%,0)}}'%(i,i,i)
     if i=='swing':css+='@media(orientation:portrait) and (max-height:700px){#swing .tgtoast{left:12px;right:124px;width:auto;bottom:calc(var(--sab) + 16px);transform:scale(.9)}#swing .tgtoast.on{transform:none}}'
     sec='<style>'+css+'</style>'+u2.tg(i,u['t'],'top')
     j=h.index('<section id="',h.index('id="%s"'%('boss'))-9);h=h[:j]+sec+h[j:]
-    m=re.search(r"\n ?\{id:'boss',type:'boss'",h);h=h[:m.start()]+"\n {id:'%s',type:'game',t:'%s',d:'%s',c:'%s',icon:'%s',ch:'단원 마무리',gm:'%s'},"%(i,u['t'],u['d'],u['c'],i,u['gm'])+h[m.start():]
-    R("const unlocked=i=>DB.teacher||i===0||","const unlocked=i=>DB.teacher||i===0||stageStars(me().id,STAGES[i].id)>0||")
+    m=re.search(r"\n ?\{id:'boss',type:'boss'",h);h=h[:m.start()]+"\n {id:'%s',type:'game',t:'%s',d:'%s',c:'%s',icon:'%s',ch:'%s',adv:1,gm:'%s'},"%(i,u['t'],u['d'],u['c'],i,'단원 마무리' if g4 else '모험',u['gm'])+h[m.start():]
+    if g4:R("const unlocked=i=>DB.teacher||i===0||","const unlocked=i=>DB.teacher||i===0||stageStars(me().id,STAGES[i].id)>0||")
     h=re.sub(r"(    (?:else )?if\(type===')","    if(type==='%s')%s\n    else if(type==='"%(i,u['icon']),h,1) if False else h
-    m=re.search(r"\n    else if\(type==='",h);h=h[:m.start()]+"\n    else if(type==='%s')%s"%(i,u['icon'])+h[m.start():]
+    m=re.search(r"\n    else if\(type==='",h) if g4 else None
+    if m:h=h[:m.start()]+"\n    else if(type==='%s')%s"%(i,u['icon'])+h[m.start():]
     pad='function padCtl'+rd('g5/kit5.js').split('function padCtl')[1].split('/* 세로 화면: 위쪽')[0]
-    js=('' if 'function makeTurn' in h else rd('unit2/turn.js')+'\n')+pad+'\n'+rd('common/adv.js')+rd('adv4/u%d.js'%k)
+    js=('' if 'function makeTurn' in h else rd('unit2/turn.js')+'\n')+(pad if g4 else '')+('' if g4 else '(window.ICON5=window.ICON5||{}).%s=%s;'%(i,u['icon']))+'\n'+rd('common/adv.js')+rd('adv4/u%d.js'%k if g4 else 'adv5/u%s.js'%k.replace('-','_'))
     R('/* ================= 화면 전환 ================= */',js+'/* ================= 화면 전환 ================= */')
     R("GAMES={","GAMES={%s:%s,"%(i,I));R("'endless'],GAMES","'%s','endless'],GAMES"%i)
     m=re.search(r"includes\(v\)\)\{bar\.hidden=true",h);a=h.rindex("['",0,m.start());h=h[:a]+"['%s',"%i+h[a+1:]

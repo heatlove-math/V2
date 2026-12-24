@@ -11,7 +11,7 @@ def claude(name,h):
     import base64
     h=re.sub(r'url\(@LIB@(fonts/[^)]+)\)',lambda m:'url(data:font/woff2;base64,'+base64.b64encode(open(ROOT+'/lib/'+m[1],'rb').read()).decode()+')',h);os.makedirs(OUT,exist_ok=True);open(OUT+'/'+name+'.html','w',encoding='utf-8').write(h)
 def save(name,h):
-    if name[:4]=='4-1-':import adv4;h=adv4.add(int(name[4:]),h)
+    import adv4;h=adv4.add(name,h)
     h=re.sub(r'''font-family:(["'])Noto Sans KR\1(?=[;}"])''',lambda m:'font-family:'+m[1]+'Noto Sans KR'+m[1]+(',sans-serif' if True else ''),h)
     assert h.count(CDN)==1;claude(name,h);h=h.replace(CDN,'../lib/three.min.js').replace('@LIB@','../lib/')
     # 다른 단원으로 가는 길
