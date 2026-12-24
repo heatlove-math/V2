@@ -1,0 +1,12 @@
+/* ================= 개념 도구함: 비의 성질 · 비례식 · 비례배분 ================= */
+const Tool=(()=>{let S={mode:'sc',a:2,b:3,k:4,p:3,q:5,x:12,n:15,s:3,t:2};
+  /*CELEBRATE*/
+  const st=(k,v,t)=>`<div class="stp"><small>${t}</small><div><span><button data-k="${k}" data-d="1" aria-label="키우기">▲</button><b>${v}</b><button data-k="${k}" data-d="-1" aria-label="줄이기">▼</button></span></div></div>`;
+  const bar=(x,y,k)=>`<div class="rbar">${[[x,'#ff9a6a'],[y,'#6fc8ff']].map(([n,c])=>`<div style="width:${100*n/Math.max(x,y)}%">${Array.from({length:n},()=>`<i style="background:${c}">${k}</i>`).join('')}</div>`).join('')}</div>`;
+  function draw(){document.querySelectorAll('#subTabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===S.mode));const el=$('tInfo');
+    if(S.mode==='sc')el.innerHTML=`<div class="tcard"><div class="bigx">${S.a} : ${S.b} = ${S.a*S.k} : ${S.b*S.k}</div>${bar(S.a,S.b,S.k)}</div><div class="ctl stps">${st('a',S.a,'앞의 수')}${st('b',S.b,'뒤의 수')}${st('k',S.k,'똑같이 곱하기')}</div><p>칸의 수는 그대로, 한 칸의 크기만 <b>${S.k}배</b>! 비율은 변하지 않아요.</p>`;
+    else if(S.mode==='pr'){const v=S.q*S.x/S.p,i=Number.isInteger(v);el.innerHTML=`<div class="tcard"><div class="bigx">${S.p} : ${S.q} = ${S.x} : ${sq(nf(v.toFixed(2)))}</div><p class="ctx">외항의 곱 ${S.p} × □<br>내항의 곱 ${S.q} × ${S.x} = <b>${S.q*S.x}</b></p></div><div class="ctl stps">${st('p',S.p,'앞')}${st('q',S.q,'뒤')}${st('x',S.x,'새로운 앞')}</div><p>□ = ${S.q*S.x} ÷ ${S.p} = <b>${i?v:nf(v.toFixed(2))+(Math.abs(v*100-Math.round(v*100))>1e-6?'…':'')}</b></p>`;}
+    else{const n=S.s+S.t,u=S.n/n,i=Number.isInteger(u);el.innerHTML=`<div class="tcard"><div class="qtl">${S.n}을(를) ${S.s} : ${S.t}</div>${bar(S.s,S.t,i?u:'')}<p class="ctx">${i?`<b>${S.s*u}</b> 와 <b>${S.t*u}</b>`:'한 칸이 자연수로 나누어떨어지지 않아요'}</p></div><div class="ctl stps">${st('n',S.n,'전체')}${st('s',S.s,'앞')}${st('t',S.t,'뒤')}</div><p>${S.n} × ${FR5(S.s,n)}, ${S.n} × ${FR5(S.t,n)}</p>`.replace(S.n+'을(를)',eul(S.n));}}
+  $('tool').addEventListener('click',e=>{const g=q=>e.target.closest(q);let b;if(b=g('[data-m]'))S.mode=b.dataset.m;else if(b=g('[data-k]')){const k=b.dataset.k,d=+b.dataset.d;S[k]=Math.max(1,Math.min(k==='n'?120:k==='x'?60:k==='k'?12:9,S[k]+d));}else return;beep(520,.05,'triangle',.05);draw();});
+  $('toolBack').onclick=()=>location.hash='lobby';
+  return {open(){draw();},draw,celebrate,skip(){},snapshot:()=>S,restore(s){if(s&&s.mode)S=Object.assign(S,s);}};})();
