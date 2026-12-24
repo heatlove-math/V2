@@ -23,6 +23,10 @@ U={1:dict(id='toll',t='용의 문',d='모험 · 1~4인 게임',c='#ff7a3d',gm='�
      icon=CARDS%"[['□','#fffdf2','#1b1d40'],['×3','#ffd23f','#1b1d40'],['△','#5ac8ff','#1b1d40']]"),
  '5-1-4':dict(id='portal',t='분수 포털 섬',d='모험 · 1~4인 게임',c='#1f8aa8',gm='크기가 같은 분수끼리 이어진 포털! 어디로 이어질지 내다보며 열쇠를 모아 탈출해요.',
      icon=CARDS%"[['2/3','#8f7aff','#fff'],['=','#ffd23f','#1b1d40'],['4/6','#4fb8ff','#fff']]"),
+ '5-1-5':dict(id='lamp',t='어둠 속 등불',d='모험 · 1~4인 게임',c='#e08a2a',gm='샘물을 붓고 덜어 분수를 더하고 빼요. 등불이 바라는 만큼 딱 맞추면 어두운 정원이 환해져요!',
+     icon="q=>{q.strokeStyle='#1b1d40';q.lineWidth=7;q.fillStyle='#ffe27a';q.beginPath();q.arc(0,-10,40,0,7);q.fill();q.stroke();q.fillStyle='#fffdf2';q.beginPath();q.rect(-24,28,48,26);q.fill();q.stroke();q.fillStyle='#ff8a3d';q.beginPath();q.moveTo(0,-36);q.quadraticCurveTo(26,-4,0,14);q.quadraticCurveTo(-26,-4,0,-36);q.fill();q.stroke();}"),
+ '5-1-6':dict(id='ranch',t='양 떼 목장',d='모험 · 1~4인 게임',c='#3fa85a',gm='말뚝을 박고 걸어가 울타리를 쳐요. 둘레와 넓이를 딱 맞추고 양도 가둬야 해요. 늑대는 조심!',
+     icon="q=>{q.strokeStyle='#1b1d40';q.lineWidth=6;q.fillStyle='#fffdf2';[[-26,0,24],[0,-16,28],[26,0,24],[0,10,28]].forEach(([x,y,r])=>{q.beginPath();q.arc(x,y,r,0,7);q.stroke();});[[-26,0,24],[0,-16,28],[26,0,24],[0,10,28]].forEach(([x,y,r])=>{q.beginPath();q.arc(x,y,r,0,7);q.fill();});q.fillStyle='#3a3f5a';q.beginPath();q.ellipse(0,4,18,22,0,0,7);q.fill();q.fillStyle='#fff';[-7,7].forEach(x=>{q.beginPath();q.arc(x,0,4,0,7);q.fill();});}"),
 }
 def tgcss():
     L=rd('unit2/assemble.py').split('\n');return '\n'.join(l for l in L if re.match(r'\.(tgask|tqt|tgtime|tgtoast|tgwho|tgq)\b',l) or l.startswith('#boss .tgtime') )
