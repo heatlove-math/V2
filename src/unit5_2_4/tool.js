@@ -1,0 +1,11 @@
+/* ================= 개념 도구함: 0.1칸 얼음판 · 소수점 미끄럼 · 커질까 작아질까 ================= */
+const Tool=(()=>{let S={mode:'ar',a:6,b:4,n:273,k:1,m:14,x:35,j:1,l:1};
+  /*CELEBRATE*/
+  const st=(k,v,t)=>`<div class="stp"><small>${t}</small><div><span><button data-k="${k}" data-d="1" aria-label="키우기">▲</button><b>${v}</b><button data-k="${k}" data-d="-1" aria-label="줄이기">▼</button></span></div></div>`;
+  function draw(){document.querySelectorAll('#subTabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===S.mode));const el=$('tInfo');
+    if(S.mode==='ar'){const {a,b}=S;el.innerHTML=`<div class="tcard"><div class="qtl">${fx(a,1)} × ${fx(b,1)} = ${fm(a*b,2)}</div>${gr10(a,b)}</div><div class="ctl stps">${st('a',fx(a,1),'가로')}${st('b',fx(b,1),'세로')}</div><p>작은 한 칸은 <b>0.01</b>! ${a} × ${b} = ${a*b}칸이니까 <b>${fm(a*b,2)}</b></p>`;}
+    else if(S.mode==='pt'){const {x,m,j,l}=S,N=x*m,k=j+l;el.innerHTML=`<div class="tcard"><div class="qtl">${x} × ${m} = ${N}</div><div class="ptr">${fx(x,j)} × ${fx(m,l)} = <b>${fm(N,k)}</b></div>${slid(N,k)}</div><div class="nbt n2"><button data-j>${fx(x,j)} 자리 바꾸기</button><button data-l>${fx(m,l)} 자리 바꾸기</button></div><p>소수점 아래 ${j}자리와 ${l}자리! 더해서 <b>${k}자리</b>만큼 왼쪽으로 가요.</p>`;}
+    else{const {n,k}=S,V=[[1000,'× 1000'],[100,'× 100'],[10,'× 10'],[1,'× 1'],[-1,'× 0.1'],[-2,'× 0.01'],[-3,'× 0.001']];el.innerHTML=`<div class="tcard"><div class="qtl">${fx(n,k)}</div><div class="tn">${V.map(([m,t])=>`<div><span>${t}</span><b>${m>0?fm(n*m,k):fm(n,k-m)}</b></div>`).join('')}</div></div><div class="nbt n3"><button data-n>다른 수</button><button data-q="1">소수점 ←</button><button data-q="-1">소수점 →</button></div><p>10배씩 커지면 소수점이 <b>오른쪽</b>으로, 0.1배씩 작아지면 <b>왼쪽</b>으로!</p>`;}}
+  $('tool').addEventListener('click',e=>{const g=q=>e.target.closest(q);let b;if(b=g('[data-m]'))S.mode=b.dataset.m;else if(b=g('[data-k]'))S[b.dataset.k]=Math.max(1,Math.min(10,S[b.dataset.k]+ +b.dataset.d));else if(g('[data-j]'))S.j=(S.j+1)%3;else if(g('[data-l]')){S.l=(S.l+1)%3;}else if(g('[data-n]'))S.n=n0(101,989);else if(b=g('[data-q]'))S.k=Math.max(0,Math.min(3,S.k+ +b.dataset.q));else return;beep(520,.05,'triangle',.05);draw();});
+  $('toolBack').onclick=()=>location.hash='lobby';
+  return {open(){draw();},draw,celebrate,skip(){},snapshot:()=>S,restore(s){if(s&&s.mode)S=Object.assign(S,s);}};})();

@@ -33,6 +33,8 @@ U={1:dict(id='toll',t='용의 문',d='모험 · 1~4인 게임',c='#ff7a3d',gm='�
      icon=CARDS%"[['12','#fffdf2','#1b1d40'],['×','#ffd23f','#1b1d40'],['3/4','#ff9a4a','#1b1d40']]"),
  '5-2-3':dict(id='garden',t='거울 정원',d='모험 · 1~4인 게임',c='#3fa85a',gm='반쪽만 남은 울타리의 대응점을 찾아 꽃기둥을 심어요. 선대칭 정원과 점대칭 정원을 완성해요!',
      icon=CARDS%"[['선','#ff8fb8','#1b1d40'],['대칭','#fffdf2','#1b1d40'],['점','#8fd0ff','#1b1d40']]"),
+ '5-2-4':dict(id='snowball',t='눈덩이 굴리기',d='모험 · 1~4인 게임',c='#3a8df0',gm='발판을 밟을 때마다 눈덩이가 0.5배, 1.5배로 변해요. 알맞은 순서로 밟아 문에 꼭 맞는 크기로 만들어요!',
+     icon=CARDS%"[['×0.5','#8fd0ff','#1b1d40'],['●','#ffffff','#9ac4f8'],['×1.5','#ff9a8a','#1b1d40']]"),
  '6-1-1':dict(id='farm',t='별빛 농장',d='모험 · 1~4인 게임',c='#3a8ae0',gm='에너지 밭을 알맞게 잘라요. 로봇 한 대 몫만 밟아 모으고, 그 몫을 분수로 말하면 별이 빛나요!',
      icon="(K,g)=>{const r=1.45;K.ball(r,'farm',q=>{q.fillStyle='#5a7ae0';q.fillRect(0,0,512,256);for(let y=0;y<4;y++)for(let x=0;x<10;x++){q.fillStyle=(x%5)<3?'#ffd23f':'#7f94f0';q.fillRect(x*51+5,y*50+30,42,40);}});K.air(r*1.12,0xffe27a);[[.4,.5],[1.8,.1],[-1.2,.4]].forEach(([a,b])=>K.on3(a,b,r-.05,q=>{const c=new K.T.Mesh(new K.T.OctahedronGeometry(.2,0),K.em(0xfff2a0,.6));c.position.y=.3;q.add(c);}));return r;}"),
  '6-1-3':dict(id='beacon',t='별길 등대',d='모험 · 1~4인 게임',c='#7a4ad8',gm='소수 길이의 별길을 똑같이 나누는 곳마다 등대를 세워요. 나눗셈이 맞으면 모든 등대에 불이 켜져요!',
