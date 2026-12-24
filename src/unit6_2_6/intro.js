@@ -1,0 +1,19 @@
+/* ================= 6학년 2학기 6단원 오프닝: 달 기지의 마지막 로켓 → 네로가 로켓을 부품으로 흩음 → 함대 출동 → 원기둥, 원뿔, 구 → 합체! 발사 ================= */
+Gfx.ENV.title5=Object.assign({},LUNA,{fog:[0x2a3a80,60,150]});
+const INTRO=(()=>{let A={},E={},P=[],sg=[],sky,rk;const cl=x=>Math.max(0,Math.min(1,x)),es=k=>k*k*(3-2*k),mix=(a,b,k)=>a+(b-a)*k,TC=2.0,TD=3.8,TS=5.1,TO=7;
+  const run=(m,x,y0,z,ry,n,dt,t)=>{const [y]=Act5.play(m,n,dt,t);m.position.set(x,y0+y,z);m.rotation.set(0,ry,0);};
+  return {LG:8.4,env:'title5',ground:[0x8486b0,0x4a4c80],cap:[[.2,1.8,'달 기지의 마지막 로켓'],[2,3.6,'냐하하! 부품으로 흩어져라!'],[3.9,5,'우주 함대, 마지막 출동!'],[5.1,6.9,'원기둥, 원뿔, 구를 찾아라!'],[7,8.3,'합체 완료! 로켓 발사!']],
+    stage({gr,rk}){gr.visible=rk.visible=false;},
+    cam:(d,pt)=>[[0,[-5,4,pt?23:14],[0,3.6,-4]],[1.8,[2,4.8,pt?26:16],[0,3.8,-4]],[3,[0,5,pt?27:16],[0,4,-4]],[4.4,[0,5,pt?27:16.4],[0,4,-3]],[5.8,[0,4.8,pt?25:15],[0,4,-3]],[7.4,[0,5,pt?d*1.0:17.4],[0,4.4,-2]]],
+    shake:t=>t>TC+.3&&t<TC+1?.16:t>TO&&t<TO+1?.08:0,
+    build(X){const {T,v,sc}=X,K={T,v,scene:sc};sky=Space(K,SKY7[2]);const st=new T.Group();sc.add(st);Rok.ground(K,st,38);[[-8,-4,1.8],[9,-6,2],[-5,2,1],[6.4,1.4,1.1],[-13,-9,2.4]].forEach(q=>Rok.crater(K,st,...q));Rok.tower(K,st,-3.6,-6.4,8);Rok.tower(K,st,7.6,-8,6,0x4a9af0);Bake.stat(T,st);rk=Rok.rocket(K,1.25);rk.position.set(0,0,-5);sc.add(rk);P=[[0,1.9],[1,1.7],[2,1.3],[0,1.1],[1,1],[2,.9]].map(([k,s],i)=>{const p=Rok.part(K,k,s);p.visible=false;sc.add(p);p.userData.q=[Math.sin(i*1.05+.4)*(4.4+i%2),2.2+(i*1.7)%4.4,-5+Math.cos(i*2)*1.6];return p;});
+      sg=SNM.map((n,i)=>{const m=Sign6(K,n,{W:360,h:1.1,bg:['#bfe0ff','#ffe2a0','#ffc8dc'][i],top:1});m.position.set((i-1)*3,7.6,-2);sc.add(m);return m;});
+      const who=(k,q)=>{const m=v.guide(k);m.scale.setScalar(q);sc.add(m);return m;};A={gr:v.villain(),to:who('tori',1.05),ho:who('hoya',1.05),ma:who('mau',1.05),bo:v.bot()};A.gr.scale.setScalar(.95);sc.add(A.gr);A.bo.scale.setScalar(.85);sc.add(A.bo);},
+    reset(){E={};},
+    count:t=>t<TC?'마지막 로켓!':t<TD?'흩어져라!':t<TS?'출동!':t<TO?'찾아라!':t<TO+1.2?'발사!':'',
+    update(X,t0,dt,t){const {fx}=X;const once=(k,f,lim=9)=>{if(!E[k]){E[k]=1;if(t0<lim)f();}};sky.rotation.y=t*.005;const w=t0>TO,sp=es(cl((t0-TC-.4)/.6))*(1-es(cl((t0-TO+.35)/.35))),br=t0>TC+.4&&t0<TO;rk.visible=!br;P.forEach((p,i)=>{p.visible=br;const q=p.userData.q;p.position.set(q[0]*sp,mix(3.4,q[1]+Math.sin(t*2+i)*.2,sp),mix(-5,q[2],sp));p.rotation.set(t*(1+i*.2)*sp,t+i,0);});
+      const up=Math.max(0,t0-TO-.4),f=rk.userData.f;f.visible=w;f.scale.y=1+Math.random()*.5;rk.position.y=w?Math.min(2.6,up*up*1.6)+Math.sin(t*2)*.12*(up>1?1:0):0;if(w&&Math.random()<dt*50)fx.spark((Math.random()-.5)*1.6,rk.position.y-.4,-5,[0xffe27a,0xff8a3a,0xffffff],3,5);
+      if(t0>TC+.4)once('c',()=>{beep(90,.6,'sawtooth',.12);fx.burst(0,4,-5,[0xff8a3a,0xffffff,0x8ff4ff],90,13);},3.4);if(w)once('o',()=>{chord([523,659,784,1047,1319],.2,'triangle',.09,80);fx.burst(0,3,-4,[0xffd23f,0x7ff4ff,0xffffff],110,14);},8.4);
+      const k=es(cl((t0-TC)/.4)),g=A.gr,go=es(cl((t0-TO-.2)/.9));run(g,mix(14,5.4,k)+go*13,4.4+Math.sin(t*2)*.2+go*5,-6,-.4,w?'shock':'trick',dt,t);g.visible=t0>TC-.05&&go<1;
+      sg.forEach((s,i)=>{const a=TS+.1+i*.45,p=es(cl((t0-a)/.25)),h=(X.pt?.86:1.1)*Math.max(.01,p);s.visible=t0>a&&t0<TO;s.scale.set(h*s.userData.r,h,1);if(t0>a)once('p'+i,()=>beep(700+i*160,.09,'triangle',.07),a+1);});
+      const ww=t0>TO+.1,en=(q,l=.8)=>es(cl((t0-q)/l));[[A.to,-3.3,2.6,0,'command',.5,-1],[A.ho,3.3,2.6,.15,'guard',-.6,1],[A.ma,0,3.4,.3,'hack',.1,-1]].forEach(([m,x,z,d,n,ry,q],i)=>{const e=en(TD+d);run(m,mix(q*16,x,e),0,z,e<1?-q*1.4:ww?-x*.05:ry,e<1?'run':ww?['cheer','dance','jump'][i]:n,dt,t);m.visible=t0>TD-.3;});{const e=en(TD+.45);bot5(A.bo,dt,t,{up:ww,y:ww?Math.abs(Math.sin(t*6))*.3:0});A.bo.position.set(5.9,(1-e)*9+.3,2.2);A.bo.rotation.y=(1-e)*8-.2;A.bo.visible=e>0;}if(t0>TD)once('d',()=>chord([392,523,659,784],.13,'square',.05,80),TS);}};})();
