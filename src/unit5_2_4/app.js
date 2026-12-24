@@ -9,7 +9,7 @@ const LINES=[
  {w:'bandi',t:'이번 사건은 <b>5학년 2학기 4단원, 소수의 곱셈</b>! 소수점을 제자리로!'}];
 /*@STAGES*/
 const STAGES=[
- {id:'story',type:'story',t:'사건 접수',d:'사라진 소수점',c:'#f5a400',icon:'mail',ch:'출발'},
+ {id:'story',type:'story',t:'사건 접수',d:'눈꽃 마을 소동',c:'#f5a400',icon:'mail',ch:'출발'},
  {id:'man',type:'man',t:'(소수)×(자연수)',d:'2~3차시 · 개념 파일',c:'#e0456a',icon:'file',pic:'0.4×3',ch:'2~3차시',msg:'코코아 0.4 L씩 세 잔! 0.1이 몇 개인지 세어 봐요. 미션 4개'},
  {id:'man2',type:'man',t:'(자연수)×(소수)',d:'4~5차시 · 개념 파일',c:'#e08a1e',icon:'file',pic:'40×0.7',ch:'4~5차시',msg:'0.7배는 얼마일까? 커질지 작아질지 어림도 해요. 미션 4개'},
  {id:'man3',type:'man',t:'(소수)×(소수)',d:'6~7차시 · 개념 파일',c:'#3a8df0',icon:'file',pic:'0.6×0.4',ch:'6~7차시',msg:'100칸 얼음판을 잘라 소수끼리의 곱을 알아봐요. 미션 5개'},

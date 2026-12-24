@@ -2,7 +2,7 @@ import os
 import g5
 SKY="{top:0x1a2a6a,mid:0x6a90e8,bot:0x3a5ab0,disc:0,stars:.8,cloud:.5,hemi:[0xffffff,0x6a88c8,.86],sunC:0xfff0e0,sunI:.6,sun:[-4,9,6],fog:[0x5a80d0,24,72]}"
 def build():
-    return g5.make(os.path.dirname(os.path.abspath(__file__))+'/',dict(key='5-2-4',term='5학년 2학기',n=4,name='사라진 소수점',title='소수의 곱셈',sub='소수점, 네 자리는 어디니?',ro=False,
+    return g5.make(os.path.dirname(os.path.abspath(__file__))+'/',dict(key='5-2-4',term='5학년 2학기',n=4,name='눈꽃 마을 소동',title='소수의 곱셈',sub='소수점, 네 자리는 어디니?',ro=False,
       search='초등 5학년 2학기 4단원 소수의 곱셈 수학 게임 앱입니다. 소수와 자연수의 곱셈, 소수끼리의 곱셈, 곱의 소수점 위치를 개념 파일과 3D 눈꽃 마을 게임으로 배워요.',
       tabs=[('ar','0.01칸 얼음판'),('pt','소수점 자리'),('tn','10배와 0.1배')],advBg='#2a4a9a',isle=['0xd0e4ff','0xff8fb0'],lobbySky=SKY,mapSky=SKY,
       guides=['tori','mau','bot'],villain=('grim','괴도 그믐','괴도 체포'),doctor='소수의 곱셈 박사',

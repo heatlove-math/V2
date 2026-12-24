@@ -872,6 +872,7 @@ function wrongWhy(q,j,reveal){if(!q)return '';const w=j!=null&&j>=0&&j!==q.ans&&
 const optTxt=(q,k)=>k==null||k<0?'시간 초과':/<svg/.test(q.opts[k])?'①②③④'[k]+' 그림':q.opts[k];
 function reviewHTML(list){if(!list||!list.length)return '<p class="revok">틀린 문제는 없었어요!</p>';return `<details class="rev"><summary>틀린 문제 다시 보기 (${list.length})</summary>${list.slice(-8).map(r=>`<div class="ri"><div class="rq">${r.q}</div><div class="ra">내 답 <s>${esc(r.mine)}</s> → 정답 <b>${esc(r.right)}</b></div>${r.why?`<div class="rw">${r.why}</div>`:''}</div>`).join('')}</details>`;}
 function hintHTML(q){return `<h3>힌트</h3><p>${q.hint}</p><div style="text-align:right"><button class="btn p" id="hclose">닫기</button></div>`;}
+if(/[?&]t=/.test(location.search))window.__qg=(k,D)=>QG[k](D);
 /* ================= 5학년 공용: 식의 칸 구분 ================= */
 const isN=x=>typeof x==='number',isO=x=>x==='+'||x==='−'||x==='×'||x==='÷';
 /* 한 줄에 들어가는 글자 크기 */
