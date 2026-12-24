@@ -891,8 +891,8 @@ function pick3(ans,gens){const set=new Set([ans]);let g=0;while(set.size<3&&g<80
 function rowDigits(s,j){s=strip(s);const n=s.length;let h='<div class="crow">';for(let k=0;k<n;k++){const pow=n-1-k,c=j<0?'':(k<j?'same':k===j?'diff':'');h+=`<span class="cd ${c}">${s[k]}</span>`;if(pow%4===0&&pow>0)h+=`<span class="cd sep">${UNIT[pow/4]}</span>`;}return h+'</div>';}
 function markNum(s,idx){let h='';const n=s.length;for(let k=0;k<n;k++){h+=k===idx?`<mark>${s[k]}</mark>`:s[k];const r=n-1-k;if(r>0&&r%3===0)h+=',';}return h;}
 function makeQ(type,n){const s=randNum(n);
-  if(type==='A'){const o=pick3(s,[()=>moveZero(s),()=>addZero(s),()=>changeDigit(s)]);return {type:'수로 쓰기',text:esc(readKo(s))+'<small>을(를) 수로 쓰면?</small>',opts:o.map(fmt),ans:o.indexOf(s),num:s,raw:o};}
-  if(type==='B'){const o=pick3(s,[()=>moveZero(s),()=>changeDigit(s)]);return {type:'읽기',text:esc(fmt(s))+'<small>을(를) 바르게 읽은 것은?</small>',opts:o.map(readKo),ans:o.indexOf(s),num:s,raw:o};}
+  if(type==='A'){const o=pick3(s,[()=>moveZero(s),()=>addZero(s),()=>changeDigit(s)]);return {type:'수로 쓰기',text:esc(readKo(s))+'<small>'+josa_(readKo(s),'을','를')+' 수로 쓰면?</small>',opts:o.map(fmt),ans:o.indexOf(s),num:s,raw:o};}
+  if(type==='B'){const o=pick3(s,[()=>moveZero(s),()=>changeDigit(s)]);return {type:'읽기',text:esc(fmt(s))+'<small>'+josa_(fmt(s),'을','를')+' 바르게 읽은 것은?</small>',opts:o.map(readKo),ans:o.indexOf(s),num:s,raw:o};}
   if(type==='C'){let i;do{i=ri(0,n-2)}while(s[i]==='0');const p=n-1-i,ans=s[i]+'0'.repeat(p);const o=pick3(ans,[()=>s[i]+'0'.repeat(p+1),()=>s[i]+'0'.repeat(Math.max(0,p-1)),()=>s[i]+'0'.repeat(p+2)]);
     return {type:'자릿값',text:markNum(s,i)+'<small>에서 밑줄 친 숫자가 나타내는 값은?</small>',opts:o.map(fmt),ans:o.indexOf(ans),num:s,raw:o,pos:i};}
   if(type==='D'){n=Math.max(n,7);const s2=randNum(n),p=ri(4,n-3),st=10n**BigInt(p),a=BigInt(s2),seq=[a,a+st,a+2n*st],ans=(a+3n*st).toString();const o=pick3(ans,[()=>(a+2n*st+st*10n).toString(),()=>(a+2n*st+st/10n).toString(),()=>(a+4n*st).toString()]);
@@ -1465,6 +1465,14 @@ function toastIn(el,t,c='#fff'){el.textContent=t;el.style.color=c;el.classList.r
 function flashIn(el,c){el.style.transition='none';el.style.background=c;el.style.opacity=.55;void el.offsetWidth;el.style.transition='opacity .4s';el.style.opacity=0;}
 function chipHTML(pl,val){return `<div class="chip" style="background:${PCOL[pl.idx]}"><img src="${thumbOf(pl.p)}" alt="">${pl.cpu?'봇':(pl.idx+1)+'P'} ${val}</div>`;}
 function rankHTML(list,valFn){const s=[...list].sort((a,b)=>b.score-a.score);return `<div class="rank">${s.map((pl,k)=>`<div class="${k===0?'first':''}"><span class="no">${k+1}</span><img src="${thumbOf(pl.p)}" alt=""><span>${list.length>1?(pl.idx+1)+'P ':''}${esc(pl.p.name)}</span><span class="sc">${valFn(pl)}</span></div>`).join('')}</div>`;}
+/* 받침에 맞는 조사만 돌려준다: josa_(24,'을','를') */
+window.josa_=(w,a,b)=>{const s=String(w).replace(/<[^>]*>/g,'').trim(),l=s[s.length-1]||'',c=s.charCodeAt(s.length-1),ro=a==='으로',t=c>=48&&c<=57?(ro?'036':'013678').includes(l):c>=0xAC00&&c<=0xD7A3?((c-0xAC00)%28>0&&!(ro&&(c-0xAC00)%28===8)):false;return t?a:b;};
+/* 화면 글의 숫자(분수는 분자) 뒤 조사를 읽는 소리에 맞춘다: 12을 → 12를, 3로 → 3으로 */
+(()=>{const P=[['을','를'],['은','는'],['이','가'],['과','와'],['으로','로']],M={};P.forEach(p=>{M[p[0]]=p;M[p[1]]=p;});const J='(으로|로|을|를|은|는|이|가|과|와)(?=[\\s,.!?…]|$)',R=new RegExp('(\\d)'+J,'g'),H=new RegExp('^'+J),fix=(d,j)=>window.josa_(d,...M[j]);
+  const num=e=>{while(e){if(e.nodeType===3){const t=e.textContent;if(!t)return null;const m=t.match(/(\d)$/);return m?m[1]:null;}if(e.nodeType!==1||/^(svg|BUTTON|SMALL|BR|DIV|P)$/i.test(e.tagName))return null;const k=String(e.className);if(/^m?fr|frac/.test(k)){const f=e.firstElementChild;const m=f&&f.textContent.trim().match(/(\d)$/);return m&&!f.querySelector('*')?m[1]:null;}e=e.lastChild;}return null;};
+  const txt=n=>{let t=n.data;if(!t||t.length>400||!/[을를은는이가과와로]/.test(t))return;const pe=n.parentElement;if(!pe||/^(SCRIPT|STYLE|TEXTAREA)$/.test(pe.tagName)||pe.closest('svg'))return;let u=t.replace(R,(a,d,j,i)=>d+fix(d,j));const h=u.match(H);if(h){let q=n.previousSibling;const d=q&&num(q);if(d)u=fix(d,h[1])+u.slice(h[1].length);}if(u!==t)n.data=u;};
+  const go=n=>{if(n.nodeType===3){txt(n);return;}if(n.nodeType!==1||n.tagName==='CANVAS')return;const w=document.createTreeWalker(n,4);let c;while(c=w.nextNode())txt(c);};
+  const st=()=>{go(document.body);new MutationObserver(L=>{for(const m of L)m.type==='characterData'?txt(m.target):m.addedNodes.forEach(go);}).observe(document.body,{childList:true,subtree:true,characterData:true});};document.body?st():addEventListener('DOMContentLoaded',st);})();
 /* ================= 그래픽 엔진: 빛 번짐 · 그림자 · 하늘 · 배경 소품 ================= */
 const Gfx=(()=>{
   const Q=(/[?&]q=(\w+)/.exec(location.search)||[])[1];let level=0,acc=0,cnt=0;const LV=[{dpr:2,post:1,sh:1024},{dpr:1.5,post:1,sh:1024},{dpr:1.25,post:1,sh:512},{dpr:1,post:0,sh:0}];
@@ -2173,7 +2181,7 @@ const Daily=(()=>{let qs=[],k=0,res=[],reward=false;const today=()=>{const d=new
     if(ok){E.n++;chord([659,784,1047]);}else{E.hp--;beep(180,.2,'sawtooth',.06);}
     $('dexp').innerHTML=`<div class="exp"><b>${ok?'정답!':c<0?'시간이 끝났어요!':'아쉬워요!'}</b> ${ok?'':`정답: <b>${esc(q.opts[q.ans])}</b><br><span style="font-size:14px">${wrongWhy(q,c,false)}</span>`}</div><button class="gbtn" id="eNext" style="width:100%;margin-top:10px">${E.hp>0?'다음 문제':'결과 보기'}</button>`;$('eNext').onclick=nextE;}
   $('dwrap').addEventListener('click',ev=>{const b=ev.target.closest('[data-e]');if(!b||b.disabled||!E)return;answerE(+b.dataset.e);});
-  function timerE(){E.done=false;E.tmax=Math.max(16,30-Math.floor(E.n/3));E.left=E.tmax;let lt=performance.now();const tick=now=>{if(VIEW!=='endless'||E.done)return;E.left-=(now-lt)/1000;lt=now;const bar=$('etime'),tx=$('etimeN');if(bar){bar.style.width=Math.max(0,E.left/E.tmax*100)+'%';bar.style.background=E.left<4?'#ff5f6d':'#ff8fc7';}if(tx)tx.textContent=Math.ceil(Math.max(0,E.left))+'초';if(E.left<=0){answerE(-1);return;}E.raf=requestAnimationFrame(tick);};E.raf=requestAnimationFrame(tick);}
+  function timerE(){E.done=false;E.tmax=Math.max(24,34-Math.floor(E.n/4));E.left=E.tmax;let lt=performance.now();const tick=now=>{if(VIEW!=='endless'||E.done)return;E.left-=(now-lt)/1000;lt=now;const bar=$('etime'),tx=$('etimeN');if(bar){bar.style.width=Math.max(0,E.left/E.tmax*100)+'%';bar.style.background=E.left<4?'#ff5f6d':'#ff8fc7';}if(tx)tx.textContent=Math.ceil(Math.max(0,E.left))+'초';if(E.left<=0){answerE(-1);return;}E.raf=requestAnimationFrame(tick);};E.raf=requestAnimationFrame(tick);}
   return {start,endless};})();
 
 /* ================= 개념 도구 + 탐구 미션 ================= */
@@ -2188,7 +2196,7 @@ const Tool=(()=>{let S={mode:'pv',digits:Array(16).fill(0),sel:4,step:4,hops:[],
       h+=`<div class="gval">${v?`<span style="border-color:${GCOL[3-g]}">${v}${nm==='일'?'':nm}</span>`:''}</div></div>`;});$('board').innerHTML=h;}
   function drawSide(){const el=$('side');
     if(S.mode==='pv'){const i=S.sel,pow=15-i,d=S.digits[i],val=d?String(d)+'0'.repeat(pow):'0';
-      el.innerHTML=`<h2>선택한 숫자 알아보기</h2><div class="note">숫자 <b>${d}</b>은(는) <b>${placeName(pow)}의 자리</b> 숫자이고,<br><b>${fmt(val)}</b>${d?` (${readKo(val)})`:''}을(를) 나타내요.</div>
+      el.innerHTML=`<h2>선택한 숫자 알아보기</h2><div class="note">숫자 <b>${d}</b>${josa_(d,'은','는')} <b>${placeName(pow)}의 자리</b> 숫자이고,<br><b>${fmt(val)}</b>${d?` (${readKo(val)})`:''}을(를) 나타내요.</div>
       <p>같은 숫자라도 <b>어느 자리에 있느냐</b>에 따라 값이 달라요. 한 칸 왼쪽으로 가면 10배가 돼요.</p><div class="note">큰 수는 <b>오른쪽부터 4자리씩</b> 끊어서 <b>만, 억, 조</b>를 붙여 읽어요.<br>${esc(fmt(numStr()))} → ${esc(mixKo(numStr()))}</div>
       <div class="ctl"><button id="x10">10배 하기</button><button id="d10">10으로 나누기</button></div>`;}
     else if(S.mode==='hop'){const steps=[4,5,6,7,8,9,10,11,12];
@@ -2545,7 +2553,7 @@ const Bell=(()=>{
     {t:[['10000'],['만'],['1000이 10개'],['천 원 10장'],['9999보다 1 큰 수']],f:[['1000',1000],['9999',9999],['천 원 9장',9000],['100이 10개',1000],['십만',100000],['1000이 9개',9000]]},
     {t:[['1000이 10개'],['9999보다 1 큰 수'],['9990보다 10 큰 수'],['9900보다 100 큰 수'],['오천 원 2장'],['일만'],['천 원 10장']],f:[['1000이 100개',100000],['9999보다 10 큰 수',10009],['9000보다 100 큰 수',9100],['오천 원 3장',15000],['천 원 9장',9000],['9990보다 1 큰 수',9991]]},
     {t:[['100이 100개'],['10이 1000개'],['9000보다 1000 큰 수'],['9990보다 10 큰 수'],['오천 원 2장'],['천 원 8장과 이천 원'],['1이 10000개']],f:[['100이 10개',1000],['10이 100개',1000],['9900보다 10 큰 수',9910],['천 원 8장과 천 원',9000],['오천 원 1장과 천 원 4장',9000],['1000이 11개',11000],['9999보다 10 큰 수',10009]]}];
-  const WIN=[3.2,2.6,2.0],CPUT=[[1.5,2.4],[1.0,1.8],[.6,1.2]],CPUMISS=[.12,.07,.03],GOAL=[5,6,7],MAXC=/[?&]t=2/.test(location.search)?6:26;
+  const WIN=[5.2,4.8,4.4],CPUT=[[2.8,4.2],[2.3,3.7],[1.9,3.2]],CPUMISS=[.12,.07,.03],GOAL=[5,6,7],MAXC=/[?&]t=2/.test(location.search)?6:26;
   const after=(ms,f)=>setTimeout(()=>{if(!G.over&&VIEW==='bell')f();},ms);
   function anim(fn){anims.push({fn,t:0});}
   function build(){v=getV();if(!v){$('belload').textContent='3D 그래픽을 불러오지 못했어요.';return false;}T=v.T;const {rb,toon,emi}=v;renderer=v.renderer(cv);scene=new T.Scene();scene.background=new T.Color(0x0a0d2c);scene.fog=new T.Fog(0x0a0d2c,16,34);
@@ -2614,7 +2622,7 @@ const Bell=(()=>{
     const ft=$('bellToast');clearTimeout(ft._t);ft._t=setTimeout(()=>ft.classList.remove('on'),2100);
     after(2000,()=>{PL.forEach(Q=>{if(Q!==P&&Q.frozen){Q.frozen=false;const b=document.querySelector(`[data-b="${Q.idx}"]`);if(b)b.classList.remove('frozen');}});if(!c.ok){anim(tt=>{card.position.y=2.3-tt*5;card.rotation.z=tt*4;if(tt>.5){card.visible=false;return false;}});}after(c.ok?0:500,next);});
     if(!c.ok)after(1900,()=>{P.frozen=false;const b=document.querySelector(`[data-b="${P.idx}"]`);if(b)b.classList.remove('frozen');});}
-  function miss(){G.live=false;const c=G.cur;if(c.ok){G.miss.push({q:`카드 '${c.head==='이 카드는 10000일까?'?c.txt:c.head}'`,mine:'종을 안 침',right:c.right,why:c.missMsg});toastIn($('bellToast'),`아무도 안 쳤어요! ${c.missMsg}`,'#ffe27a');const ft=$('bellToast');clearTimeout(ft._t);ft._t=setTimeout(()=>ft.classList.remove('on'),1900);beep(300,.2,'triangle',.05);}
+  function miss(){G.live=false;const c=G.cur;if(!c)return;if(c.ok){G.miss.push({q:`카드 '${c.head==='이 카드는 10000일까?'?c.txt:c.head}'`,mine:'종을 안 침',right:c.right,why:c.missMsg});toastIn($('bellToast'),`아무도 안 쳤어요! ${c.missMsg}`,'#ffe27a');const ft=$('bellToast');clearTimeout(ft._t);ft._t=setTimeout(()=>ft.classList.remove('on'),1900);beep(300,.2,'triangle',.05);}
     anim(tt=>{card.rotation.y=tt*14;card.scale.setScalar(Math.max(0,1-tt*2.2));if(tt>.45){card.visible=false;return false;}});after(c.ok?1700:600,next);}
   function wave(pos,col){const m=new T.Mesh(new T.RingGeometry(.7,.85,40),new T.MeshBasicMaterial({color:new T.Color(col),transparent:true,opacity:.9,side:T.DoubleSide,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.set(pos.x,.08,pos.z);scene.add(m);anim(tt=>{m.scale.setScalar(1+tt*5);m.material.opacity=.9*(1-tt/.6);if(tt>.6){scene.remove(m);return false;}});}
   function addPile(P){const m=new T.Mesh(new T.BoxGeometry(1.0,.05,.66),v.toon(PCOL[P.idx]?new T.Color(PCOL[P.idx]).getHex():0xffffff));m.position.y=P.pile.children.length*.06;m.rotation.y=(Math.random()-.5)*.3;P.pile.add(m);}
@@ -2675,7 +2683,7 @@ const Tower=(()=>{
     $('tov').hidden=true;startFloor(true);last=performance.now();cancelAnimationFrame(raf);loop();Music.play();}
   function placeCh(n){const p=fpos(n);ch.position.set(p.x,p.y+.15,p.z);ch.rotation.y=Math.atan2(p.x,p.z);}
   function diff(){return Ramp.D(G.floor-1,4,11);}
-  function startFloor(first){const n=G.floor,boss=n%5===0;G.need=boss?5:3;G.solved=0;G.tmax=Math.max(14,(boss?44:32)-n*0.8);G.time=G.tmax;ensure(n);zoneAt(true);
+  function startFloor(first){const n=G.floor,boss=n%5===0;G.need=boss?5:3;G.solved=0;G.tmax=boss?Math.max(56,70-n*.6):Math.max(36,45-n*.5);G.time=G.tmax;ensure(n);zoneAt(true);
     if(first){placeCh(n-1);jumpTo(n,()=>{big(`${n}층`,boss?'보스 층! 5문제':'3문제를 풀어요');nextQ();});}else nextQ();hud();}
   function hud(){$('tFloor').textContent=`${G.floor}층`;$('tDots').innerHTML=Array.from({length:G.need},(_,k)=>`<i class="${k<G.solved?'on':''}"></i>`).join('');$('tHearts').innerHTML=[0,1,2].map(k=>HEART(k<G.hp)).join('');
     $('tBest').textContent=`최고 ${Math.max(G.bestOld,G.floor-1)}층`;}
@@ -2733,6 +2741,8 @@ const Admin=(()=>{const bar=document.createElement('div');bar.id='adminBar';bar.
     else if(a==='gems'){p.stars+=100;p.gems+=100;save();wallet();toastAll('별·보석 +100');}
     else if(a==='clear'){delete PR[p.id];DB.mapAt=0;save();toastAll('단계 기록을 지웠어요');if(VIEW==='adv')drawAdv();}});
   return {sync};})();
+
+if(/[?&]t=/.test(location.search))window.__rq=D=>typeof randQ==='function'?randQ(D):null;
 /* ================= 던전 탈출 (1~4인) ================= */
 const Dungeon=(()=>{
   let v,T,ready=false,running=false,raf=0,renderer,scene,cam,pl,gl,dust,chest,lid,fx,rooms=[],torches=[],ctl=null,PL=[],D=1,N=8,stage=null;
@@ -2915,7 +2925,7 @@ const Snake=(()=>{
     if(solo()){if(n===5){cheer('와! <b>다섯 자리 수</b>야. 이제 <b>만의 자리</b>가 생겼어!');toastIn($('stoast'),'만의 자리!','#8fe3ff');chord([784,988,1175]);}
       else if(n===9){cheer('<b>아홉 자리 수</b>! <b>억의 자리</b>까지 왔어. 4자리씩 끊어 읽어 봐!');toastIn($('stoast'),'억의 자리!','#ff9fcf');chord([784,988,1175,1568]);}
       else if(n===13){cheer('<b>열세 자리 수</b>! 드디어 <b>조의 자리</b>야!');toastIn($('stoast'),'조의 자리!','#ffd166');chord([784,988,1175,1568,1976]);}
-      else if(n>before&&Math.random()<.3)cheer(`숫자 ${d}이(가) <b>일의 자리</b>로 들어오고, 원래 숫자들은 한 자리씩 올라갔어.`);}
+      else if(n>before&&Math.random()<.3)cheer(`숫자 ${d}${josa_(d,'이','가')} <b>일의 자리</b>로 들어오고, 원래 숫자들은 한 자리씩 올라갔어.`);}
     else if(n===5||n===9||n===13)toastIn($('stoast'),`${P.idx+1}P ${n===5?'만':n===9?'억':'조'}의 자리!`,PCOL[P.idx]);
     }
   function cut(P,k){const s=P.s;for(let i=0;i<k&&s.digits.length>1;i++){s.digits.pop();s.segs.pop();const g=s.meshes.pop();fx.burst(g.position.x,.5,g.position.z,[0xffffff,0x8fa8ff],10,5);scene.remove(g);}refresh(s);hud();}
@@ -3009,10 +3019,10 @@ const Boss=(()=>{
     boss=v.villain('dark');boss.position.set(0,0,BZ);boss.scale.setScalar(2);scene.add(boss);ready=true;$('bload').hidden=true;resize();return true;}
   function begin(players,d,st){if(!ready&&!build())return;stage=st;D=d;PL.forEach(P=>scene.remove(P.mesh));anims.forEach(a=>a.kill&&a.kill());anims=[];
     PL=players.map((pp,i)=>{const m=v.character(pp.p.look);m.scale.setScalar(.95);const x=players.length===1?0:-3+i*(6/(players.length-1));m.position.set(x*.9,0,1.6);m.rotation.y=Math.PI;scene.add(m);return Object.assign(pp,{score:0,mesh:m,jump:0,hurt:0});});
-    G={env:G.env,floor:G.floor,rl:G.rl,miss:[],combo:0,rage:false,en:30,hp:(4+2*PL.length)*100,max:(4+2*PL.length)*100,trail:1,hearts:2+PL.length,maxH:2+PL.length,turn:0,lock:false,over:false,time:0,tmax:[0,30,20][D]};boss.scale.setScalar(2);boss.visible=true;
+    G={env:G.env,floor:G.floor,rl:G.rl,miss:[],combo:0,rage:false,en:30,hp:(4+2*PL.length)*100,max:(4+2*PL.length)*100,trail:1,hearts:2+PL.length,maxH:2+PL.length,turn:0,lock:false,over:false,time:0,tmax:[0,34,30][D]};boss.scale.setScalar(2);boss.visible=true;
     $('bov').hidden=true;$('boss').classList.remove('rage');hud();next();last=performance.now();cancelAnimationFrame(raf);loop();Music.play();}
   function hud(){$('bhp').style.width=(G.hp/G.max*100)+'%';const eb=$('benI');if(eb){eb.style.width=G.en+'%';$('benN').textContent=G.en;$('ben').classList.toggle('full',G.en>=100);}$('bhpN').textContent=`HP ${Math.max(0,G.hp)} / ${G.max}`;$('bHearts').innerHTML=Array.from({length:G.maxH},(_,k)=>HEART(k<G.hearts)).join('');$('bChips').innerHTML=PL.length>1?PL.map(P=>chipHTML(P,P.score)).join(''):'';}
-  function next(){if(G.over)return;const P=PL[G.turn%PL.length],q=randQ(G.rage?Math.min(2,D+1):D);G.q=q;G.P=P;G.lock=false;G.tmax=G.rage?Math.round(([30,30,20][D])*.6):[0,30,20][D];G.time=G.tmax;const b=$('bq');b.hidden=false;
+  function next(){if(G.over)return;const P=PL[G.turn%PL.length],q=randQ(G.rage?Math.min(2,D+1):D);G.q=q;G.P=P;G.lock=false;G.tmax=G.rage?[30,28,26][D]:[0,34,30][D];G.time=G.tmax;const b=$('bq');b.hidden=false;
     b.innerHTML=`<div class="turn" style="background:${PL.length>1?PCOL[P.idx]:'#ecebff'}"><img src="${thumbOf(P.p)}" alt="">${PL.length>1?(P.idx+1)+'P ':''}${esc(P.p.name)} 차례 · ${q.type}</div><div class="qtext">${q.text}</div><div class="ch">${q.opts.map((o,i)=>`<button data-c="${i}" class="o${i}${/^[\d,]+$/.test(o)?o.length>14?' xl':o.length>9?' lg':'':''}">${esc(o)}</button>`).join('')}</div>${G.tmax?'<div class="btimer"><i id="btime"></i></div>':''}<div id="bexp"></div>`;
     P.mesh.userData.focus=1;}
   $('bq').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b||G.lock)return;answer(+b.dataset.c);});
@@ -3182,7 +3192,7 @@ const Dash=(()=>{const RANK=[[0,'새싹 탐험가'],[10,'용감한 탐험가'],[
     const sk=Object.entries(p.sk||{}).filter(([q])=>q.startsWith(UNIT_KEY+'|')).map(([q,a])=>({n:q.split('|')[1],a:a[0],b:a[1],p:Math.round(a[0]/a[1]*100)})).sort((a,b)=>b.p-a.p),en=sk.filter(q=>q.b>=3),lo=en.length?en[en.length-1]:null,hi=en[0];
     $('dashIn').innerHTML=`<div class="dtop"><div class="hero" id="dHero"></div><div><h2>${esc(p.name)}</h2><span class="drank">${RANK[k][1]}</span><div class="dxp"><i style="width:${Math.max(4,xp)}%"></i></div><small>${nx?`다음 칭호 '${nx[1]}'까지 ${nx[0]-all}점`:'최고 칭호를 얻었어요!'}</small><div class="dwal"><span>${STAR(22)}${p.stars}</span><span>${GEM(20)}${p.gems}</span></div></div></div>
       <div class="dsec">${UINFO.n}단원 탐험 <small>⭐ ${tot} / ${max} · ${Math.round(tot/max*100)}%</small></div><div class="dles">${by.map(g=>{const ok=g.l.every(x=>stageStars(p.id,x.id)>0),now=cur&&g.l.includes(cur);return `<div class="r${ok?' ok':''}${now?' now':''}"><span class="c">${g.c}</span><span><b>${g.l[0].t}</b>${g.l.slice(1).map(x=>`<span class="g">🎮 ${x.t}</span>`).join('')}</span><span class="st">${g.l.map(x=>`<span style="display:block">${stars(stageStars(p.id,x.id))}</span>`).join('')}</span></div>`;}).join('')}</div>
-      <div class="dsec">나의 실력 <small>게임에서 처음 고른 답 기준</small></div><div class="dsk">${sk.length?sk.map(q=>`<div class="k"><span>${q.n}</span><div class="b"><i style="width:${Math.max(4,q.p)}%;background:${q.p>=80?'#7be07a':q.p>=50?'#ffc94a':'#ff8a8a'}"></i></div><em>${q.p}% <small style="opacity:.7">${q.a}/${q.b}</small></em></div>`).join('')+(lo?`<p>${lo.p<80?`💪 <b>${lo.n}</b>을(를) 조금 더 연습해 볼까요?`:'🌟 모든 유형을 아주 잘해요!'}${hi&&hi!==lo&&hi.p>=80?` <b>${hi.n}</b>은(는) 자신 있어요!`:''}</p>`:'<p>3문제 이상 풀면 잘하는 것을 알려 줘요.</p>'):'<p>던전, 보스, 무한의 탑, 오늘의 도전에서 문제를 풀면 유형별 실력이 여기에 나타나요!</p>'}</div>
+      <div class="dsec">나의 실력 <small>게임에서 처음 고른 답 기준</small></div><div class="dsk">${sk.length?sk.map(q=>`<div class="k"><span>${q.n}</span><div class="b"><i style="width:${Math.max(4,q.p)}%;background:${q.p>=80?'#7be07a':q.p>=50?'#ffc94a':'#ff8a8a'}"></i></div><em>${q.p}% <small style="opacity:.7">${q.a}/${q.b}</small></em></div>`).join('')+(lo?`<p>${lo.p<80?`💪 <b>${lo.n}</b>${josa_(lo.n,'을','를')} 조금 더 연습해 볼까요?`:'🌟 모든 유형을 아주 잘해요!'}${hi&&hi!==lo&&hi.p>=80?` <b>${hi.n}</b>${josa_(hi.n,'은','는')} 자신 있어요!`:''}</p>`:'<p>3문제 이상 풀면 잘하는 것을 알려 줘요.</p>'):'<p>던전, 보스, 무한의 탑, 오늘의 도전에서 문제를 풀면 유형별 실력이 여기에 나타나요!</p>'}</div>
       <div class="dsec">나의 기록</div><div class="dstat"><div><b>${s.towerBest||0}층</b>무한의 탑</div><div><b>${s.duelWins||0}번</b>대결 승리</div><div><b>${s.dailyDays||0}일</b>오늘의 도전</div><div><b>${Object.keys(p.ach||{}).length}개</b>모은 배지</div></div>
       <div class="dbot"><button class="gbtn b" data-go="lobby">로비</button><button class="gbtn" data-go="adv">${cur?`${tot?'이어서':'탐험'} 시작!<small>${cur.ch} · ${cur.t}</small>`:'모험 지도로'}</button></div>`;Hero.mount($('dHero'),p.look,'hello');}
   $('dSwap').onclick=()=>{location.hash='title';setTimeout(()=>{Title.show(true);$('title').classList.add('t-logo','t-done');Title.who();},60);};

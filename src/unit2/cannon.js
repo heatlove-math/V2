@@ -15,7 +15,7 @@ const Cannon=makeTurn((()=>{const R=5.2,CY=1.5,TOL=[5,5,7];let board,btex,arm,ba
     else{X.bad(P);fx.burst(h.x,h.y,.6,[0x9aa3c6,0xffffff],16,4);G.miss.push({q:`${Q.left?'왼쪽':'오른쪽'} 변에서 ${Q.d}° 겨누기`,mine:Math.round(Q.left?180-th:th)+'°',right:Q.d+'°',why:Math.abs(a-(180-th))<=tol?`시작하는 변이 반대예요. <b>빨간 변</b>에서부터 벌려요.`:`${Math.round(err)}° 차이가 났어요. 90°를 기준으로 얼마나 벌어질지 생각해 봐요.`});
       X.toast(`${Math.round(Q.left?180-th:th)}°를 겨눴어요. ${Q.d}°는 <b>여기!</b>`,'#ff8fa0',2600);vill.userData.laugh=1.6;}X.after(err<=tol?1700:2600,X.next);}
   function pop(X){const g=balloon,b=g.userData.b;b.visible=false;const y=g.position.y;X.anim((tt,dt)=>{g.position.y=y+tt*1.5-tt*tt*9;vill.rotation.z+=dt*9;if(tt>1.3){g.visible=false;return false;}});}
-  return {id:'cannon',solo:10,time:[25,20,15],stars:[60,130,200],win:'명사수!',winMulti:'가장 정확하게 겨눈 탐험가예요!',intro:()=>'말한 각도만큼 대포를 돌려 <b>삐딱이 풍선</b>을 맞혀요!',
+  return {id:'cannon',solo:10,time:[28,26,24],stars:[60,130,200],win:'명사수!',winMulti:'가장 정확하게 겨눈 탐험가예요!',intro:()=>'말한 각도만큼 대포를 돌려 <b>삐딱이 풍선</b>을 맞혀요!',
     build(X){const {v,T,scene}=X,{toon,emi,rb}=v,P=v.props;scene.userData.groundY=-.1;plat=new T.Group();scene.add(plat);
       const top=new T.Mesh(new T.CylinderGeometry(8.2,7.6,.8,40),new T.MeshToonMaterial({color:0xcdb8f0,map:(()=>{const q=v.tex('stone').clone();q.needsUpdate=true;q.repeat.set(9,9);return q;})()}));top.position.y=-.4;scene.add(top);const rk=new T.Mesh(new T.ConeGeometry(7.4,9,12),toon(0x9a7ac0));rk.rotation.x=Math.PI;rk.position.y=-5.2;scene.add(rk);
       for(let i=0;i<22;i++){const a=i/22*6.283;if(Math.sin(a)>.75)continue;const q=rb(1,.75,.7,.12,toon(i%2?0xe6d8ff:0xd2bdf5),Math.cos(a)*7.7,.35,Math.sin(a)*7.7,plat);q.rotation.y=-a+Math.PI/2;}

@@ -8,7 +8,7 @@ const Bell=(()=>{
     {t:[['10000'],['만'],['1000이 10개'],['천 원 10장'],['9999보다 1 큰 수']],f:[['1000',1000],['9999',9999],['천 원 9장',9000],['100이 10개',1000],['십만',100000],['1000이 9개',9000]]},
     {t:[['1000이 10개'],['9999보다 1 큰 수'],['9990보다 10 큰 수'],['9900보다 100 큰 수'],['오천 원 2장'],['일만'],['천 원 10장']],f:[['1000이 100개',100000],['9999보다 10 큰 수',10009],['9000보다 100 큰 수',9100],['오천 원 3장',15000],['천 원 9장',9000],['9990보다 1 큰 수',9991]]},
     {t:[['100이 100개'],['10이 1000개'],['9000보다 1000 큰 수'],['9990보다 10 큰 수'],['오천 원 2장'],['천 원 8장과 이천 원'],['1이 10000개']],f:[['100이 10개',1000],['10이 100개',1000],['9900보다 10 큰 수',9910],['천 원 8장과 천 원',9000],['오천 원 1장과 천 원 4장',9000],['1000이 11개',11000],['9999보다 10 큰 수',10009]]}];
-  const WIN=[3.2,2.6,2.0],CPUT=[[1.5,2.4],[1.0,1.8],[.6,1.2]],CPUMISS=[.12,.07,.03],GOAL=[5,6,7],MAXC=/[?&]t=2/.test(location.search)?6:26;
+  const WIN=[5.2,4.8,4.4],CPUT=[[2.8,4.2],[2.3,3.7],[1.9,3.2]],CPUMISS=[.12,.07,.03],GOAL=[5,6,7],MAXC=/[?&]t=2/.test(location.search)?6:26;
   const after=(ms,f)=>setTimeout(()=>{if(!G.over&&VIEW==='bell')f();},ms);
   function anim(fn){anims.push({fn,t:0});}
   function build(){v=getV();if(!v){$('belload').textContent='3D 그래픽을 불러오지 못했어요.';return false;}T=v.T;const {rb,toon,emi}=v;renderer=v.renderer(cv);scene=new T.Scene();scene.background=new T.Color(0x0a0d2c);scene.fog=new T.Fog(0x0a0d2c,16,34);
@@ -77,7 +77,7 @@ const Bell=(()=>{
     const ft=$('bellToast');clearTimeout(ft._t);ft._t=setTimeout(()=>ft.classList.remove('on'),2100);
     after(2000,()=>{PL.forEach(Q=>{if(Q!==P&&Q.frozen){Q.frozen=false;const b=document.querySelector(`[data-b="${Q.idx}"]`);if(b)b.classList.remove('frozen');}});if(!c.ok){anim(tt=>{card.position.y=2.3-tt*5;card.rotation.z=tt*4;if(tt>.5){card.visible=false;return false;}});}after(c.ok?0:500,next);});
     if(!c.ok)after(1900,()=>{P.frozen=false;const b=document.querySelector(`[data-b="${P.idx}"]`);if(b)b.classList.remove('frozen');});}
-  function miss(){G.live=false;const c=G.cur;if(c.ok){G.miss.push({q:`카드 '${c.head==='이 카드는 10000일까?'?c.txt:c.head}'`,mine:'종을 안 침',right:c.right,why:c.missMsg});toastIn($('bellToast'),`아무도 안 쳤어요! ${c.missMsg}`,'#ffe27a');const ft=$('bellToast');clearTimeout(ft._t);ft._t=setTimeout(()=>ft.classList.remove('on'),1900);beep(300,.2,'triangle',.05);}
+  function miss(){G.live=false;const c=G.cur;if(!c)return;if(c.ok){G.miss.push({q:`카드 '${c.head==='이 카드는 10000일까?'?c.txt:c.head}'`,mine:'종을 안 침',right:c.right,why:c.missMsg});toastIn($('bellToast'),`아무도 안 쳤어요! ${c.missMsg}`,'#ffe27a');const ft=$('bellToast');clearTimeout(ft._t);ft._t=setTimeout(()=>ft.classList.remove('on'),1900);beep(300,.2,'triangle',.05);}
     anim(tt=>{card.rotation.y=tt*14;card.scale.setScalar(Math.max(0,1-tt*2.2));if(tt>.45){card.visible=false;return false;}});after(c.ok?1700:600,next);}
   function wave(pos,col){const m=new T.Mesh(new T.RingGeometry(.7,.85,40),new T.MeshBasicMaterial({color:new T.Color(col),transparent:true,opacity:.9,side:T.DoubleSide,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.set(pos.x,.08,pos.z);scene.add(m);anim(tt=>{m.scale.setScalar(1+tt*5);m.material.opacity=.9*(1-tt/.6);if(tt>.6){scene.remove(m);return false;}});}
   function addPile(P){const m=new T.Mesh(new T.BoxGeometry(1.0,.05,.66),v.toon(PCOL[P.idx]?new T.Color(PCOL[P.idx]).getHex():0xffffff));m.position.y=P.pile.children.length*.06;m.rotation.y=(Math.random()-.5)*.3;P.pile.add(m);}

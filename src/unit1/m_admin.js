@@ -16,3 +16,5 @@ const Admin=(()=>{const bar=document.createElement('div');bar.id='adminBar';bar.
     else if(a==='gems'){p.stars+=100;p.gems+=100;save();wallet();toastAll('별·보석 +100');}
     else if(a==='clear'){delete PR[p.id];DB.mapAt=0;save();toastAll('단계 기록을 지웠어요');if(VIEW==='adv')drawAdv();}});
   return {sync};})();
+
+if(/[?&]t=/.test(location.search))window.__rq=D=>typeof randQ==='function'?randQ(D):null;

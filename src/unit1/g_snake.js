@@ -50,7 +50,7 @@ const Snake=(()=>{
     if(solo()){if(n===5){cheer('와! <b>다섯 자리 수</b>야. 이제 <b>만의 자리</b>가 생겼어!');toastIn($('stoast'),'만의 자리!','#8fe3ff');chord([784,988,1175]);}
       else if(n===9){cheer('<b>아홉 자리 수</b>! <b>억의 자리</b>까지 왔어. 4자리씩 끊어 읽어 봐!');toastIn($('stoast'),'억의 자리!','#ff9fcf');chord([784,988,1175,1568]);}
       else if(n===13){cheer('<b>열세 자리 수</b>! 드디어 <b>조의 자리</b>야!');toastIn($('stoast'),'조의 자리!','#ffd166');chord([784,988,1175,1568,1976]);}
-      else if(n>before&&Math.random()<.3)cheer(`숫자 ${d}이(가) <b>일의 자리</b>로 들어오고, 원래 숫자들은 한 자리씩 올라갔어.`);}
+      else if(n>before&&Math.random()<.3)cheer(`숫자 ${d}${josa_(d,'이','가')} <b>일의 자리</b>로 들어오고, 원래 숫자들은 한 자리씩 올라갔어.`);}
     else if(n===5||n===9||n===13)toastIn($('stoast'),`${P.idx+1}P ${n===5?'만':n===9?'억':'조'}의 자리!`,PCOL[P.idx]);
     }
   function cut(P,k){const s=P.s;for(let i=0;i<k&&s.digits.length>1;i++){s.digits.pop();s.segs.pop();const g=s.meshes.pop();fx.burst(g.position.x,.5,g.position.z,[0xffffff,0x8fa8ff],10,5);scene.remove(g);}refresh(s);hud();}

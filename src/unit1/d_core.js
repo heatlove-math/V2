@@ -22,8 +22,8 @@ function pick3(ans,gens){const set=new Set([ans]);let g=0;while(set.size<3&&g<80
 function rowDigits(s,j){s=strip(s);const n=s.length;let h='<div class="crow">';for(let k=0;k<n;k++){const pow=n-1-k,c=j<0?'':(k<j?'same':k===j?'diff':'');h+=`<span class="cd ${c}">${s[k]}</span>`;if(pow%4===0&&pow>0)h+=`<span class="cd sep">${UNIT[pow/4]}</span>`;}return h+'</div>';}
 function markNum(s,idx){let h='';const n=s.length;for(let k=0;k<n;k++){h+=k===idx?`<mark>${s[k]}</mark>`:s[k];const r=n-1-k;if(r>0&&r%3===0)h+=',';}return h;}
 function makeQ(type,n){const s=randNum(n);
-  if(type==='A'){const o=pick3(s,[()=>moveZero(s),()=>addZero(s),()=>changeDigit(s)]);return {type:'수로 쓰기',text:esc(readKo(s))+'<small>을(를) 수로 쓰면?</small>',opts:o.map(fmt),ans:o.indexOf(s),num:s,raw:o};}
-  if(type==='B'){const o=pick3(s,[()=>moveZero(s),()=>changeDigit(s)]);return {type:'읽기',text:esc(fmt(s))+'<small>을(를) 바르게 읽은 것은?</small>',opts:o.map(readKo),ans:o.indexOf(s),num:s,raw:o};}
+  if(type==='A'){const o=pick3(s,[()=>moveZero(s),()=>addZero(s),()=>changeDigit(s)]);return {type:'수로 쓰기',text:esc(readKo(s))+'<small>'+josa_(readKo(s),'을','를')+' 수로 쓰면?</small>',opts:o.map(fmt),ans:o.indexOf(s),num:s,raw:o};}
+  if(type==='B'){const o=pick3(s,[()=>moveZero(s),()=>changeDigit(s)]);return {type:'읽기',text:esc(fmt(s))+'<small>'+josa_(fmt(s),'을','를')+' 바르게 읽은 것은?</small>',opts:o.map(readKo),ans:o.indexOf(s),num:s,raw:o};}
   if(type==='C'){let i;do{i=ri(0,n-2)}while(s[i]==='0');const p=n-1-i,ans=s[i]+'0'.repeat(p);const o=pick3(ans,[()=>s[i]+'0'.repeat(p+1),()=>s[i]+'0'.repeat(Math.max(0,p-1)),()=>s[i]+'0'.repeat(p+2)]);
     return {type:'자릿값',text:markNum(s,i)+'<small>에서 밑줄 친 숫자가 나타내는 값은?</small>',opts:o.map(fmt),ans:o.indexOf(ans),num:s,raw:o,pos:i};}
   if(type==='D'){n=Math.max(n,7);const s2=randNum(n),p=ri(4,n-3),st=10n**BigInt(p),a=BigInt(s2),seq=[a,a+st,a+2n*st],ans=(a+3n*st).toString();const o=pick3(ans,[()=>(a+2n*st+st*10n).toString(),()=>(a+2n*st+st/10n).toString(),()=>(a+4n*st).toString()]);

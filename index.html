@@ -89,8 +89,8 @@ function pick3(ans,gens){const set=new Set([ans]);let g=0;while(set.size<3&&g<80
 function rowDigits(s,j){s=strip(s);const n=s.length;let h='<div class="crow">';for(let k=0;k<n;k++){const pow=n-1-k,c=j<0?'':(k<j?'same':k===j?'diff':'');h+=`<span class="cd ${c}">${s[k]}</span>`;if(pow%4===0&&pow>0)h+=`<span class="cd sep">${UNIT[pow/4]}</span>`;}return h+'</div>';}
 function markNum(s,idx){let h='';const n=s.length;for(let k=0;k<n;k++){h+=k===idx?`<mark>${s[k]}</mark>`:s[k];const r=n-1-k;if(r>0&&r%3===0)h+=',';}return h;}
 function makeQ(type,n){const s=randNum(n);
-  if(type==='A'){const o=pick3(s,[()=>moveZero(s),()=>addZero(s),()=>changeDigit(s)]);return {type:'수로 쓰기',text:esc(readKo(s))+'<small>을(를) 수로 쓰면?</small>',opts:o.map(fmt),ans:o.indexOf(s),num:s,raw:o};}
-  if(type==='B'){const o=pick3(s,[()=>moveZero(s),()=>changeDigit(s)]);return {type:'읽기',text:esc(fmt(s))+'<small>을(를) 바르게 읽은 것은?</small>',opts:o.map(readKo),ans:o.indexOf(s),num:s,raw:o};}
+  if(type==='A'){const o=pick3(s,[()=>moveZero(s),()=>addZero(s),()=>changeDigit(s)]);return {type:'수로 쓰기',text:esc(readKo(s))+'<small>'+josa_(readKo(s),'을','를')+' 수로 쓰면?</small>',opts:o.map(fmt),ans:o.indexOf(s),num:s,raw:o};}
+  if(type==='B'){const o=pick3(s,[()=>moveZero(s),()=>changeDigit(s)]);return {type:'읽기',text:esc(fmt(s))+'<small>'+josa_(fmt(s),'을','를')+' 바르게 읽은 것은?</small>',opts:o.map(readKo),ans:o.indexOf(s),num:s,raw:o};}
   if(type==='C'){let i;do{i=ri(0,n-2)}while(s[i]==='0');const p=n-1-i,ans=s[i]+'0'.repeat(p);const o=pick3(ans,[()=>s[i]+'0'.repeat(p+1),()=>s[i]+'0'.repeat(Math.max(0,p-1)),()=>s[i]+'0'.repeat(p+2)]);
     return {type:'자릿값',text:markNum(s,i)+'<small>에서 밑줄 친 숫자가 나타내는 값은?</small>',opts:o.map(fmt),ans:o.indexOf(ans),num:s,raw:o,pos:i};}
   if(type==='D'){n=Math.max(n,7);const s2=randNum(n),p=ri(4,n-3),st=10n**BigInt(p),a=BigInt(s2),seq=[a,a+st,a+2n*st],ans=(a+3n*st).toString();const o=pick3(ans,[()=>(a+2n*st+st*10n).toString(),()=>(a+2n*st+st/10n).toString(),()=>(a+4n*st).toString()]);
@@ -663,6 +663,14 @@ function toastIn(el,t,c='#fff'){el.textContent=t;el.style.color=c;el.classList.r
 function flashIn(el,c){el.style.transition='none';el.style.background=c;el.style.opacity=.55;void el.offsetWidth;el.style.transition='opacity .4s';el.style.opacity=0;}
 function chipHTML(pl,val){return `<div class="chip" style="background:${PCOL[pl.idx]}"><img src="${thumbOf(pl.p)}" alt="">${pl.cpu?'봇':(pl.idx+1)+'P'} ${val}</div>`;}
 function rankHTML(list,valFn){const s=[...list].sort((a,b)=>b.score-a.score);return `<div class="rank">${s.map((pl,k)=>`<div class="${k===0?'first':''}"><span class="no">${k+1}</span><img src="${thumbOf(pl.p)}" alt=""><span>${list.length>1?(pl.idx+1)+'P ':''}${esc(pl.p.name)}</span><span class="sc">${valFn(pl)}</span></div>`).join('')}</div>`;}
+/* 받침에 맞는 조사만 돌려준다: josa_(24,'을','를') */
+window.josa_=(w,a,b)=>{const s=String(w).replace(/<[^>]*>/g,'').trim(),l=s[s.length-1]||'',c=s.charCodeAt(s.length-1),ro=a==='으로',t=c>=48&&c<=57?(ro?'036':'013678').includes(l):c>=0xAC00&&c<=0xD7A3?((c-0xAC00)%28>0&&!(ro&&(c-0xAC00)%28===8)):false;return t?a:b;};
+/* 화면 글의 숫자(분수는 분자) 뒤 조사를 읽는 소리에 맞춘다: 12을 → 12를, 3로 → 3으로 */
+(()=>{const P=[['을','를'],['은','는'],['이','가'],['과','와'],['으로','로']],M={};P.forEach(p=>{M[p[0]]=p;M[p[1]]=p;});const J='(으로|로|을|를|은|는|이|가|과|와)(?=[\\s,.!?…]|$)',R=new RegExp('(\\d)'+J,'g'),H=new RegExp('^'+J),fix=(d,j)=>window.josa_(d,...M[j]);
+  const num=e=>{while(e){if(e.nodeType===3){const t=e.textContent;if(!t)return null;const m=t.match(/(\d)$/);return m?m[1]:null;}if(e.nodeType!==1||/^(svg|BUTTON|SMALL|BR|DIV|P)$/i.test(e.tagName))return null;const k=String(e.className);if(/^m?fr|frac/.test(k)){const f=e.firstElementChild;const m=f&&f.textContent.trim().match(/(\d)$/);return m&&!f.querySelector('*')?m[1]:null;}e=e.lastChild;}return null;};
+  const txt=n=>{let t=n.data;if(!t||t.length>400||!/[을를은는이가과와로]/.test(t))return;const pe=n.parentElement;if(!pe||/^(SCRIPT|STYLE|TEXTAREA)$/.test(pe.tagName)||pe.closest('svg'))return;let u=t.replace(R,(a,d,j,i)=>d+fix(d,j));const h=u.match(H);if(h){let q=n.previousSibling;const d=q&&num(q);if(d)u=fix(d,h[1])+u.slice(h[1].length);}if(u!==t)n.data=u;};
+  const go=n=>{if(n.nodeType===3){txt(n);return;}if(n.nodeType!==1||n.tagName==='CANVAS')return;const w=document.createTreeWalker(n,4);let c;while(c=w.nextNode())txt(c);};
+  const st=()=>{go(document.body);new MutationObserver(L=>{for(const m of L)m.type==='characterData'?txt(m.target):m.addedNodes.forEach(go);}).observe(document.body,{childList:true,subtree:true,characterData:true});};document.body?st():addEventListener('DOMContentLoaded',st);})();
 /* ================= 그래픽 엔진: 빛 번짐 · 그림자 · 하늘 · 배경 소품 ================= */
 const Gfx=(()=>{
   const Q=(/[?&]q=(\w+)/.exec(location.search)||[])[1];let level=0,acc=0,cnt=0;const LV=[{dpr:2,post:1,sh:1024},{dpr:1.5,post:1,sh:1024},{dpr:1.25,post:1,sh:512},{dpr:1,post:0,sh:0}];

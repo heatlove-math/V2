@@ -28,7 +28,7 @@ const Tower=(()=>{
     $('tov').hidden=true;startFloor(true);last=performance.now();cancelAnimationFrame(raf);loop();Music.play();}
   function placeCh(n){const p=fpos(n);ch.position.set(p.x,p.y+.15,p.z);ch.rotation.y=Math.atan2(p.x,p.z);}
   function diff(){return Ramp.D(G.floor-1,4,11);}
-  function startFloor(first){const n=G.floor,boss=n%5===0;G.need=boss?5:3;G.solved=0;G.tmax=Math.max(14,(boss?44:32)-n*0.8);G.time=G.tmax;ensure(n);zoneAt(true);
+  function startFloor(first){const n=G.floor,boss=n%5===0;G.need=boss?5:3;G.solved=0;G.tmax=boss?Math.max(56,70-n*.6):Math.max(36,45-n*.5);G.time=G.tmax;ensure(n);zoneAt(true);
     if(first){placeCh(n-1);jumpTo(n,()=>{big(`${n}층`,boss?'보스 층! 5문제':'3문제를 풀어요');nextQ();});}else nextQ();hud();}
   function hud(){$('tFloor').textContent=`${G.floor}층`;$('tDots').innerHTML=Array.from({length:G.need},(_,k)=>`<i class="${k<G.solved?'on':''}"></i>`).join('');$('tHearts').innerHTML=[0,1,2].map(k=>HEART(k<G.hp)).join('');
     $('tBest').textContent=`최고 ${Math.max(G.bestOld,G.floor-1)}층`;}

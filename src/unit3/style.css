@@ -20,3 +20,5 @@
 @media(orientation:landscape){#boss .tgask:has(.gau),#boss .tgask:has(.blk){display:block}#sub .tgask{left:auto;right:calc(var(--sar,0px) + 14px);transform:none;width:min(40vw,340px);bottom:50%;transform:translateY(50%)}#sub .tgask .nums{grid-template-columns:repeat(3,1fr)}#sub .tgtoast{left:34%}#crane .tgask{width:min(60vw,520px)}#pearl .tgask{width:min(70vw,520px)}}
 @media(orientation:landscape) and (max-height:480px){.tgask .nums button{min-height:40px}.tgask{padding:6px 10px 8px}.tgask .ch button{min-height:46px}.tgask .pbt .gbtn{min-height:50px}.tqt.sb b{font-size:28px}.tqt b{font-size:34px}.gears b{font-size:28px}.gears button{height:38px}.tgask .gbtn{min-height:46px}}
 #man .hopbtn .gbtn{white-space:nowrap;padding:8px 18px}
+
+#boss .tgask .ch button{font-size:clamp(16px,4.900vw,21px);padding:6px 4px}

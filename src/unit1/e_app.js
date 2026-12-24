@@ -291,7 +291,7 @@ const Daily=(()=>{let qs=[],k=0,res=[],reward=false;const today=()=>{const d=new
     if(ok){E.n++;chord([659,784,1047]);}else{E.hp--;beep(180,.2,'sawtooth',.06);}
     $('dexp').innerHTML=`<div class="exp"><b>${ok?'정답!':c<0?'시간이 끝났어요!':'아쉬워요!'}</b> ${ok?'':`정답: <b>${esc(q.opts[q.ans])}</b><br><span style="font-size:14px">${wrongWhy(q,c,false)}</span>`}</div><button class="gbtn" id="eNext" style="width:100%;margin-top:10px">${E.hp>0?'다음 문제':'결과 보기'}</button>`;$('eNext').onclick=nextE;}
   $('dwrap').addEventListener('click',ev=>{const b=ev.target.closest('[data-e]');if(!b||b.disabled||!E)return;answerE(+b.dataset.e);});
-  function timerE(){E.done=false;E.tmax=Math.max(16,30-Math.floor(E.n/3));E.left=E.tmax;let lt=performance.now();const tick=now=>{if(VIEW!=='endless'||E.done)return;E.left-=(now-lt)/1000;lt=now;const bar=$('etime'),tx=$('etimeN');if(bar){bar.style.width=Math.max(0,E.left/E.tmax*100)+'%';bar.style.background=E.left<4?'#ff5f6d':'#ff8fc7';}if(tx)tx.textContent=Math.ceil(Math.max(0,E.left))+'초';if(E.left<=0){answerE(-1);return;}E.raf=requestAnimationFrame(tick);};E.raf=requestAnimationFrame(tick);}
+  function timerE(){E.done=false;E.tmax=Math.max(24,34-Math.floor(E.n/4));E.left=E.tmax;let lt=performance.now();const tick=now=>{if(VIEW!=='endless'||E.done)return;E.left-=(now-lt)/1000;lt=now;const bar=$('etime'),tx=$('etimeN');if(bar){bar.style.width=Math.max(0,E.left/E.tmax*100)+'%';bar.style.background=E.left<4?'#ff5f6d':'#ff8fc7';}if(tx)tx.textContent=Math.ceil(Math.max(0,E.left))+'초';if(E.left<=0){answerE(-1);return;}E.raf=requestAnimationFrame(tick);};E.raf=requestAnimationFrame(tick);}
   return {start,endless};})();
 
 /* ================= 개념 도구 + 탐구 미션 ================= */
@@ -306,7 +306,7 @@ const Tool=(()=>{let S={mode:'pv',digits:Array(16).fill(0),sel:4,step:4,hops:[],
       h+=`<div class="gval">${v?`<span style="border-color:${GCOL[3-g]}">${v}${nm==='일'?'':nm}</span>`:''}</div></div>`;});$('board').innerHTML=h;}
   function drawSide(){const el=$('side');
     if(S.mode==='pv'){const i=S.sel,pow=15-i,d=S.digits[i],val=d?String(d)+'0'.repeat(pow):'0';
-      el.innerHTML=`<h2>선택한 숫자 알아보기</h2><div class="note">숫자 <b>${d}</b>은(는) <b>${placeName(pow)}의 자리</b> 숫자이고,<br><b>${fmt(val)}</b>${d?` (${readKo(val)})`:''}을(를) 나타내요.</div>
+      el.innerHTML=`<h2>선택한 숫자 알아보기</h2><div class="note">숫자 <b>${d}</b>${josa_(d,'은','는')} <b>${placeName(pow)}의 자리</b> 숫자이고,<br><b>${fmt(val)}</b>${d?` (${readKo(val)})`:''}을(를) 나타내요.</div>
       <p>같은 숫자라도 <b>어느 자리에 있느냐</b>에 따라 값이 달라요. 한 칸 왼쪽으로 가면 10배가 돼요.</p><div class="note">큰 수는 <b>오른쪽부터 4자리씩</b> 끊어서 <b>만, 억, 조</b>를 붙여 읽어요.<br>${esc(fmt(numStr()))} → ${esc(mixKo(numStr()))}</div>
       <div class="ctl"><button id="x10">10배 하기</button><button id="d10">10으로 나누기</button></div>`;}
     else if(S.mode==='hop'){const steps=[4,5,6,7,8,9,10,11,12];
