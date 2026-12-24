@@ -1,0 +1,26 @@
+/* ================= 5학년 2학기 1단원 오프닝: 한밤의 놀이공원 → 괴도가 표지판을 바꿔 놀이 기구가 멈추지 않음 → 탐정단 → 이상·미만 표지판이 켜지며 불꽃 ================= */
+Gfx.ENV.title5=Object.assign({},PARK,{hemi:[0xffffff,0x6a4aa8,.94],fog:[0x4a2a80,40,110],reach:20});
+const INTRO=(()=>{let A={},E={},wh,car=[],sg=[],fw=0,lamps;const cl=x=>Math.max(0,Math.min(1,x)),es=k=>k*k*(3-2*k),mix=(a,b,k)=>a+(b-a)*k,TC=2.1,TD=3.8,TS=5.2,TO=7;
+  const run=(m,x,z,ry,n,dt,t,keep)=>{const [y]=Act5.play(m,n,dt,t,keep);m.position.set(x,y,z);m.rotation.set(0,ry,0);};
+  return {LG:8.3,env:'title5',ground:[0x5a3aa0,0x33206a],cap:[[.3,1.9,'불이 켜진 한밤의 놀이공원'],[2.1,3.6,'괴도 그믐이 안전 표지판을 바꿔 버렸다!'],[3.9,5.1,'다시 모였다! 십이지 탐정단!'],[5.2,6.9,'이 수도 들어갈까, 빠질까?'],[7,8.2,'놀이공원이 다시 반짝반짝!']],
+    stage({gr,rk}){gr.visible=rk.visible=false;},
+    cam:(d,pt)=>[[0,[-7,3.4,pt?22:13],[-1,7,-6]],[1.9,[3,4.6,pt?30:17],[0,6.4,-6]],[3,[0,4.4,pt?28:15.4],[0,4.4,-3]],[4.2,[0,4.9,pt?28:16],[0,4,-3]],[5.6,[0,4.5,pt?27:14.8],[0,4.2,-3]],[7.2,[0,5.2,pt?d*1.02:17.4],[0,5,-3]]],
+    shake:t=>t>TC+.2&&t<TC+1.1?.12:t>TO&&t<TO+.5?.12:0,
+    build(X){const {T,v,sc,st,toon,rb,H}=X,K={T,v,scene:sc};Case.floor(K,80,50,2,'#6a4ab8','#6344ae');wh=Fun.wheel(K,sc,0,9.2,-12,7,12);Fun.legs(K,st,0,9.2,-12,7);Fun.tent(K,st,-12,-8,3.2,0xff6a8a);Fun.tent(K,st,12.5,-9,3.4,0x4fb8ff);Fun.booth(K,st,-7.6,-3.4,0xffb52e,1.25);Fun.booth(K,st,7.8,-3.6,0x5fd08a,1.25);[-10.5,-4.8,4.8,10.5].forEach(x=>Fun.lamp(K,st,x,-1.4,4.6));Fun.bulbs(K,st,[-10.5,5.4,-1.4],[-4.8,5.4,-1.4],8,.9);Fun.bulbs(K,st,[4.8,5.4,-1.4],[10.5,5.4,-1.4],8,.9);Fun.bulbs(K,st,[-4.8,8.6,-3.4],[4.8,8.6,-3.4],12,1.1);
+      /* 롤러코스터 길 */const P=q=>[Math.cos(q)*15,6.4+Math.sin(q*3)*2.4,-15+Math.sin(q)*6];for(let i=0;i<72;i++){const a=P(i/72*6.2832),b=P((i+1)/72*6.2832),l=Math.hypot(b[0]-a[0],b[1]-a[1],b[2]-a[2]);const m=rb(.34,.24,l+.08,.05,toon(i%2?0xff8fb8:0xffc42e),(a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2,st,false);m.lookAt(b[0],b[1],b[2]);if(i%6===0)rb(.22,a[1],.22,.05,toon(0x8a7ae0),a[0],a[1]/2,a[2],st,false);}
+      car=[0,1,2].map(i=>{const c=Fun.car(K,[0xff5a7a,0xffc42e,0x4fb8ff][i]);c.scale.setScalar(.72);sc.add(c);c.userData.P=P;return c;});
+      const mk=(a,b,x)=>{const g=new T.Group();rb(4.5,1.7,.3,.16,toon(0xfffdf2),0,0,0,g);[-1.6,1.6].forEach(q=>rb(.18,4.4,.18,.05,toon(0x8a5a3a),q,-2.9,-.05,g));const t=Fun.sign(K,a,2.1,'#fffdf2','#e0356a','#ffb020'),u=Fun.sign(K,b,2.1,'#fffdf2','#7a4ad8','#7a4ad8');[t,u].forEach(q=>{q.position.z=.35;g.add(q);});g.position.set(x,5.1,-2.6);sc.add(g);g.userData={t,u};return g;};sg=[mk('140 이상','140 ???',-2.7),mk('10 미만','10 ???',2.7)];
+      A={gr:H.who('grim',{},1.1),to:H.who('tori',{},1.12),ho:H.who('hoya',{},1.12),ma:H.who('mau',{},1.12),bo:v.bot()};A.gr.userData.sp5=14;A.bo.scale.setScalar(.95);sc.add(A.bo);const l=Hero5.prop('lens',A.to.userData.J.wR);l.position.set(0,-.08,.1);l.rotation.set(1.2,0,0);},
+    reset(){E={};fw=0;},
+    count:t=>t<TC?'반짝반짝!':t<TD?'뒤바뀐 표지판!':t<TS?'출동!':t<TO?'들어갈까, 빠질까?':t<TO+1?'해결!':'',
+    update(X,t0,dt,t){const {fx}=X;const once=(k,f,lim=9)=>{if(!E[k]){E[k]=1;if(t0<lim)f();}};const w=t0>TO,bad=t0>TC+.3&&!w,g=A.gr;fw+=dt*(bad?2.6:.35);wh.userData.f(fw);car.forEach((c,i)=>{const q=fw*1.1+i*.17,P=c.userData.P,a=P(q),b=P(q+.03);c.position.set(a[0],a[1]+.12,a[2]);c.lookAt(b[0],b[1]+.12,b[2]);});
+      sg.forEach((s,i)=>{const k=es(cl((t0-TC-.3-i*.2)/.35)),r=w?es(cl((t0-TO-i*.2)/.35)):0;s.rotation.y=(k+r)*6.2832;const b=bad&&k>.5||w&&r<.5;s.userData.t.visible=!b;s.userData.u.visible=b;s.position.y=5.1+Math.sin(t*1.6+i)*.05+(w?Math.abs(Math.sin((t0-TO)*5))*.12:0);if(w)once('s'+i,()=>{chord([660+i*160,990+i*160],.16,'triangle',.08,50);fx.burst(s.position.x,6.2,-2,[0xffd23f,0xffffff,0xff8fb8],36,8);},8.3);});
+      if(t0>TC+.3)once('b',()=>{beep(300,.6,'sawtooth',.06);fx.burst(0,3.8,-2,[0xffffff,0xd8c8ff,0xff8fb8],50,10);},3.6);
+      if(t0<TC-.5){g.visible=t0>1;run(g,0,-4,0,'trick',dt,t);g.position.y=17-es(cl((t0-1)/.6))*10.4;}else if(t0<TD-.3){g.visible=true;const k=es(cl((t0-TC+.5)/.5));run(g,0,mix(-4,-.9,k),0,t0<TC+.3?'leap':'trick',dt,t);g.position.y+=mix(6.6,0,k*k);}else if(t0<TS+.3){const k=es(cl((t0-TD+.3)/.6));run(g,5.8*k,-.8,k<1?1.3:-.5,k<1?'run':'trick',dt,t);}else if(t0<TO+.3)run(g,5.8,-.8,-.5,t0>TS+1.2?'shock':'trick',dt,t);else{const q=cl((t0-TO-.3)/1.5);run(g,5.8+q*10,-.8+q*2,1.35,'run',dt,t);}if(t0>TO+1.9)g.visible=false;
+      if(w){once('o',()=>chord([523,659,784,1047],.2,'triangle',.09,80),8.4);[0,1,2,3].forEach(i=>{if(t0>TO+.1+i*.3)once('f'+i,()=>fx.burst([-7,6,-2,9][i],10+(i%2)*2,-6,[0xffd23f,0xff9fcf,0x8fe3ff,0xb9f28c],60,12),8.4);});}
+      const e=(s,l=.75)=>es(cl((t0-s)/l)),ww=t0>TO+.1;
+      {const k=e(TD);run(A.to,-10+9.8*k,3.4,k<1?1.5:0,k<1?'run':ww?(t0<TO+2?'jump':'lens'):t0<TS?'point':'lens',dt,t);if(!ww&&k>=1&&t0>=TS)A.to.rotation.y=2.6;}
+      {const k=e(TD+.3);run(A.ho,11-7.6*k,2.8,k<1?-1.5:ww?-.15:-.5,k<1?'run':ww?'cheer':t0<TS?'guard':'ponder',dt,t);}
+      {const k=e(TD+.15,.9);run(A.ma,-12+8.5*k,2.6,k<1?1.5:ww?.15:.5,k<1?'walk':ww?'dance':'hack',dt,t);}
+      {const k=e(TD+.5,.8);bot5(A.bo,dt,t,{up:ww,y:ww?Math.abs(Math.sin(t*6))*.3:0});A.bo.position.set(1.95,(1-k)*9-.4,3.8);A.bo.rotation.y=(1-k)*8-.2;A.bo.visible=k>0;}
+      if(t0>TD+.1)once('d',()=>chord([392,523,659,784],.12,'square',.05,80),5.2);}};})();
