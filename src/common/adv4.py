@@ -10,6 +10,10 @@ U={1:dict(id='toll',t='용의 문',d='모험 · 1~4인 게임',c='#ff7a3d',gm='�
      icon="{[[-.45,-.1,.5,0xffd23f],[.12,-.1,.36,0xffffff],[.55,-.1,.36,0xffffff]].forEach(([x,y,s,c])=>{v.se(s*1.25,s*.8,s,toon(c),x,y,0,g,true,2.4);});v.se(.3,.3,.3,toon(0xffd23f),-.62,.3,0,g,true,2);}"),
  4:dict(id='mirror',t='거울 신전',d='모험 · 1~4인 게임',c='#d8488f',gm='연잎을 건너 뒤집기와 돌리기 발판을 밟아요. 열쇠 모양이 자물쇠와 같아지면 문이 열려요!',
      icon="{[[-.5,.3],[-.1,.3],[.3,.3],[.3,-.1]].forEach(([x,y])=>rb(.38,.38,.3,.06,toon(0xffffff),x+.1,y-.1,0,g));const r=new T.Mesh(new T.TorusGeometry(.7,.06,8,24,4),toon(0xffd23f));g.add(r);}"),
+ 5:dict(id='survey',t='동물 조사단',d='모험 · 1~4인 게임',c='#2fa85a',gm='숲을 돌며 숨은 동물을 모두 세고, 광장에 커다란 막대그래프를 직접 세워요!',
+     icon="{[[-.45,.5,0xffffff],[0,1,0xffd23f],[.45,.72,0xffffff]].forEach(([x,h,c])=>rb(.34,h,.3,.06,toon(c),x,-.5+h/2,0,g));rb(1.4,.1,.36,.04,toon(0x3a3f78),0,-.55,0,g,false);}"),
+ 6:dict(id='escape',t='덩굴 탈출',d='모험 · 1~4인 게임',c='#2f8a4a',gm='뒤에서 덩굴이 쫓아와요! 규칙에 맞는 수만 밟아 무너지는 돌판 길을 건너요!',
+     icon="{[[-.4,-.4],[0,0],[.4,.4],[.4,-.4],[-.4,.4]].forEach(([x,y],i)=>rb(.42,.42,.24,.07,toon(i<3?0xffd23f:0xffffff),x,y,0,g));}"),
 }
 def tgcss():
     L=rd('unit2/assemble.py').split('\n');return '\n'.join(l for l in L if re.match(r'\.(tgask|tqt|tgtime|tgtoast|tgwho|tgq)\b',l) or l.startswith('#boss .tgtime') )
