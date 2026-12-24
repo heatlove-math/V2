@@ -1,0 +1,10 @@
+/* ================= 개념 도구함: 덜어 내기 · 곱셈으로 바꾸기 ================= */
+const Tool=(()=>{let S={mode:'ly',a:6,b:7,c:2,d:7,k:0};
+  /*CELEBRATE*/
+  const st=(k,v,t)=>`<div class="stp"><small>${t}</small><div><span><button data-k="${k}" data-d="1" aria-label="키우기">▲</button><b>${v}</b><button data-k="${k}" data-d="-1" aria-label="줄이기">▼</button></span></div></div>`;
+  function draw(){document.querySelectorAll('#subTabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===S.mode));const el=$('tInfo'),{a,b,c,d}=S,A=dvF([a,b],[c,d]),[x,y,m]=two([a,b],[c,d]),ctl=`<div class="ctl stps">${st('a',a,'분자')}${st('b',b,'분모')}<i class="dvi">÷</i>${st('c',c,'분자')}${st('d',d,'분모')}</div>`;
+    if(S.mode==='ly'){const f=Math.floor(x/y),r=x-f*y;S.k=Math.min(S.k,f);el.innerHTML=`<div class="tcard"><div class="bigx">${fr(a,b)} ÷ ${fr(c,d)}</div>${barD(x,m,y,S.k)}<p class="ctx">한 칸은 ${fr(1,m)}. ${x}칸을 ${y}칸씩!</p></div>${ctl}<div class="nbt n2"><button data-t class="ok" ${S.k>=f?'disabled':''}>${y}칸 덜어 내기</button><button data-z>처음부터</button></div><p>${S.k}번 덜어 냈어요.${S.k>=f?` ${r?`남은 ${r}칸은 ${fr(r,y)}번! `:''}몫은 <b>${mx(A)}</b>`:''}</p>`;}
+    else el.innerHTML=`<div class="tcard"><div class="bigx">${fr(a,b)} ÷ ${fr(c,d)}</div><div class="bigx">= ${fr(a,b)} × <b class="hot">${fr(d,c)}</b></div><div class="bigx">= ${fr(a*d,b*c)}${eqF([a*d,b*c],A)&&(gcd(a*d,b*c)>1||a*d>b*c)?` = <b class="hot">${mx(A)}</b>`:''}</div></div>${ctl}<p>÷는 ×로! <b>나누는 분수</b>의 분모와 분자를 바꾸어요.</p>`;}
+  $('tool').addEventListener('click',e=>{const g=q=>e.target.closest(q);let b;if(b=g('[data-m]'))S.mode=b.dataset.m;else if(b=g('[data-k]')){S[b.dataset.k]=Math.max(b.dataset.k==='b'||b.dataset.k==='d'?2:1,Math.min(9,S[b.dataset.k]+ +b.dataset.d));S.k=0;}else if(g('[data-t]'))S.k++;else if(g('[data-z]'))S.k=0;else return;beep(520,.05,'triangle',.05);draw();});
+  $('toolBack').onclick=()=>location.hash='lobby';
+  return {open(){draw();},draw,celebrate,skip(){},snapshot:()=>S,restore(s){if(s&&s.mode)S=Object.assign(S,s);}};})();

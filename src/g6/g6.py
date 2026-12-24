@@ -70,6 +70,7 @@ def make(H,c):
     h=re.sub(r"Gfx\.ENV\.hq=\{[^\n]*?reach:15\};","Gfx.ENV.hq={top:0x050a2a,mid:0x24469a,bot:0x0a1440,disc:0,discD:[.42,.34,-1],stars:1.3,cloud:0,hemi:[0xf0f8ff,0x4a5c98,.8],sunC:0xf4f0ff,sunI:.62,sun:[-5,12,9],fog:[0x142458,30,96],reach:15};",h,1)
     h=re.sub(r"    lobby:\{bpm:112[^\n]*\n","    lobby:{bpm:104,ch:[[50,57,62],[46,53,58],[53,60,65],[48,55,60]],drum:{k:[0,8],s:[4,12],h:[2,6,10,14]},bass:[0,4,6,8,12,14],arp:[0,2,4,6,8,10,12,14],arpW:'triangle',arpO:12},\n",h,1)
     h=re.sub(r"    game:\{bpm:126[^\n]*\n","    game:{bpm:138,ch:[[50,57,62],[53,60,65],[48,55,60],[55,59,62]],drum:{k:[0,4,8,12],s:[4,12],h:[2,6,10,14]},bass:[0,2,4,6,8,10,12,14],arp:[0,3,6,8,11,14],arpW:'square',arpO:12,lead:1},\n",h,1)
+    if key[2]=='2':h=re.sub(r'\blook6\b','look62',h)
     left=sorted(set(re.findall(r'[^\'"`<>{}\n]{0,14}(?:탐정|괴도|탐험대|체포|추리)[^\'"`<>{}\n]{0,14}',re.sub(r'/\*.*?\*/','',h,flags=re.S))))
     if left:print('남은 말:',left[:40])
     return h
