@@ -27,6 +27,10 @@ U={1:dict(id='toll',t='용의 문',d='모험 · 1~4인 게임',c='#ff7a3d',gm='�
      icon="q=>{q.strokeStyle='#1b1d40';q.lineWidth=7;q.fillStyle='#ffe27a';q.beginPath();q.arc(0,-10,40,0,7);q.fill();q.stroke();q.fillStyle='#fffdf2';q.beginPath();q.rect(-24,28,48,26);q.fill();q.stroke();q.fillStyle='#ff8a3d';q.beginPath();q.moveTo(0,-36);q.quadraticCurveTo(26,-4,0,14);q.quadraticCurveTo(-26,-4,0,-36);q.fill();q.stroke();}"),
  '5-1-6':dict(id='ranch',t='양 떼 목장',d='모험 · 1~4인 게임',c='#3fa85a',gm='말뚝을 박고 걸어가 울타리를 쳐요. 둘레와 넓이를 딱 맞추고 양도 가둬야 해요. 늑대는 조심!',
      icon="q=>{q.strokeStyle='#1b1d40';q.lineWidth=6;q.fillStyle='#fffdf2';[[-26,0,24],[0,-16,28],[26,0,24],[0,10,28]].forEach(([x,y,r])=>{q.beginPath();q.arc(x,y,r,0,7);q.stroke();});[[-26,0,24],[0,-16,28],[26,0,24],[0,10,28]].forEach(([x,y,r])=>{q.beginPath();q.arc(x,y,r,0,7);q.fill();});q.fillStyle='#3a3f5a';q.beginPath();q.ellipse(0,4,18,22,0,0,7);q.fill();q.fillStyle='#fff';[-7,7].forEach(x=>{q.beginPath();q.arc(x,0,4,0,7);q.fill();});}"),
+ '6-1-1':dict(id='farm',t='별빛 농장',d='모험 · 1~4인 게임',c='#3a8ae0',gm='에너지 밭을 알맞게 잘라요. 로봇 한 대 몫만 밟아 모으고, 그 몫을 분수로 말하면 별이 빛나요!',
+     icon="(K,g)=>{const r=1.45;K.ball(r,'farm',q=>{q.fillStyle='#5a7ae0';q.fillRect(0,0,512,256);for(let y=0;y<4;y++)for(let x=0;x<10;x++){q.fillStyle=(x%5)<3?'#ffd23f':'#7f94f0';q.fillRect(x*51+5,y*50+30,42,40);}});K.air(r*1.12,0xffe27a);[[.4,.5],[1.8,.1],[-1.2,.4]].forEach(([a,b])=>K.on3(a,b,r-.05,q=>{const c=new K.T.Mesh(new K.T.OctahedronGeometry(.2,0),K.em(0xfff2a0,.6));c.position.y=.3;q.add(c);}));return r;}"),
+ '6-1-3':dict(id='beacon',t='별길 등대',d='모험 · 1~4인 게임',c='#7a4ad8',gm='소수 길이의 별길을 똑같이 나누는 곳마다 등대를 세워요. 나눗셈이 맞으면 모든 등대에 불이 켜져요!',
+     icon="(K,g)=>{const r=1.45;K.ball(r,'beacon',q=>{q.fillStyle='#6a4ac8';q.fillRect(0,0,512,256);q.strokeStyle='#f4f0ff';q.lineWidth=16;q.beginPath();for(let x=0;x<=512;x+=8)q.lineTo(x,128+Math.sin(x*.0245)*44);q.stroke();});K.air(r*1.12,0xb48cff);[[.2,.3],[1.5,.2],[2.8,-.2],[-1.2,-.1]].forEach(([a,b])=>K.on3(a,b,r-.05,q=>{K.rb(.13,.5,.13,.03,K.toon(0xffffff),0,.25,0,q);K.se(.26,.26,.26,K.em(0xffe27a),0,.58,0,q,true,2);}));return r;}"),
 }
 def tgcss():
     L=rd('unit2/assemble.py').split('\n');return '\n'.join(l for l in L if re.match(r'\.(tgask|tqt|tgtime|tgtoast|tgwho|tgq)\b',l) or l.startswith('#boss .tgtime') )
@@ -50,7 +54,7 @@ def add(k,h):
     m=re.search(r"\n    else if\(type==='",h) if g4 else None
     if m:h=h[:m.start()]+"\n    else if(type==='%s')%s"%(i,u['icon'])+h[m.start():]
     pad='function padCtl'+rd('g5/kit5.js').split('function padCtl')[1].split('/* 세로 화면: 위쪽')[0]
-    js=('' if 'function makeTurn' in h else rd('unit2/turn.js')+'\n')+(pad if g4 else '')+('' if g4 else '(window.ICON5=window.ICON5||{}).%s=%s;'%(i,u['icon']))+'\n'+rd('common/adv.js')+rd('adv4/u%d.js'%k if g4 else 'adv5/u%s.js'%k.replace('-','_'))
+    js=('' if 'function makeTurn' in h else rd('unit2/turn.js')+'\n')+(pad if g4 else '')+('' if g4 else '(window.%s=window.%s||{}).%s=%s;'%(*(('STAR6','STAR6') if k[0]=='6' else ('ICON5','ICON5')),i,u['icon']))+'\n'+rd('common/adv.js')+rd('adv4/u%d.js'%k if g4 else 'adv5/u%s.js'%k.replace('-','_'))
     R('/* ================= 화면 전환 ================= */',js+'/* ================= 화면 전환 ================= */')
     R("GAMES={","GAMES={%s:%s,"%(i,I));R("'endless'],GAMES","'%s','endless'],GAMES"%i)
     m=re.search(r"includes\(v\)\)\{bar\.hidden=true",h);a=h.rindex("['",0,m.start());h=h[:a]+"['%s',"%i+h[a+1:]
