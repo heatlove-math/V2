@@ -41,6 +41,8 @@ U={1:dict(id='toll',t='용의 문',d='모험 · 1~4인 게임',c='#ff7a3d',gm='�
      icon="{const l=new T.Group();[-1,1].forEach(s=>rb(.11,1.5,.11,.03,toon(0xffffff),s*.27,0,0,l));for(let i=0;i<5;i++)rb(.54,.1,.12,.03,toon(0xe8443a),0,-.56+i*.28,0,l);l.rotation.z=-.3;g.add(l);}"),
  '4-2-5':dict(id='market',t='오르락내리락 시장',d='모험 · 1~4인 게임',c='#e0609a',gm='과일 값 꺾은선그래프를 읽어요. 쌀 때 사서 비쌀 때 팔아 한 주 동안 목표만큼 벌어요!',
      icon="{rb(1.3,.5,.7,.08,toon(0xc88a54),0,-.4,0,g);for(let i=0;i<5;i++)rb(.27,.1,.9,.03,toon(i%2?0xffffff:0xff5a7a),-.54+i*.27,.6,0,g).rotation.x=.2;[-.55,.55].forEach(x=>rb(.08,1,.08,.02,toon(0xffffff),x,.15,-.2,g));[-.36,0,.36].forEach(x=>v.props.ball(.17,toon(0xff4a64),x,-.04,.1,g));}"),
+ '4-2-6':dict(id='frames',t='막대 원정대',d='모험 · 1~4인 게임',c='#3fa86a',gm='벌꿀 숲에서 길이가 같은 막대를 알맞은 수만큼 모아요. 정다각형 문을 세우고 뛰어들어요!',
+     icon="{const P=Hny.ngon(6,.8);P.forEach((p,i)=>{const q=P[(i+1)%6];Hny.bar({T,v},.1,[0xff6a8a,0xffb52e,0x5fc87a,0x4fa8ff,0x9a7af0,0xff8a4a][i],g).userData.to([p[0],-p[1],0],[q[0],-q[1],0]);v.props.ball(.16,toon(0xfff0c8),p[0],-p[1],0,g);});}"),
 }
 def tgcss():
     L=rd('unit2/assemble.py').split('\n');return '\n'.join(l for l in L if re.match(r'\.(tgask|tqt|tgtime|tgtoast|tgwho|tgq)\b',l) or l.startswith('#boss .tgtime') )
