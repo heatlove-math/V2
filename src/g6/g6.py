@@ -5,7 +5,7 @@ raw=lambda p:open(p,encoding='utf-8').read()
 def rd(p):
     s=_rd(p)
     if p.endswith('g5/hq.js'):
-        room,wall,card=raw(D+'hangar.js').split('/*@CUT*/\n')
+        room,wall,card,win=raw(D+'hangar.js').split('/*@CUT*/\n')
         def cut(a,b,new):
             nonlocal s
             assert s.count(a)==1,(a,s.count(a));i=s.index(a);j=s.index(b,i);s=s[:i]+new+s[j:]
@@ -27,6 +27,9 @@ def rd(p):
             ("acc:[2.3,1.7],","acc:[2.3,1.7],gear:[1.95,2.5],"),
             ("q.fillStyle=on?'#ffc21a':'#1b1d4018';q.fill();q.lineWidth=2.5;q.strokeStyle=on?'#9c6a00':'#1b1d4044'","q.fillStyle=on?'#ffd23f':'#ffffff1c';q.fill();q.lineWidth=2.5;q.strokeStyle=on?'#fff3b8':'#ffffff66'")]:
             assert a in s,a;s=s.replace(a,b)
+        # 5학년의 사건판 대신 우주가 보이는 큰 창
+        cut('  function board(pt){','  let stT=null;',win)
+    if p.endswith('g5/board.js'):s=raw(D+'starmap.js')
     if p.endswith('g5/style.css'):s+=raw(D+'style.css')
     if p.endswith('g5/adapt.js'):
         # 옷장과 등장인물은 norm5 보다 먼저 바뀌어 있어야 한다

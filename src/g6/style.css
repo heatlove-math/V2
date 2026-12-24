@@ -15,3 +15,6 @@
 .gi6{display:grid;place-items:center;width:54px;height:54px;border-radius:16px;background:#1f6ae0;color:#fff;flex:none}.gi6 svg{width:34px;height:34px}
 .achpop{min-width:min(300px,86vw)}.achpop b,.achpop span,.tall{word-break:keep-all}
 @media(orientation:portrait) and (max-height:740px){.gs6 button{min-height:50px;gap:2px}.gs6 svg{width:22px;height:22px}.gn6{display:none}#maker[data-cat=gear] .chips.pics img{aspect-ratio:auto!important;height:70px}#maker[data-cat=gear] .chips.pics{display:flex;flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}#maker[data-cat=gear] .chips.pics button{flex:0 0 88px}}
+/* 항로 지도 */
+#adv{background:#050822!important}#adv .stcard{background:linear-gradient(#16296ef2,#0c1848f5);border-color:#6ff0ff;color:#fff;box-shadow:0 0 0 3px #0a1238,0 0 26px #4fd8ff66;padding:9px 13px 13px}#adv .stcard small{color:#a9c8ff}#adv .stcard p{color:#e8f0ff}#adv .scn{border-color:#8ff4ff!important}
+.rt6{display:flex;gap:5px;justify-content:space-between;margin-bottom:9px;grid-column:1/-1}.rt6 button{flex:1 1 0;min-width:0;height:32px;border-radius:10px;font:400 16px/1 Jua;color:#cfe0ff;background:#ffffff1c;border:2px solid #ffffff38;padding:0}.rt6 .dn{background:#ffd23f;color:#4a3300;border-color:#fff0a8}.rt6 .lk{opacity:.5}.rt6 [aria-pressed=true]{border-color:#7ff4ff;box-shadow:0 0 10px #5fe8ff;background:#2f7af0;color:#fff;opacity:1}
