@@ -52,3 +52,8 @@ python3 src/build.py
 이름, 캐릭터, 별 같은 기록은 접속한 기기의 브라우저에만 저장되고 서버로 보내지 않습니다.
 
 글꼴: Jua (SIL Open Font License 1.1, `lib/fonts/Jua-LICENSE.txt`)
+
+## 소리
+
+- 배경 음악(`audio/*.mp3`): 이 프로젝트를 위해 편곡해 GeneralUser GS 음원으로 연주·녹음한 곡. 빵집은 스콧 조플린 「엔터테이너」, 운동회는 오펜바흐 「캉캉」, 대장전은 그리그 「산왕의 궁전에서」(모두 저작권이 끝난 곡)의 가락을 썼다.
+- 효과음(`audio/sfx.mp3`): Kenney, OpenGameArt, FSD50K 의 CC0 녹음과 직접 연주한 소리.

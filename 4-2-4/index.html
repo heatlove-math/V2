@@ -924,136 +924,62 @@ const fillGains=(html,gains)=>html.replace(/%G:([^%]+)%/g,(m,id)=>gains[id]||0);
 const stat=(p,k,v)=>{p.stats=p.stats||{};p.stats[k]=v===undefined?(p.stats[k]||0)+1:v;save();};
 function wallet(){const p=me();document.querySelectorAll('.wStars').forEach(e=>e.textContent=p.stars);document.querySelectorAll('.wGems').forEach(e=>e.textContent=p.gems);}
 
-/* ================= 소리 엔진: 악기 음색을 직접 구워서(버퍼) 쓴다. 효과음은 beep/chord 부름을 뜻에 맞는 소리로 바꿔 낸다 ================= */
-let AC,BUS=null;
-const Smp=(()=>{const P=Math.PI*2,C={};let sd=7;const rn=()=>{sd=(sd*16807)%2147483647;return sd/1073741823.5-1;};
-  const ex=(t,d)=>Math.exp(-t/d),at=(t,a)=>t<a?t/a:1,S=(f,t)=>Math.sin(P*f*t);
-  /* 이름: [길이(초), 기준 높이(Hz, 0이면 높이 없음), 모양] */
-  const D={
-   mar:[.9,523.25,(t,f)=>at(t,.002)*(S(f,t)*ex(t,.2)+.32*S(f*3.93,t)*ex(t,.045)+.1*S(f*9.2,t)*ex(t,.014))+rn()*.12*ex(t,.004)],
-   bell:[2.2,1046.5,(t,f)=>at(t,.002)*(.62*S(f,t)*ex(t,.62)+.34*S(f*2.002,t)*ex(t,.42)+.2*S(f*3.01,t)*ex(t,.2)+.13*S(f*4.17,t)*ex(t,.12)+.07*S(f*5.43,t)*ex(t,.07))],
-   vib:[1.7,523.25,(t,f)=>at(t,.003)*(1+.22*S(5.4,t))*(.8*S(f,t)*ex(t,.6)+.2*S(f*4,t)*ex(t,.16)+.06*S(f*10,t)*ex(t,.03))],
-   ep:[1.6,261.63,(t,f)=>at(t,.003)*Math.sin(P*f*t+1.5*ex(t,.35)*S(f,t)+.5*ex(t,.05)*S(f*14,t))*ex(t,.55)],
-   flu:[1.9,523.25,(t,f)=>{const v=.0042*Math.min(1,t*3)*Math.sin(P*5.2*t)/5.2,p=t+v;return at(t,.045)*(.78*S(f,p)+.24*S(f*2,p)+.09*S(f*3,p)+.03*S(f*4,p)+rn()*.035)*(t>1.5?Math.max(0,1-(t-1.5)/.4):1);}],
-   lead:[1.7,523.25,(t,f)=>{const v=.003*Math.min(1,t*2.5)*Math.sin(P*5.4*t)/5.4;let s=0;for(let k=1;k<9;k++)s+=(S(f*k*1.003,t+v)+S(f*k*.997,t+v))/k/(1+k*.32);return at(t,.012)*s*.36*(t>1.3?Math.max(0,1-(t-1.3)/.4):1);}],
-   plk:[.6,523.25,(t,f)=>{let s=0;for(let k=1;k<11;k++)s+=S(f*k,t)/k*ex(t,.26/k);return at(t,.002)*s*.6;}],
-   str:[4.2,261.63,(t,f)=>{let s=0;[.9955,1,1.0048].forEach((q,i)=>{for(let k=1;k<7;k++)s+=S(f*q*k,t+i*.31)/k/(1+k*.5);});return s*.3*(1+.06*S(.6,t));},16000],
-   bra:[1.1,523.25,(t,f)=>{let s=0;const o=Math.min(1,t*16)*(.35+.65*ex(Math.max(0,t-.06),.5));for(let k=1;k<10;k++)s+=(S(f*k*1.002,t)+S(f*k*.998,t))/k*Math.pow(o,k*.32);return at(t,.014)*s*.34*ex(Math.max(0,t-.3),.24);}],
-   bas:[1.1,65.41,(t,f)=>at(t,.004)*(.62*S(f,t)*ex(t,.45)+.62*S(f*2,t)*ex(t,.3)+.36*S(f*3,t)*ex(t,.17)+.2*S(f*4,t)*ex(t,.1)+.12*S(f*6,t)*ex(t,.05))+rn()*.06*ex(t,.005),16000],
-   sba:[.7,65.41,(t,f)=>{let s=0;for(let k=1;k<14;k++)s+=S(f*k,t)/k*ex(t,.42/(1+k*.35));return at(t,.003)*s*.62;}],
-   kik:[.4,0,t=>S(1,46*t+3.4*(1-ex(t,.021)))*ex(t,.13)*at(t,.001)+rn()*.18*ex(t,.004)],
-   snr:[.32,0,t=>rn()*.62*(ex(t,.055)+.25*ex(t,.13))+.42*S(188,t)*ex(t,.05)],
-   clp:[.34,0,t=>{let e=0;[0,.011,.023].forEach(a=>{if(t>=a)e+=ex(t-a,.008);});return rn()*(e*.5+(t>.026?ex(t-.026,.075)*.6:0));}],
-   wod:[.14,0,t=>(S(1180,t)*ex(t,.02)+.5*S(2240,t)*ex(t,.011))*at(t,.001)],
-   tom:[.5,130,(t,f)=>S(1,f*t+f*.02*(1-ex(t,.05)))*ex(t,.14)+rn()*.1*ex(t,.012)],
-   pop:[.16,0,t=>S(1,520*t-4*(1-ex(t,.02))+2400*t*t)*ex(t,.032)*at(t,.001)],
-   boom:[1.5,0,t=>.9*S(1,34*t+7*(1-ex(t,.07)))*ex(t,.36)+this_n(t),16000],
-  };
-  /* 부드러운 잡음(저음 통과)은 상태가 필요해서 따로 굽는다 */
-  const N={hat:[.07,.82,t=>ex(t,.014),1],ohh:[.32,.8,t=>ex(t,.09),1],shk:[.1,.62,t=>at(t,.018)*ex(Math.max(0,t-.018),.022),1],crs:[1.9,.7,t=>ex(t,.5),1],brs:[.24,.5,t=>at(t,.02)*ex(t,.075),1],whs:[.42,.3,t=>Math.sin(Math.PI*Math.min(1,t/.42))**2,0],stp:[.09,.16,t=>at(t,.004)*ex(t,.018),0],lnd:[.2,.09,t=>at(t,.003)*ex(t,.045),0]};
-  let ln=0;function this_n(t){ln+=(rn()-ln)*(.05+.32*ex(t,.09));return ln*1.9*ex(t,.28)*at(t,.002);}
-  const W={};function wave(k){if(W[k])return W[k];const g=D[k],q=N[k],SR=g&&g[3]||32000,n=Math.round((g||q)[0]*SR),o=new Float32Array(n);let base=0,mx=1e-6;if(g){base=g[1];ln=0;for(let i=0;i<n;i++)o[i]=g[2](i/SR,base);}else{let l=0;for(let i=0;i<n;i++){const w=rn();l+=(w-l)*q[1];o[i]=(q[3]?w-l:l)*q[2](i/SR);}}
-    const f=Math.min(n,Math.round(SR*.012));for(let i=0;i<f;i++)o[n-1-i]*=i/f;for(let i=0;i<n;i++)mx=Math.max(mx,Math.abs(o[i]));for(let i=0;i<n;i++)o[i]/=mx;return W[k]={o,base,SR,len:(g||q)[0]};}
-  const bake=k=>{const w=wave(k),b=AC.createBuffer(1,w.o.length,w.SR);b.getChannelData(0).set(w.o);return C[k]={b,base:w.base,len:w.len};};
-  /* 화면이 뜬 뒤 쉬는 틈에 하나씩 미리 구워 둔다 */
-  const all=[...Object.keys(D),...Object.keys(N)];let wi=0;(function warm(){if(wi>=all.length)return;setTimeout(()=>{try{wave(all[wi++]);}catch(e){}warm();},wi?70:900);})();
-  return {get:k=>C[k]||bake(k),all,wave,clear(){for(const k in C)delete C[k];}};})();
-function ac(){if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();busInit(AC);}if(AC.state==='suspended')AC.resume();return AC;}
-/* 소리 길: 효과음·배경 음악 → 압축기, 울림(리버브)과 메아리는 곁길 */
-function busInit(A){const G=v=>{const g=A.createGain();g.gain.value=v;return g;},cp=A.createDynamicsCompressor();cp.threshold.value=-13;cp.ratio.value=5;cp.knee.value=12;cp.attack.value=.004;cp.release.value=.16;const out=G(.95),hp=A.createBiquadFilter();hp.type='highpass';hp.frequency.value=48;cp.connect(hp);hp.connect(out);out.connect(A.destination);
-  const sfx=G(1),mus=G(.4),duck=G(1);sfx.connect(cp);mus.connect(duck);duck.connect(cp);const n=Math.round(A.sampleRate*1.7),ir=A.createBuffer(2,n,A.sampleRate);for(let c=0;c<2;c++){const d=ir.getChannelData(c);let l=0;for(let i=0;i<n;i++){const t=i/A.sampleRate;l+=((Math.random()*2-1)-l)*(.75*Math.exp(-t*2.2)+.1);d[i]=t<.012?0:l*Math.exp(-t*3.6);}}
-  const rv=A.createConvolver();rv.buffer=ir;const rs=G(1),rm=G(1);rs.connect(rv);rm.connect(rv);const rg=G(.55);rv.connect(rg);rg.connect(cp);
-  const dl=A.createDelay(1),fb=G(.3),dg=G(.3);dl.delayTime.value=.27;dl.connect(fb);fb.connect(dl);dl.connect(dg);dg.connect(duck);
-  const nb=A.createBuffer(1,A.sampleRate,A.sampleRate),d=nb.getChannelData(0);for(let k=0;k<d.length;k++)d[k]=Math.random()*2-1;BUS={sfx,mus,duck,rs,rm,dl,nb,out};}
+/* ================= 소리: 실제 악기로 연주해 녹음한 곡(audio/곡.mp3)과 녹음된 효과음 묶음(audio/sfx.mp3)을 쓴다 ================= */
+let AC,BUS=null;const AUD=(()=>{const p=location.pathname.replace(/[^/]*$/,'');return /\/\d-\d-\d\/$/.test(p)?'../audio/':'audio/';})();
+function ac(){if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();busInit(AC);Smp.load();}if(AC.state==='suspended')AC.resume();return AC;}
+function busInit(A){const G=v=>{const g=A.createGain();g.gain.value=v;return g;},cp=A.createDynamicsCompressor();cp.threshold.value=-10;cp.ratio.value=4;cp.knee.value=10;cp.attack.value=.004;cp.release.value=.18;const out=G(1);cp.connect(out);out.connect(A.destination);const sfx=G(.95),mus=G(.0001),duck=G(1);sfx.connect(cp);mus.connect(duck);duck.connect(cp);BUS={sfx,mus,duck,out};}
+const getBuf=u=>fetch(AUD+u).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer();}).then(b=>new Promise((y,n)=>AC.decodeAudioData(b,y,n)));
+/* 효과음 묶음: 이름 → [시작, 길이]. 이름@높이 는 같은 악기의 여러 높이 */
+const Smp=(()=>{const T={"mar@261.63":[0.3,1.099],"mar@523.25":[1.4589,1.1],"mar@1046.50":[2.6186,1.1],"bell@523.25":[3.7784,1.496],"bell@1046.50":[5.3344,1.498],"bell@2093.00":[6.8927,1.5],"vib@261.63":[8.4524,1.5],"vib@523.25":[10.0124,1.5],"plk@261.63":[11.5724,0.899],"plk@523.25":[12.5315,0.9],"ep@130.81":[13.4913,1.1],"ep@261.63":[14.6511,1.099],"bra@261.63":[15.8098,0.995],"bra@523.25":[16.8644,0.998],"lead@523.25":[17.922,0.898],"tom@65.41":[18.8801,1.1],"ok1":[20.0398,1.38],"ok2":[21.4797,1.38],"ok3":[22.9196,1.359],"ok4":[24.3391,1.45],"bad":[25.849,0.92],"win":[26.829,3.23],"mid":[30.1189,1.699],"lose":[31.878,2.338],"coin":[34.276,1.223],"jump":[35.5593,0.395],"go":[36.0139,1.3],"tick":[37.3735,0.32],"tick2":[37.7535,0.32],"tap":[38.1335,0.32],"big":[38.5132,0.719],"back":[39.2926,0.519],"up":[39.872,1.399],"crs":[41.3314,2.1],"roll":[43.4914,1.015],"step1":[44.566,0.073],"step2":[44.699,0.13],"step3":[44.8887,0.053],"lnd":[45.0022,0.115],"hit":[45.1773,0.199],"hit2":[45.4361,0.356],"boom":[45.8521,0.748],"boom2":[46.6605,1.155],"whs":[47.876,0.6],"whs2":[48.536,0.6],"pop":[49.196,0.157],"pop2":[49.4128,0.232],"boing":[49.7044,0.753],"splash":[50.5174,0.639],"spray":[51.2167,0.36],"clap":[51.6368,2.4],"siren":[54.0968,2.4],"cash":[56.5568,0.999],"chop":[57.6161,0.474],"slice":[58.15,0.323],"plate":[58.5331,0.151],"laser":[58.7439,0.235],"zap":[59.0388,0.665],"metal":[59.7637,0.143],"wood":[59.9667,0.141],"glass":[60.1676,0.259],"clank":[60.4861,0.235],"page":[60.781,0.392],"card":[61.2326,0.119],"magic":[61.4117,1.4],"gear":[62.8717,0.7],"thr":[63.6316,1.0],"bub":[64.6916,0.999],"door":[65.7509,0.512],"horn":[66.3229,0.69]};const M={};Object.keys(T).forEach(k=>{const [n,f]=k.split('@');(M[n]||(M[n]=[])).push({t:T[k][0],l:T[k][1],f:+f||0});});let buf=null,off=0,ld=0;
+  return {T,M,get ok(){return !!buf;},load(){if(ld)return;ld=1;getBuf('sfx.mp3').then(b=>{const d=b.getChannelData(0),n=Math.min(d.length,b.sampleRate*.3);let i=0;while(i<n&&Math.abs(d[i])<.35)i++;off=i<n?i/b.sampleRate-.05:0;buf=b;}).catch(()=>{ld=0;});},
+    play(k,t,o={}){const L=M[k];if(!buf||!L)return;let s=L[0];if(o.f&&s.f)L.forEach(q=>{if(Math.abs(Math.log(q.f/o.f))<Math.abs(Math.log(s.f/o.f)))s=q;});const A=AC,n=A.createBufferSource(),g=A.createGain(),rt=(o.f&&s.f?o.f/s.f:1)*(o.rt||1),l=Math.min(s.l,(o.d||99)*rt+.06);n.buffer=buf;n.playbackRate.value=rt;g.gain.setValueAtTime(o.v==null?1:o.v,t);if(l<s.l-.02)g.gain.setTargetAtTime(.0001,t+l/rt-.06,.025);let y=g;n.connect(g);if(o.p&&A.createStereoPanner){const q=A.createStereoPanner();q.pan.value=o.p;g.connect(q);y=q;}y.connect(BUS.sfx);n.start(t,s.t+off,l);}};})();
 addEventListener('pointerdown',()=>{try{ac();}catch(e){}},{passive:true});
 document.addEventListener('visibilitychange',()=>{if(!AC)return;try{document.hidden?AC.suspend():AC.resume();}catch(e){}});
-/* 음색 하나 울리기. o: f 높이, v 크기, d 길이(잘라 낼 때), p 좌우, r 울림, e 메아리, to 끝 높이, m 음악 쪽, lp 부드럽게 */
-let vc=0;function play1(k,t,o={}){if(vc>44&&!o.m)return;const s=Smp.get(k),A=AC,n=A.createBufferSource(),g=A.createGain(),v=o.v==null?.5:o.v,rt=s.base&&o.f?o.f/s.base:o.rt||1;n.buffer=s.b;n.playbackRate.setValueAtTime(rt,t);if(o.to)n.playbackRate.exponentialRampToValueAtTime(o.to/(s.base||1),t+(o.td||.12));const L=s.len/rt;let e=L;g.gain.setValueAtTime(v,t);if(o.d&&o.d<L){e=o.d+.09;g.gain.setValueAtTime(v,t+o.d*.8);g.gain.exponentialRampToValueAtTime(.0008,t+e);}if(o.at){g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(.0008,t);g.gain.linearRampToValueAtTime(v,t+o.at);g.gain.setValueAtTime(v,t+Math.max(o.at,(o.d||e)*.75));g.gain.linearRampToValueAtTime(.0008,t+(o.d||e)+.25);e=(o.d||e)+.27;}
-  let x=n;if(o.lp){const f=A.createBiquadFilter();f.type='lowpass';f.frequency.value=o.lp;x.connect(f);x=f;}x.connect(g);let y=g;if(o.p&&A.createStereoPanner){const q=A.createStereoPanner();q.pan.value=o.p;g.connect(q);y=q;}y.connect(o.m?BUS.mus:BUS.sfx);if(o.r){const q=A.createGain();q.gain.value=o.r;y.connect(q);q.connect(o.m?BUS.rm:BUS.rs);}if(o.e){const q=A.createGain();q.gain.value=o.e;y.connect(q);q.connect(BUS.dl);}
-  vc++;n.onended=()=>{vc--;};n.start(t);n.stop(t+Math.min(L,e)+.02);}
+const play1=(k,t,o)=>Smp.play(k,t,o);
 /* 가까운 다장조 5음(도레미솔라)으로 맞춰, 어떤 높이로 불러도 음악과 어울리게 */
 const nearN=f=>{const m=69+12*Math.log2(f/440),S=[0,2,4,7,9];let b=0,d=99;for(let o=2;o<10;o++)for(const s of S){const q=o*12+s,e=Math.abs(q-m);if(e<d){d=e;b=q;}}return 440*Math.pow(2,(b-69)/12);};
-const duckM=(d=1.2,to=.35)=>{if(!BUS)return;const g=BUS.duck.gain,t=AC.currentTime;g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.linearRampToValueAtTime(to,t+.05);g.setValueAtTime(to,t+d);g.linearRampToValueAtTime(1,t+d+.6);};
+const duckM=(d=1.2,to=.3)=>{if(!BUS)return;const g=BUS.duck.gain,t=AC.currentTime;g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.linearRampToValueAtTime(to,t+.05);g.setValueAtTime(to,t+d);g.linearRampToValueAtTime(1,t+d+.6);};
 let sL={};const gate=(k,ms)=>{const n=performance.now();if(sL[k]&&n-sL[k]<ms)return false;sL[k]=n;return true;};
-/* 뜻이 있는 효과음 모음 */
+/* 이름으로 바로 내는 효과음: Fx('splash'), Fx('boing',.6) */
+function Fx(k,v=1,o){if(!DB.sfx||!gate('x'+k,50))return;try{ac();Smp.play(k,AC.currentTime,Object.assign({v},o));}catch(e){}}
+let okN=0,okT=0,stN=0;
 const Snd={
-  jump(t){play1('whs',t,{v:.13,rt:1.7});play1('mar',t,{f:392,to:784,td:.13,v:.26,d:.16});},
-  land(t){play1('lnd',t,{v:.4});},step(t){play1('stp',t,{v:.13+Math.random()*.05,rt:.85+Math.random()*.4});},
-  coin(t,f){const n=nearN(Math.min(1700,Math.max(880,f)));play1('bell',t,{f:n,v:.2,d:.12,r:.2});play1('bell',t+.07,{f:n*1.4983,v:.24,r:.35,d:.5});},
-  wrong(t){play1('ep',t,{f:233,v:.34,d:.16,r:.15});play1('ep',t+.13,{f:174.6,v:.4,d:.34,r:.2});play1('tom',t,{f:105,v:.26});},
-  boom(t,v,f){play1('boom',t,{v:Math.min(.95,.45+v*4),rt:.8+Math.min(.5,f/220),r:.4});play1('crs',t,{v:.07,rt:.55,d:.5});},
-  thud(t,f,v){play1('tom',t,{f:Math.max(75,f*.75),v:.28+v*2.4,r:.1});play1('lnd',t,{v:.3});},
-  pop(t,f){play1('pop',t,{v:.32,rt:Math.max(.7,Math.min(2,f/480)),r:.08});},
-  tick(t){play1('wod',t,{v:.3,r:.15});},go(t){[523.25,659.25,783.99].forEach(f=>play1('bra',t,{f,v:.15,r:.3}));play1('crs',t,{v:.12,r:.2});},
-  tap(t){play1('pop',t,{v:.2,rt:1.35});play1('mar',t,{f:1046.5,v:.07,d:.09});},big(t){play1('pop',t,{v:.24});play1('mar',t+.02,{f:659.25,v:.2});play1('mar',t+.085,{f:987.77,v:.2,r:.25});},back(t){play1('pop',t,{v:.2,rt:.95});play1('mar',t,{f:523.25,v:.12,d:.12});},
-  /* 이겼을 때: 금관 + 종 + 심벌 */
-  fan(t,L,g){L.forEach((f,i)=>{const u=t+i*g,z=i===L.length-1;play1('bra',u,{f:f>900?f/2:f,v:z?.24:.17,r:.3});play1('bell',u,{f:Math.min(2100,f),v:z?.26:.15,r:.45});});const u=t+(L.length-1)*g;[392,523.25,659.25,783.99].forEach(f=>play1('bra',u+.02,{f,v:.13,r:.35}));play1('kik',u,{v:.5});play1('crs',u,{v:.2,r:.3});[0,1,2,3,4,5].forEach(i=>play1('bell',u+.2+i*.065,{f:[1046.5,1318.5,1568,1760,2093,2637][i],v:.075,r:.5,p:(i%2?1:-1)*.5}));duckM(1.6);},
-  lose(t,L){[392,370,349.2,293.7].forEach((f,i)=>play1('ep',t+i*.2,{f:f*.75,v:.32,d:i===3?.9:.2,r:.3}));play1('tom',t+.6,{f:80,v:.4,r:.3});duckM(1.5,.25);}};
-function beepAt(t,f,d,type,v){const q=Math.min(1.6,v/.06);
+  jump(t){play1('jump',t,{rt:.97+Math.random()*.08});play1('whs',t,{v:.35,rt:1.3});},land(t){if(gate('ld',90))play1('lnd',t,{rt:.95+Math.random()*.1});},step(t){play1('step'+(1+stN++%3),t,{v:.8,rt:.9+Math.random()*.25});},
+  coin(t){play1('coin',t,{v:.9});},wrong(t){play1('bad',t,{});},boom(t,v,f){play1(f<75?'boom2':'boom',t,{v:Math.min(1.1,.6+v*4)});play1('hit2',t,{v:.5});},
+  thud(t,f,v){play1(f<160?'hit2':'hit',t,{v:.45+v*5,rt:.9+Math.random()*.2});},pop(t,f){play1(Math.random()<.5?'pop':'pop2',t,{v:.8,rt:Math.max(.8,Math.min(1.5,f/480))});},
+  tick(t){play1('tick',t);},go(t){play1('go',t);},tap(t){play1('tap',t);},big(t){play1('big',t);},back(t){play1('back',t);},
+  /* 이어서 맞힐수록 한 단계씩 높아지는 정답 소리 */
+  ok(t){const n=performance.now();okN=n-okT<14000?Math.min(3,okN+1):0;okT=n;play1('ok'+(okN+1),t);},
+  fan(t){play1('win',t);play1('clap',t+.9,{v:.6});duckM(2.6,.12);},mid(t){play1('mid',t);duckM(1.1,.35);},lose(t){okN=0;play1('lose',t);duckM(2.2,.12);}};
+function beepAt(t,f,d,type,v){const q=Math.min(1.5,v/.06);
   if(type==='triangle'&&f===430&&d<=.12)return Snd.jump(t);
-  if(type==='triangle'){if(f>=880&&d<=.11)return gate('coin',35)&&Snd.coin(t,f);if(f<210)return Snd.thud(t,f,v*.6);const n=nearN(f);play1('mar',t,{f:n,v:.4*q,r:.16});if(d>=.14||f>=740)play1('bell',t,{f:n<700?n*2:n,v:.09*q,r:.35});return;}
-  if(type==='sine'){if(f<260)return Snd.land(t);play1('vib',t,{f:nearN(f),v:.34*q,r:.35});return;}
-  if(type==='sawtooth'){if(f<125)return Snd.boom(t,v,f);if(f<=300)return gate('wr',160)&&Snd.wrong(t);play1('lead',t,{f:nearN(f),v:.2*q,d:Math.min(.4,d),r:.25,lp:3200});return;}
-  if(f===880&&d>=.1)return Snd.go(t);if(f===440&&d>=.1||d<=.045)return Snd.tick(t);if(f<300)return Snd.thud(t,f,v);Snd.pop(t,f);play1('plk',t,{f:nearN(f),v:.16*q,d:Math.max(.08,d),r:.12,lp:3600});}
+  if(type==='triangle'){if(f>=880&&d<=.11)return gate('coin',60)&&Snd.coin(t);if(f<210)return Snd.thud(t,f,v*.6);play1('mar',t,{f:nearN(f),v:.62*q});return;}
+  if(type==='sine'){if(f<260)return Snd.land(t);play1('vib',t,{f:nearN(f),v:.5*q});return;}
+  if(type==='sawtooth'){if(f<125)return Snd.boom(t,v,f);if(f<=300){if(gate('wr',400)){okN=0;Snd.wrong(t);}return;}play1('lead',t,{f:nearN(f),v:.4*q,d:Math.min(.4,d)});return;}
+  if(f===880&&d>=.1)return Snd.go(t);if(f===440&&d>=.1||d<=.045)return Snd.tick(t);if(f<300)return Snd.thud(t,f,v);if(gate('pp',45))Snd.pop(t,f);}
 function beep(f,d=.12,type='square',v=.06){if(!DB.sfx||!(f>0))return;try{ac();beepAt(AC.currentTime,f,d,type,v);}catch(e){}}
 function chord(fs,d=.14,type='triangle',v=.07,gap=80){if(!DB.sfx||!fs.length)return;try{ac();const t=AC.currentTime,g=gap/1000,n=fs.length,up=fs.every((f,i)=>!i||f>fs[i-1]),dn=n>2&&fs.every((f,i)=>!i||f<fs[i-1]);
-    if(up&&n>=4&&fs[n-1]>=780)return gate('fan',500)&&Snd.fan(t,fs,Math.min(.11,Math.max(.06,g)));if(dn&&d>=.18)return Snd.lose(t,fs);
-    if(type==='square'||type==='sawtooth')return fs.forEach((f,i)=>beepAt(t+i*g,f,d,type,v));
-    /* 맞혔을 때: 마림바 화음에 종소리 */
-    fs.forEach((f,i)=>{const u=t+i*g,z=i===n-1,q=nearN(f);play1('mar',u,{f:q,v:.42,r:.2});play1('bell',u,{f:q<800?q*2:q,v:z?.2:.1,r:.4});});if(up&&n>=3)play1('bell',t+(n-1)*g+.08,{f:nearN(fs[n-1])*1.5,v:.09,r:.5});}catch(e){}}
+    if(up&&n>=5)return gate('fan',700)&&Snd.fan(t);if(up&&n===4)return gate('mid',400)&&Snd.mid(t);if(dn&&d>=.18)return gate('lose',900)&&Snd.lose(t);
+    if(up&&n===3)return gate('ok',160)&&Snd.ok(t);if(type==='square'||type==='sawtooth')return fs.forEach((f,i)=>beepAt(t+i*g,f,d,type,v));
+    fs.forEach((f,i)=>{const u=t+i*g,q=nearN(f);play1('mar',u,{f:q,v:.7});if(i===n-1)play1('bell',u,{f:q<900?q*2:q,v:.4});});}catch(e){}}
 document.addEventListener('pointerdown',e=>{if(!DB.sfx)return;const b=e.target.closest&&e.target.closest('button,a.pill');if(!b||b.disabled||b.classList.contains('jbtn'))return;try{ac();const t=AC.currentTime,k=(b.className||'')+' '+(b.id||'');/back|Back|close|tskip/.test(k)||b.textContent.trim()==='←'?Snd.back(t):/gbtn|tgo|tGo|start/.test(k)?Snd.big(t):Snd.tap(t);}catch(_){}},true);
-/* ================= 배경 음악: 여덟 마디 가락 · 화음 · 편곡. 단원과 게임마다 다른 곡, 갈수록 악기가 늘어난다 ================= */
-const Music=(()=>{const mf=m=>440*Math.pow(2,(m-69)/12),NN={c:0,d:2,e:4,f:5,g:7,a:9,b:11},M=s=>{const a=/^([a-g])(#?)(\d)$/.exec(s);return NN[a[1]]+(a[2]?1:0)+(+a[3]+1)*12;};
-  /* 가락: 한 마디 8칸(8분음표), - 는 이어서, . 는 쉼 */
-  const mel=s=>s.trim().split('|').map(b=>{const k=b.trim().split(/\s+/),o=[];k.forEach((x,i)=>{if(x==='.'||x==='-')return;let l=1;while(k[i+l]==='-')l++;o.push([i,l,M(x)]);});return o;});
-  const CH={C:[48,52,55],Dm:[50,53,57],Em:[52,55,59],F:[53,57,60],G:[55,59,62],Am:[57,60,64],E:[52,56,59],G7:[55,59,65],Fm:[53,56,60]},cs=s=>s.split(' ').map(k=>CH[k]);
-  const TR={
-    lobby:{bpm:104,ch:cs('C Em F G C Am Dm G'),a:mel('g5 - e5 g5 - a5 g5 - | e5 - g5 - b5 - g5 - | a5 - g5 a5 - c6 a5 - | g5 - - - d5 - e5 - | g5 - e5 g5 - a5 g5 - | c6 - b5 - a5 - e5 - | f5 - a5 g5 - f5 e5 - | d5 - - - g5 - - -'),ch2:cs('F G Em Am F G C C'),b:mel('a5 a5 - c6 - a5 - - | b5 b5 - d6 - b5 - - | g5 - b5 - e6 - d6 - | c6 - - - a5 - - - | a5 - c6 - d6 c6 a5 - | b5 - d6 - b5 - g5 - | c6 - g5 - e5 - g5 - | c6 - - - . . . .'),st:'pop',sw:.1},
-    calm:{bpm:80,ch:cs('C F C G C Am F G'),a:mel('e5 - - - g5 - - - | a5 - - g5 - - e5 - | g5 - - - c6 - - - | b5 - - - - - . . | e5 - - - c6 - - - | b5 - - a5 - - e5 - | f5 - a5 - g5 - d5 - | e5 - - - d5 - - -'),st:'calm',sw:.14},
-    g0:{bpm:128,ch:cs('C F Am G C F G C'),a:mel('e5 e5 . e5 - g5 - . | f5 f5 . f5 - a5 - . | e5 - c5 e5 - a5 - . | d5 - g5 - - - . . | e5 e5 . g5 - c6 - . | a5 - . a5 - f5 - . | d5 - b4 d5 - g5 f5 - | e5 - c5 - . . g5 -'),st:'pop'},
-    g1:{bpm:122,ch:cs('Dm G C Am F G Am Am'),a:mel('a5 - f5 - - a5 g5 - | g5 - - b5 - - . . | g5 - e5 - - g5 e5 - | e5 - - - - - . . | f5 - a5 - - c6 a5 - | b5 - - a5 - g5 - . | e5 - g5 - - c6 - - | a5 - - - . . . .'),st:'lat'},
-    g2:{bpm:132,ch:cs('C C G7 G7 G G7 C C'),a:mel('g5 f#5 g5 g#5 a5 - g5 - | e5 - c5 - e5 - . . | f5 e5 f5 f#5 g5 - f5 - | d5 - b4 - d5 - . . | b5 a#5 b5 c6 d6 - b5 - | g5 - f5 - d5 - b4 - | c5 - e5 - g5 - e5 - | c5 - - - . . . .'),st:'circ'},
-    g3:{bpm:118,ch:cs('Am F C G Am F G Am'),a:mel('a5 - e5 - g5 - e5 - | c6 - a5 - f5 - - - | g5 - e5 - c5 - e5 - | d5 - - - b4 - d5 - | a5 - c6 - e6 - c6 - | a5 - f5 - a5 - - - | g5 - b5 - d6 - b5 - | a5 - - - . . . .'),st:'pop'},
-    det:{bpm:112,ch:cs('Am Am Dm E Am F E Am'),a:mel('e5 . a5 - . g#5 a5 . | c6 - b5 a5 - e5 - . | f5 . a5 - . d6 c6 . | b5 - g#5 - e5 - . . | e5 . a5 - . b5 c6 . | e6 - d6 c6 - a5 - . | f5 - a5 - g#5 - b5 - | a5 - - - . . . .'),st:'jazz',sw:.3},
-    dt2:{bpm:126,ch:cs('Dm Dm Am Am F G E E'),a:mel('d5 - f5 a5 - . a5 - | g5 - f5 - d5 - . . | c5 - e5 a5 - . a5 - | b5 - a5 - e5 - . . | f5 - a5 c6 - . a5 - | b5 - g5 - d5 - g5 - | e5 - g#5 b5 - . d6 - | b5 - g#5 - e5 - . .'),st:'jazz',sw:.24},
-    spc:{bpm:120,ch:cs('Am F C G Am F G Am'),a:mel('e5 - - - a5 - - - | c6 - - b5 a5 - - - | g5 - - - e5 - g5 - | d5 - - - - - . . | e5 - - a5 - - c6 - | f6 - - e6 c6 - - - | d6 - - b5 g5 - b5 - | a5 - - - . . . .'),st:'syn'},
-    sp2:{bpm:130,ch:cs('F G Em Am F G C C'),a:mel('a5 - c6 - - a5 - . | b5 - d6 - - b5 - . | g5 - b5 - e6 - d6 - | c6 - - - a5 - - - | a5 - c6 - f6 - e6 - | d6 - - b5 - - g5 - | e5 - g5 - c6 - e6 - | c6 - - - . . . .'),st:'syn'},
-    adv:{bpm:116,ch:cs('C G Am F C G F G'),a:mel('c5 - g5 - - f5 e5 - | d5 - g5 - - - . . | c5 - a5 - - g5 e5 - | f5 - - - a5 - c6 - | g5 - c6 - - b5 g5 - | b5 - d6 - - - . . | a5 - c6 - f6 - e6 - | d6 - - - g5 - - -'),st:'hero'},
-    tower:{bpm:122,ch:cs('Dm C F G Dm C G Am'),a:mel('d5 - a5 - f5 - a5 - | g5 - e5 - c5 - e5 - | f5 - a5 - c6 - a5 - | g5 - - - b5 - d6 - | d6 - a5 - f5 - a5 - | e6 - c6 - g5 - c6 - | b5 - d6 - g5 - b5 - | a5 - - - . . . .'),st:'pop'},
-    boss:{bpm:146,ch:cs('Am Am F E Am G F E'),a:mel('a5 . a5 g#5 a5 - e5 . | c6 - b5 - a5 - e5 - | f5 . f5 e5 f5 - a5 . | g#5 - b5 - e6 - - . | e6 - c6 - a5 - c6 - | d6 - b5 - g5 - b5 - | c6 - a5 - f5 - a5 - | b5 - g#5 - e5 - - -'),st:'boss'}};
-  /* 편곡: k 큰북 s 작은북 h 심벌(16칸), bs 베이스, cp 반주, ld 가락 악기 */
-  const ST={
-    pop:{k:'x.....x.x.......',s:'....c.......c...',h:'h.s.h.s.h.s.h.so',bs:'x..x..x.x..x..x.',bi:'bas',cp:'..x...x...x...xx',ci:'plk',ld:'flu',l2:'mar',cv:.11},
-    calm:{k:'x.......x.......',s:'........w.......',h:'..s...s...s...s.',bs:'x.......x.......',bi:'bas',cp:'x.x.x.x.x.x.x.x.',ci:'ep',ld:'vib',l2:'flu',cv:.085,arp:1},
-    lat:{k:'x..x....x..x....',s:'w..w..w...w.w...',h:'s.s.s.s.s.s.s.s.',bs:'x..x..x...x.x...',bi:'bas',cp:'x..x..x...x.x...',ci:'plk',ld:'mar',l2:'flu',cv:.1},
-    circ:{k:'x.......x.......',s:'....c.......c.c.',h:'..h...h...h...h.',bs:'x.......y.......',bi:'bas',cp:'....x.......x...',ci:'bra',ld:'flu',l2:'bell',cv:.1},
-    jazz:{k:'x.........x.....',s:'....b.......b...',h:'h...h.h.h...h.h.',bs:'walk',bi:'bas',cp:'..x......x......',ci:'ep',ld:'vib',l2:'bra',cv:.17},
-    syn:{k:'x...x...x...x...',s:'....c.......c...',h:'..o...o...o...o.',bs:'x.xxx.xxx.xxx.xx',bi:'sba',cp:'x.x.x.x.x.x.x.x.',ci:'plk',ld:'lead',l2:'bell',cv:.075,arp:1},
-    hero:{k:'x..x....x..x..x.',s:'....r.......r.rr',h:'h...h...h...h...',bs:'x..x..x.x..x..x.',bi:'bas',cp:'x..x..x.x..x..x.',ci:'plk',ld:'bra',l2:'flu',cv:.1},
-    boss:{k:'x..x..x.x..x..x.',s:'....r.......r..r',h:'h.h.h.h.h.h.h.ho',bs:'xxxxxxxxxxxxxxxx',bi:'sba',cp:'x.....x.....x...',ci:'bra',ld:'lead',l2:'bra',cv:.13}};
-  let cur=null,iv=null,next=0,step=0,T=null;
-  const gk=()=>typeof UNIT_KEY==='string'?UNIT_KEY:'4-1-1';
-  function pick(){const v=typeof VIEW==='string'?VIEW:'';return v==='boss'?'boss':v==='sash'?'tower':['title','dash','lobby','adv','intro','man','tool','daily',''].includes(v)?'lobby':'game';}
-  function song(kind){const v=typeof VIEW==='string'?VIEW:'',g=gk()[0],u=+gk().slice(-1)||1;if(kind==='lobby')return v==='man'||v==='tool'?'calm':'lobby';if(kind!=='game')return kind;let ad=false;try{ad=STAGES.some(s=>s.id===v&&s.adv);}catch(e){}if(ad)return 'adv';let h=0;for(const c of v)h+=c.charCodeAt(0);if(gk()==='4-2-2')return 'g2';return g==='5'?['det','dt2'][(h+u)%2]:g==='6'?['spc','sp2'][(h+u)%2]:['g0','g1','g3'][(h+u)%3];}
-  const pl=(k,t,o)=>play1(k,t,Object.assign({m:1},o)),CG=1.45;
-  function sched(lim){const S=ST[T.st],sp=60/(T.bpm*(window.MUSR||1))/4;while(next<(lim||AC.currentTime+.16)){const n8=step%2,sw=T.sw&&step%4===2?sp*T.sw*2:0,t=next+sw,bar=Math.floor(step/16),s=step%16,sec=Math.floor(bar/8)%4,b=bar%8,B=T.b&&sec%2===1,C=B?T.ch2:T.ch,c=C[b],full=bar>=4,up=sec>=2;
-      const dr=(k,o)=>pl(k,t,o);
-      if(bar%8===0&&s===0&&bar)dr('crs',{v:.16,r:.3});
-      if(b===7&&s>=12&&full){dr('tom',{f:[190,160,130,105][s-12],v:.3,p:(s-13.5)*.25});}
-      else{if(S.k[s]==='x')dr('kik',{v:T.st==='calm'?.14:.34});const q=S.s[s];if(full&&q!=='.')dr({c:'clp',r:'snr',w:'wod',b:'brs'}[q],{v:{c:.3,r:.3,w:.1,b:.22}[q],r:q==='w'?.1:.14});}
-      const h=S.h[s];if(h!=='.'&&(full||s%4===0))dr({h:'hat',s:'shk',o:'ohh'}[h],{v:(h==='o'?.1:.13)*(.8+Math.random()*.4),p:.25});
-      const rt=c[0]>54?c[0]-24:c[0]-12;if(S.bs==='walk'){if(s%4===0){const w=[rt,rt+c[1]-c[0],rt+c[2]-c[0],(()=>{const nx=C[(b+1)%8][0],r2=nx>54?nx-24:nx-12;return r2+(r2>rt?-1:1);})()][s/4];pl('bas',t,{f:mf(w),v:.27,d:sp*3.6});}}
-      else{const q=S.bs[s];if(q!=='.')pl(S.bi,t,{f:mf(rt+(q==='y'?c[2]-c[0]-12+(c[2]-c[0]-12+rt<34?12:0):S.bi==='sba'&&s%4===2?12:0)),v:S.bi==='sba'?.115:T.st==='lat'||T.st==='hero'?.18:.25,d:sp*(S.bi==='sba'?.9:2.4),lp:S.bi==='sba'?900:0});}
-      if(S.cp[s]==='x'){if(S.arp){const o=[0,1,2,1][(s/2)%4],oc=T.st==='syn'?12:12;pl(S.ci,t,{f:mf(c[o]+oc),v:S.cv*1.35*CG,d:sp*2.2,p:s%4?.35:-.35,e:T.st==='syn'?.35:.2,lp:T.st==='syn'?2600:0});}else c.forEach((m,i)=>pl(S.ci,t+i*.008,{f:mf(m+(S.ci==='bra'||S.ci==='ep'?0:12)),v:S.cv*CG,d:sp*1.8,p:(i-1)*.35,lp:S.ci==='bra'?1900:0,r:.1}));}
-      if(s===0&&(full||T.st==='calm'||T.st==='hero'))c.forEach((m,i)=>pl('str',t,{f:mf(m),v:T.st==='calm'?.075:.055,at:.25,d:sp*15,p:(i-1)*.5,lp:1500,r:.3}));
-      if(s%2===0&&(bar>=2||T.st==='calm'||kd!=='game')){const L=(B?T.b:T.a)[b].find(q=>q[0]===s/2);if(L){const nm=up?S.l2:S.ld,dn=(nm==='bra'?12:0);pl(nm,t,{f:mf(L[2]-dn),v:{flu:.3,vib:.38,mar:.5,bell:.24,lead:.27,bra:.4}[nm],d:Math.max(.12,L[1]*sp*2*.92),r:.24,e:.18,lp:nm==='lead'?3000:nm==='bra'?2600:0});if(up&&T.st!=='calm'&&L[1]>1)pl('bell',t,{f:mf(L[2]+(L[2]<84?12:0)),v:.04,r:.4,p:-.4});}}
-      next+=sp;step++;}}
-  let kd='';
-  function play(kind){if(!DB.music)return;try{ac();}catch(e){return;}kind=kind||pick();const k=song(kind);if(cur===k&&iv)return;stop();cur=k;kd=kind;T=TR[k];next=AC.currentTime+.1;step=0;{const g=BUS.mus.gain,t=AC.currentTime;g.cancelScheduledValues(t);g.setValueAtTime(.0001,t);g.linearRampToValueAtTime(k==='calm'?.42:.4,t+.35);}iv=setInterval(()=>{if(AC.state!=='running'){next=Math.max(next,AC.currentTime+.05);}if(next<AC.currentTime-.5)next=AC.currentTime+.05;try{sched();}catch(e){}},30);}
-  function stop(){clearInterval(iv);iv=null;if(AC&&BUS){const g=BUS.mus.gain,t=AC.currentTime;g.cancelScheduledValues(t);g.setValueAtTime(Math.max(.0001,g.value),t);g.linearRampToValueAtTime(.0001,t+.12);}}
+/* 배경 음악: 단원과 장면에 맞는 곡을 이어서 되풀이한다 */
+const Music=(()=>{const LEN={"lobby4":68.57143,"think":45.71429,"run":54.85714,"rag":41.73913,"circus":53.33333,"cancan":50.52632,"boogie":34.28571,"breeze":60.95238,"quest":57.31343,"boss":51.2,"jazz":47.21311,"chase":49.87013,"space":38.4,"launch":54.08451,"fiesta":61.93548,"endless":53.33333},SG={'4-1-1':['run','fiesta'],'4-1-2':['breeze','run'],'4-1-3':['fiesta','run'],'4-1-4':['rag','breeze'],'4-1-5':['cancan','run'],'4-1-6':['breeze','fiesta'],'4-2-1':['rag','run'],'4-2-2':['circus'],'4-2-3':['cancan','run'],'4-2-4':['boogie'],'4-2-5':['breeze','run'],'4-2-6':['fiesta','breeze']};
+  let cur=null,src=null,gn=null,tk=0,want=null;const B={},ord=[];const gk=()=>typeof UNIT_KEY==='string'?UNIT_KEY:'4-1-1',view=()=>typeof VIEW==='string'?VIEW:'';
+  const CALM=['title','dash','lobby','adv','intro','man','tool','daily','','hub'];
+  function pick(){const v=view();return v==='boss'?'boss':v==='sash'?'tower':CALM.includes(v)?'lobby':'game';}
+  function song(kind,vv){const v=vv??view(),k=gk(),g=k[0];if(kind==='lobby')return v==='man'||v==='tool'?'think':g==='5'?'jazz':g==='6'?'space':'lobby4';if(kind==='tower')return 'endless';if(kind!=='game')return LEN[kind]?kind:'run';let ad=false;try{ad=STAGES.some(s=>s.id===v&&s.adv);}catch(e){}
+    if(ad)return g==='5'?'chase':g==='6'?'launch':'quest';let h=0;for(const c of v)h+=c.charCodeAt(0);if(g==='5')return ['chase','jazz','endless'][h%3];if(g==='6')return ['launch','endless'][h%2];const L=SG[k]||['run'];return L[h%L.length];}
+  const load=k=>B[k]||(B[k]=getBuf(k+'.mp3').then(b=>{ord.push(k);while(ord.length>3){const o=ord.shift();if(o!==cur&&o!==k)delete B[o];else ord.push(o);}return b;}).catch(e=>{delete B[k];throw e;}));
+  function start(k){const id=++tk;load(k).then(b=>{if(id!==tk||want!==k||!DB.music)return;const s=AC.createBufferSource(),g=AC.createGain(),t=AC.currentTime+.03;s.buffer=b;s.loop=true;s.loopStart=.1;s.loopEnd=.1+LEN[k];s.playbackRate.value=RT();g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(1,t+.5);s.connect(g);g.connect(BUS.mus);s.start(t,.1);src=s;gn=g;const m=BUS.mus.gain;m.cancelScheduledValues(t);m.setValueAtTime(k==='think'?.3:k==='boss'?.5:.42,t);}).catch(()=>{});}
+  function drop(f=.35){tk++;if(!src)return;const s=src,g=gn,t=AC.currentTime;src=gn=null;g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(Math.max(.0001,g.gain.value),t);g.gain.linearRampToValueAtTime(.0001,t+f);s.stop(t+f+.05);}
+  function play(kind){if(!DB.music)return;try{ac();}catch(e){return;}const k=song(kind||pick());if(want===k&&(src||cur===k))return;drop();want=cur=k;start(k);}
+  function stop(){want=cur=null;if(AC)drop(.25);}
+  const RT=()=>1+((window.MUSR||1)-1)*.35;setInterval(()=>{if(src&&Math.abs(src.playbackRate.value-RT())>.004)src.playbackRate.setTargetAtTime(RT(),AC.currentTime,.4);},900);
   function sync(){document.querySelectorAll('.music').forEach(b=>{b.classList.toggle('moff',!DB.music);b.setAttribute('aria-pressed',!!DB.music);});}
   document.querySelectorAll('.music').forEach(b=>b.addEventListener('click',()=>{DB.music=!DB.music;save();sync();DB.music?play():stop();}));sync();
-  return {play,stop,sync,TR,get cur(){return cur;},_song:song,_r(k,sec){cur=k;kd='game';T=TR[k];step=0;next=.05;sched(sec);}};})();
+  if(/[?&]t=/.test(location.search))window.__snd=()=>({AC,BUS,Smp,beep,chord,M:{play,stop,song,get cur(){return cur;}},G:Object.keys(GAMES)});
+  return {play,stop,sync,get cur(){return cur;},_song:song};})();
 
 /* ================= 3D 공용 ================= */
 let V=null;
