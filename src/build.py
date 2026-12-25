@@ -15,7 +15,7 @@ def save(name,h):
     h=re.sub(r'''font-family:(["'])Noto Sans KR\1(?=[;}"])''',lambda m:'font-family:'+m[1]+'Noto Sans KR'+m[1]+(',sans-serif' if True else ''),h)
     assert h.count(CDN)==1;claude(name,h);h=h.replace(CDN,'../lib/three.min.js').replace('@LIB@','../lib/')
     # 분수는 언제나 위아래로 쌓아서 보여 준다
-    k=h.index('<script');h=h[:k]+'<script>'+open(S+'/common/frac.js',encoding='utf-8').read()+'</script>\n<script>'+open(S+'/common/herokit.js',encoding='utf-8').read()+('</script>\n<script>'+open(S+'/common/pic3.js',encoding='utf-8').read() if name[0]=='3' else '')+'</script>\n'+h[k:]
+    k=h.index('<script');h=h[:k]+'<script>'+open(S+'/common/frac.js',encoding='utf-8').read()+'</script>\n<script>'+open(S+'/common/rush.js',encoding='utf-8').read()+'</script>\n<script>'+open(S+'/common/herokit.js',encoding='utf-8').read()+('</script>\n<script>'+open(S+'/common/pic3.js',encoding='utf-8').read() if name[0]=='3' else '')+'</script>\n'+h[k:]
     # 다른 단원으로 가는 길
     q='<button class="pill ib" id="setBtn"';assert h.count(q)==1;h=h.replace(q,'<a class="pill tohub" href="../" aria-label="단원 고르기" style="text-decoration:none"><svg viewBox="0 0 24 24" width="20" height="20" fill="#fff"><path d="M12 3 2.5 11.2h2.7V20a1 1 0 0 0 1 1h3.9v-5.6h3.8V21h3.9a1 1 0 0 0 1-1v-8.8h2.7z"/></svg><span>단원 고르기</span></a>'+q)
     a='<button class="tskip" id="tSkip">';assert h.count(a)==1;h=h.replace(a,'<a class="thome" href="../">단원 고르기</a>'+a)

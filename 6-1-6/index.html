@@ -872,6 +872,21 @@ P.measureText=function(t){return typeof t==='string'&&t.indexOf(S)>=0?{width:lay
 const draw=(B,st)=>function(t,x,y){if(typeof t!=='string'||t.indexOf(S)<0)return B.apply(this,arguments);const {L,w,s}=lay(this,t);this.save();const al=this.textAlign,x0=al==='center'?x-w/2:al==='right'||al==='end'?x-w:x,bl=this.textBaseline,cy=bl==='middle'?y:bl==='top'||bl==='hanging'?y+s*.5:y-s*.34,ft=this.font,sm=ft.replace(/([\d.]+)px/,(_,a)=>a*Z+'px');L.forEach(o=>{if(!o.f){this.textAlign='left';B.call(this,o.q,x0+o.x,y);return;}this.font=sm;this.textAlign='center';this.textBaseline='middle';const cx=x0+o.x+o.w/2;B.call(this,o.q[0],cx,cy-s*.36);B.call(this,o.q[1],cx,cy+s*.47);const h=s*.075,W=o.w-s*.06;st?this.strokeRect(cx-W/2,cy+s*.02,W,h):this.fillRect(cx-W/2,cy+s*.02,W,h);this.font=ft;this.textBaseline=bl;});this.restore();};
 P.fillText=draw(F,0);P.strokeText=draw(K,1);})();
 </script>
+<script>/* 답을 먼저 찾은 아이를 위한 「빨리!」 단추. 문제 앞에서 느려질 때만 나온다.
+   한 번 누르면 그 문제를 지날 때까지 빨라지고, 다시 누르면 천천히 돌아간다. (글쇠: F, Shift)
+   쓰는 법: const rs=Rush('게임 id'[, 글자]); 매 프레임 if(rs.show(느린 구간인가)) 빠르게 */
+window.Rush=function(id,label){
+  const b=document.createElement('button');b.type='button';b.className='rushb';b.hidden=true;b.setAttribute('aria-pressed','false');
+  b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 5.200v13.600L12 12zM12 5.200v13.600L20.500 12z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>'+(label||'빨리!')+'</span>';
+  let on=false,vis=false;const set=v=>{if(on===v)return;on=v;b.classList.toggle('on',v);b.setAttribute('aria-pressed',v);};
+  const tap=()=>{if(!vis)return;set(!on);try{if(on){beep(520,.07,'triangle',.06);setTimeout(()=>beep(780,.09,'triangle',.06),70);}else beep(360,.06,'triangle',.05);}catch(e){}};
+  b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();tap();});
+  addEventListener('keydown',e=>{if(vis&&!e.repeat&&(e.code==='KeyF'||e.key==='Shift')){try{if(VIEW!==id)return;}catch(q){}tap();}});
+  document.getElementById(id).appendChild(b);
+  return {el:b,tap,get on(){return on;},show(v){v=!!v;if(v!==vis){vis=v;b.hidden=!v;if(!v)set(false);}return on;}};
+};
+document.head.insertAdjacentHTML('beforeend','<style>.rushb{position:absolute;right:calc(var(--sar,0px) + 14px);bottom:calc(var(--sab,0px) + 128px);z-index:6;min-width:92px;height:60px;padding:0 14px;border:0;border-radius:30px;display:flex;align-items:center;justify-content:center;gap:5px;font:400 21px/1 Jua,sans-serif;color:#fff;background:linear-gradient(#6fd0ff,#2f7fe8);box-shadow:inset 0 2px 0 #d0f0ff,0 5px 0 #1a4fa8,0 10px 20px #0b0f3355;cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none;animation:rushin .22s ease-out}.rushb[hidden]{display:none}#kite .rushb{bottom:calc(var(--sab,0px) + 18px)}#kite .tgtoast,#kite .tgtoast.on{bottom:calc(var(--sab,0px) + 92px)!important}@media(orientation:landscape){#runner .tgask{left:auto!important;right:calc(var(--sar,0px) + 14px)!important;transform:scale(.8)!important;transform-origin:100% 0}}#fall .rushb{right:auto;left:calc(var(--sal,0px) + 14px);bottom:calc(var(--sab,0px) + 26px)}.rushb svg{width:25px;height:25px}.rushb.on{background:linear-gradient(#ffb04a,#f0601f);box-shadow:inset 0 2px 0 #ffe6b8,0 2px 0 #a83a0c,0 6px 14px #0b0f3355;transform:translateY(3px)}.rushb:focus-visible{outline:3px solid #fff}@keyframes rushin{from{transform:scale(.6);opacity:0}}@media(prefers-reduced-motion:reduce){.rushb{animation:none}}</style>');
+</script>
 <script>/* ================= 히어로 에디션: 셈셈 영웅단 (더하기 · 곱하기 · 나누기 · 같다). 모든 학년이 함께 쓴다 ================= */
 const HEROS={P:{n:'더하기',s:'+',m:0xff8a1e,d:0xd8601a,l:0xffe9b0,a:0x2f5fd0},X:{n:'곱하기',s:'×',m:0x8a3ae8,d:0x5a22b0,l:0xffa0e0,a:0xff4fa8},D:{n:'나누기',s:'÷',m:0x14a890,d:0x0c7868,l:0xd8ff8a,a:0xffb02e},E:{n:'같다',s:'=',m:0xf4f7ff,d:0xc4d0ec,l:0x36b4ff,a:0x2a7ae8}},HEROK=Object.keys(HEROS),heroL=(w,p=[0,10,10,12])=>HEROK.map((k,i)=>['hz'+k,HEROS[k].n+' '+w,p[i]]),heroK=id=>typeof id==='string'&&/^hz[PXDE]$/.test(id)?id[2]:null;
 const HeroKit=(v,T)=>{const hx=c=>'#'+new T.Color(c).getHexString(),C={},tx=(k,w,h,f)=>C[k]||(C[k]=v.canvasTex(w,h,f)),toon=v.toon;
