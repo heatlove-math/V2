@@ -22,6 +22,7 @@ const DokAct=(()=>{let v,T;const PI=Math.PI;
     while(A.i<F.e.length&&A.t>=F.e[A.i][0]){const e=F.e[A.i++];if(fx)fx.event(g,e,A);if(U.on)U.on(e);}
     if(fx&&F.s.length&&A.t>F.s[0]&&A.t<F.s[1])fx.trail(g);
     Dok.setFace(g,A.t>F.t-.45&&p!=='oops'?'happy':p==='oops'&&A.t<.54?'brave':F.f,'open');A.done=A.t>=F.t;if(A.done&&J.bat)J.bat.rotation.z=((J.bat.rotation.z+PI)%(2*PI)+2*PI)%(2*PI)-PI;}
+  /* 공용 무대에서는 어두운 얼굴 대신 정해 둔 표정 */
   const busy=g=>{const a=g.userData.ac;return!!(a&&!a.done);};
   /* 타격 효과: 충격파·먼지·금 간 땅·글자·궤적·튀어나오는 보물 */
   function fxs(sc,o={}){const G=new T.Group();sc.add(G);const L=[],loot=[];let sh=0;const vv=new T.Vector3(),W={};
@@ -46,10 +47,10 @@ const DokAct=(()=>{let v,T;const PI=Math.PI;
       if(k==='throw'){const b=DokItem.bat(g.userData.o.bat||'wood'),h=new T.Group();b.position.y=-.8;h.add(b);G.add(h);J.bat.visible=false;fly={h,t:0,d:s,g,b:0};snd(520,.2,'sine',.06);}
       if(k==='catch'){if(fly){G.remove(fly.h);fly=null;}J.bat.visible=true;puff(p.x,p.z,.45,6);snd(760,.08,'triangle',.08);}
       if(k==='dizzy'){for(let i=0;i<4;i++){const q=Dok.star(.17,v.toon(0xffd23f),0,0,0,G);G.remove(q);add(q,1.1,(k,m)=>{const a=k*9+i*1.57,h=J.h.getWorldPosition(vv);m.position.set(h.x+Math.cos(a)*1.0*sc_,h.y+.85*sc_,h.z+Math.sin(a)*.8*sc_);m.rotation.y=a;m.scale.setScalar(k>.85?(1-k)/.15:1);});}}
-      if(w){const hy=3.45;word(w,k==='hit'?p.x+(dx?dx*1.5:-.5):p.x+.2,hy*Math.max(.8,sc_),p.z+.4,B.c[0]===0xffffff?0xff8fb0:B.c[0]);}}
+      if(w&&!o.noWord){const hy=3.45;word(w,k==='hit'?p.x+(dx?dx*1.5:-.5):p.x+.2,hy*Math.max(.8,sc_),p.z+.4,B.c[0]===0xffffff?0xff8fb0:B.c[0]);}}
     function update(dt){for(let i=L.length-1;i>=0;i--){const e=L[i];e.t+=dt;const k=Math.min(1,e.t/e.life);e.f(k,e.m);if(k>=1){G.remove(e.m);L.splice(i,1);}}
       for(let i=loot.length-1;i>=0;i--){const e=loot[i];e.t+=dt;const p=e.g.position,fl=(o.y||0)+.16;if(p.y>fl||e.v[1]>0){e.v[1]-=13*dt;p.x+=e.v[0]*dt;p.y+=e.v[1]*dt;p.z+=e.v[2]*dt;e.g.rotation.x+=e.r[0]*dt;e.g.rotation.y+=e.r[1]*dt;if(p.y<=fl&&e.v[1]<0){p.y=fl;if(e.v[1]<-1.6){e.v=[e.v[0]*.55,-e.v[1]*.42,e.v[2]*.55];e.r=e.r.map(q=>q*.5);}else{e.v[1]=0;e.g.rotation.x=0;}}}if(e.t>4.2){e.g.scale.setScalar(Math.max(.01,1-(e.t-4.2)*3));if(e.t>4.55){G.remove(e.g);loot.splice(i,1);}}}
       if(fly){fly.t+=dt;const k=Math.min(1,fly.t/fly.d),a=k*6.28,p=fly.g.position,s=fly.g.scale.x;fly.h.position.set(p.x+.5*s+Math.sin(a)*2.3,1.5+Math.sin(k*3.14)*1.0,p.z+.6+(1-Math.cos(a))*1.15);fly.h.rotation.set(0,0,-fly.t*24);fly.b+=dt;if(fly.b>.1){fly.b=0;burst.burst(fly.h.position.x,fly.h.position.y,fly.h.position.z,DokItem.BAT[fly.g.userData.o.bat||'wood'].c,4,2);snd(640,.04,'sine',.025);}if(k>=1){G.remove(fly.h);fly.g.userData.J.bat.visible=true;fly=null;}}
       if(trT>0){trT-=dt;}else if(tr.length)tr.splice(0,2);drawTrail();burst.update(dt);sh=Math.max(0,sh-dt*.55);}
-    return {event,update,trail,burst:burst.burst,word,clear(){loot.forEach(e=>G.remove(e.g));loot.length=0;if(fly){G.remove(fly.h);fly=null;}},shake(cam){if(sh>0){cam.position.x+=(Math.random()-.5)*sh*1.6;cam.position.y+=(Math.random()-.5)*sh*1.6;}}};}
+    return {o,event,update,trail,burst:burst.burst,word,clear(){loot.forEach(e=>G.remove(e.g));loot.length=0;if(fly){G.remove(fly.h);fly=null;}},shake(cam){if(sh>0){cam.position.x+=(Math.random()-.5)*sh*1.6;cam.position.y+=(Math.random()-.5)*sh*1.6;}}};}
   return {init(V,TT){v=V;T=TT;},KF,start,step,busy,fxs};})();

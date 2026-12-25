@@ -1,0 +1,6 @@
+/* ---------- 3학년: 도깨비 마을 ---------- */
+#adv{background:#1c1547!important}#lobby{background:#1c1547}.logo h1{-webkit-text-stroke-color:#2a1450!important}
+#intro{background:radial-gradient(60% 40% at 50% 70%,#ffb07a66 0%,#a8486a33 50%,#0000 78%),linear-gradient(#16103e 0%,#3a2a7a 45%,#8a4a7a 78%,#2a1656 100%)!important}
+.mission .av{background:linear-gradient(#8a6ae0,#4a3590)!important}
+.v3{position:absolute;right:calc(var(--sar,0px) + 12px);top:calc(var(--sat) + 74px);z-index:5;display:flex;flex-direction:column;gap:2px;padding:3px;border-radius:16px;background:#0f0b2ed8}.v3[hidden]{display:none}.v3 button{min-width:58px;min-height:44px;border-radius:13px;background:none;color:#fff;font-family:Jua;font-size:15px;padding:0 9px}.v3 button[aria-pressed=true]{background:#ffd23f;color:#2c2140}
+.jbtn.hit3{right:calc(var(--sar,0px) + 122px);background:linear-gradient(#ff9fb4,#e8405f);color:#fff;box-shadow:inset 0 2px 0 #ffd6e0,0 6px 0 #a01f42,0 12px 24px #0b0f3366}

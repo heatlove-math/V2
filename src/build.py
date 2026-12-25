@@ -40,6 +40,11 @@ for k in ('4-2-1','4-2-2','4-2-3','4-2-4','4-2-5','4-2-6'):
     if os.path.exists(p):save(k,load('u'+k.replace('-','_'),p).build())
 
 sys.path.insert(0,S+'/g5')
+sys.path.insert(0,S+'/g3')
+for k in ('3-1-1','3-1-2','3-1-3','3-1-4','3-1-5','3-1-6','3-2-1','3-2-2','3-2-3','3-2-4','3-2-5','3-2-6'):
+    p=S+'/unit%s/assemble.py'%k.replace('-','_')
+    if os.path.exists(p):save(k,load('u'+k.replace('-','_'),p).build())
+
 for k in ('5-1-1','5-1-2','5-1-3','5-1-4','5-1-5','5-1-6','5-2-1','5-2-2','5-2-3','5-2-4','5-2-5','5-2-6'):
     p=S+'/unit%s/assemble.py'%k.replace('-','_')
     if os.path.exists(p):save(k,load('u'+k.replace('-','_'),p).build())
@@ -52,12 +57,12 @@ for k in ('6-1-1','6-1-2','6-1-3','6-1-4','6-1-5','6-1-6','6-2-1','6-2-2','6-2-3
 # 첫 화면(단원 하늘섬): 그림 엔진만 가져와 만든다
 def hub():
     rd=lambda p:open(S+'/'+p,encoding='utf-8').read()
-    h=rd('hub/hub.html')+''.join(rd('unit1/'+f) for f in ['d_core.js','d5_gfx.js','d7_orbit.js','d6_spirit.js']).replace('V={setMood,se,','V={setMood,shell,bas,se,')+rd('unit4_2_1/kit.js').split('const SWEET=')[0]+rd('unit4_2_2/kit.js').split('const CIRC=')[0]+rd('unit4_2_3/kit.js').split('const FIELD=')[0]+rd('unit4_2_4/kit.js').split('const CLDC=')[0]+rd('unit4_2_5/kit.js').split('const AIRY=')[0]+rd('unit4_2_6/kit.js').split('const World=')[0]+rd('unit5_2_1/kit.js').split('const PARK=')[0]+rd('unit5_2_2/kit.js').split('const SAND=')[0]+rd('unit5_2_3/kit.js').split('const PALACE=')[0]+rd('unit5_2_4/kit.js').split('const ICY=')[0]+rd('unit5_2_5/kit.js').split('const TOYS=')[0]+rd('unit5_2_6/kit.js').split('const NITE=')[0]+rd('unit6_2_1/kit.js').split('const COMET=')[0]+rd('unit6_2_2/kit.js').split('const AQUA=')[0]+rd('unit6_2_3/kit.js').split('const MUSE=')[0]+rd('unit6_2_4/kit.js').split('const JURA=')[0]+rd('unit6_2_5/kit.js').split('const SWEET=')[0]+rd('unit6_2_6/kit.js').split('const LUNA=')[0]+rd('grade56/hero5.js')+'const BAR6='+rd('g6/kit6.js').split('const BAR6=')[1]+rd('hub/hub.js')+'document.fonts&&document.fonts.load?Promise.race([Promise.all([document.fonts.load("40px Jua","가1"),document.fonts.load("40px Jua","억")]),new Promise(r=>setTimeout(r,1500))]).then(Hub.start,Hub.start):Hub.start();\n}\n</script>\n</body>\n</html>\n'
+    h=rd('hub/hub.html')+''.join(rd('unit1/'+f) for f in ['d_core.js','d5_gfx.js','d7_orbit.js','d6_spirit.js']).replace('V={setMood,se,','V={setMood,shell,bas,se,')+rd('unit4_2_1/kit.js').split('const SWEET=')[0]+rd('unit4_2_2/kit.js').split('const CIRC=')[0]+rd('unit4_2_3/kit.js').split('const FIELD=')[0]+rd('unit4_2_4/kit.js').split('const CLDC=')[0]+rd('unit4_2_5/kit.js').split('const AIRY=')[0]+rd('unit4_2_6/kit.js').split('const World=')[0]+rd('unit5_2_1/kit.js').split('const PARK=')[0]+rd('unit5_2_2/kit.js').split('const SAND=')[0]+rd('unit5_2_3/kit.js').split('const PALACE=')[0]+rd('unit5_2_4/kit.js').split('const ICY=')[0]+rd('unit5_2_5/kit.js').split('const TOYS=')[0]+rd('unit5_2_6/kit.js').split('const NITE=')[0]+rd('unit6_2_1/kit.js').split('const COMET=')[0]+rd('unit6_2_2/kit.js').split('const AQUA=')[0]+rd('unit6_2_3/kit.js').split('const MUSE=')[0]+rd('unit6_2_4/kit.js').split('const JURA=')[0]+rd('unit6_2_5/kit.js').split('const SWEET=')[0]+rd('unit6_2_6/kit.js').split('const LUNA=')[0]+rd('grade56/hero5.js')+'const BAR6='+rd('g6/kit6.js').split('const BAR6=')[1]+''.join(rd('grade3/'+f+'.js') for f in ('dokitem','dokact','dok','dokset'))+rd('g3/kit3.js').split('/* 위·앞·옆에서')[0]+rd('hub/hub.js')+'document.fonts&&document.fonts.load?Promise.race([Promise.all([document.fonts.load("40px Jua","가1"),document.fonts.load("40px Jua","억")]),new Promise(r=>setTimeout(r,1500))]).then(Hub.start,Hub.start):Hub.start();\n}\n</script>\n</body>\n</html>\n'
     assert h.count(CDN)==1;h=h.replace(CDN,'lib/three.min.js').replace('@LIB@','lib/');open(ROOT+'/index.html','w',encoding='utf-8').write(h)
     p=os.path.join(tempfile.gettempdir(),'chk_hub.js');open(p,'w',encoding='utf-8').write('\n'.join(re.findall(r'<script>([\s\S]*?)</script>',h)))
     try:e=subprocess.run(['node','--check',p],capture_output=True,text=True).stderr
     except FileNotFoundError:e=''
     print('첫 화면',e[:900] or 'OK',len(h))
-    for g in '456':
+    for g in '3456':
         os.makedirs(ROOT+'/'+g,exist_ok=True);open(ROOT+'/%s/index.html'%g,'w',encoding='utf-8').write('<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>십이지 탐험대 · %s학년</title><meta property="og:title" content="십이지 탐험대 · %s학년 수학"><meta property="og:description" content="%s학년 단원을 게임으로 배우는 수학 모험"><meta property="og:image" content="https://heatlove-math.github.io/V2/%s/og.jpg"><meta property="og:type" content="website"><meta http-equiv="refresh" content="0;url=../?g=%s"><script>location.replace("../?g=%s")</script></head><body><a href="../?g=%s">%s학년 들어가기</a></body></html>'%((g,)*8))
 hub()
