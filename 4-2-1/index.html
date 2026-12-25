@@ -803,6 +803,22 @@ label.l{font-weight:800;font-size:14px;color:var(--soft)}
 <section id="boss" class="screen gscreen" hidden aria-label="꿀꺽이 대결"><div class="loading" id="bossLoad">불러오는 중…</div><canvas id="bossCv" class="view"></canvas>
 <div class="hud"><button class="pill ib" data-exit aria-label="그만하기">←</button><div class="chips" id="bossChips"></div><div class="sp"></div><div class="pill" id="bossRd">1/10</div><button class="pill ib music" aria-label="음악 켜고 끄기">♪</button></div>
 <div class="tgtime"><i id="bossTime"></i></div><div class="tgwho" id="bossWho" hidden></div><div class="tgask " id="bossAsk" hidden></div><div class="fcombo" id="bossCombo"></div><div class="fstart" id="bossStart"></div><div class="flash" id="bossFlash"></div><div class="tgtoast" id="bossToast" role="status"></div><div class="ov" id="bossOv" hidden></div></section>
+<script>/* 분수 막대: 글 속의 a⁄b(U+2044)를 화면에서도 그림글씨에서도 위아래로 쌓은 분수로 보여 준다 */
+(()=>{const S='\u2044',R=/(\d+(?:\.\d+)?|[□○△▲])\u2044(\d+(?:\.\d+)?|[□○△▲])/g,NS='http://www.w3.org/2000/svg';
+const css=document.createElement('style');css.textContent='.slfr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.02;margin:0 .1em;font-size:.78em;font-weight:inherit;color:inherit;white-space:nowrap}.slfr>span{display:block!important;margin:0!important;padding:.02em .16em!important;min-width:1em;text-align:center;font-size:1em!important;color:inherit!important;background:none!important;border:0}.slfr>span:first-child{position:relative;padding-bottom:.11em!important}.slfr>span:first-child::after{content:"";position:absolute;left:0;right:0;bottom:0;border-bottom:.09em solid currentColor;z-index:2}';document.head.appendChild(css);
+const one=n=>{const t=n.nodeValue;if(!t||t.indexOf(S)<0)return;const p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA|TITLE|OPTION)$/i.test(p.nodeName))return;const f=document.createDocumentFragment(),svg=p.namespaceURI===NS;let i=0,m;R.lastIndex=0;while(m=R.exec(t)){if(m.index>i)f.append(t.slice(i,m.index));i=m.index+m[0].length;
+  if(svg){const k=(a,dy,u)=>{const e=document.createElementNS(NS,'tspan');e.setAttribute('dy',dy);e.setAttribute('font-size','72%');if(u)e.setAttribute('text-decoration','underline');e.textContent=a;const x=p.getAttribute('x');if(x!=null)e.setAttribute('x',x);return e;};f.append(k(m[1],'-.42em',1),k(m[2],'1em'));}
+  else{const e=document.createElement('span');e.className='slfr';e.setAttribute('role','img');e.setAttribute('aria-label',m[2]+'분의 '+m[1]);[m[1],m[2]].forEach(a=>{const q=document.createElement('span');q.textContent=a;e.append(q);});f.append(e);}}
+  if(!i)return;if(i<t.length)f.append(t.slice(i));p.replaceChild(f,n);};
+const walk=n=>{if(n.nodeType===3)one(n);else if(n.nodeType===1&&n.textContent.indexOf(S)>=0){const w=document.createTreeWalker(n,4),L=[];while(w.nextNode())L.push(w.currentNode);L.forEach(one);}};
+new MutationObserver(L=>L.forEach(r=>r.type==='characterData'?one(r.target):r.addedNodes.forEach(walk))).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
+const P=CanvasRenderingContext2D.prototype,F=P.fillText,K=P.strokeText,M=P.measureText,Z=.72;
+const parts=t=>{const o=[];let i=0,m;R.lastIndex=0;while(m=R.exec(t)){if(m.index>i)o.push(t.slice(i,m.index));o.push([m[1],m[2]]);i=m.index+m[0].length;}if(i<t.length)o.push(t.slice(i));return o;};
+const lay=(c,t)=>{const s=+(c.font.match(/([\d.]+)px/)||[0,16])[1];let w=0;const L=parts(t).map(q=>{const f=typeof q!=='string',a=f?Math.max(M.call(c,q[0]).width,M.call(c,q[1]).width)*Z+s*.2:M.call(c,q).width,o={q,f,w:a,x:w};w+=a;return o;});return {L,w,s};};
+P.measureText=function(t){return typeof t==='string'&&t.indexOf(S)>=0?{width:lay(this,t).w}:M.apply(this,arguments);};
+const draw=(B,st)=>function(t,x,y){if(typeof t!=='string'||t.indexOf(S)<0)return B.apply(this,arguments);const {L,w,s}=lay(this,t);this.save();const al=this.textAlign,x0=al==='center'?x-w/2:al==='right'||al==='end'?x-w:x,bl=this.textBaseline,cy=bl==='middle'?y:bl==='top'||bl==='hanging'?y+s*.5:y-s*.34,ft=this.font,sm=ft.replace(/([\d.]+)px/,(_,a)=>a*Z+'px');L.forEach(o=>{if(!o.f){this.textAlign='left';B.call(this,o.q,x0+o.x,y);return;}this.font=sm;this.textAlign='center';this.textBaseline='middle';const cx=x0+o.x+o.w/2;B.call(this,o.q[0],cx,cy-s*.36);B.call(this,o.q[1],cx,cy+s*.47);const h=s*.075,W=o.w-s*.06;st?this.strokeRect(cx-W/2,cy+s*.02,W,h):this.fillRect(cx-W/2,cy+s*.02,W,h);this.font=ft;this.textBaseline=bl;});this.restore();};
+P.fillText=draw(F,0);P.strokeText=draw(K,1);})();
+</script>
 <script src="../lib/three.min.js"></script>
 <script>
 {
@@ -827,7 +843,7 @@ const fr=(a,b,c='')=>`<span class="fr5 ${c}"><i>${a}</i><i>${b}</i></span>`,mx=(
 /* 대분수로 쓰되 바꾸기 전 모습 그대로: w 와 n/d (n 이 d 보다 커도) */
 const mr=(w,n,d)=>w?`<span class="mx5"><b>${w}</b>${fr(n,d)}</span>`:fr(n,d);
 /* 말로 읽기·기록용 글 */
-const ftx=(n,d)=>{const w=Math.floor(n/d),r=n-w*d;return r?(w?w+'과 ':'')+r+'/'+d:String(w);};
+const ftx=(n,d)=>{const w=Math.floor(n/d),r=n-w*d;return r?(w?w+'과 ':'')+r+'⁄'+d:String(w);};
 const safeF=s=>/<span class="(fr5|mx5)/.test(s)?s:esc(s);
 /* 읽을 때 마지막 소리에 맞는 조사: 분수는 분자를 끝에 읽는다 */
 const fjo=(n,d,a,b)=>{const r=n%d;return mx(n,d)+jo(String(r||Math.floor(n/d)),a,b).slice(String(r||Math.floor(n/d)).length);};
@@ -1903,7 +1919,7 @@ const LINES=[
  {w:'dol',t:'나는 별사탕 정령 <b>슈슈</b>! 먼저 조각을 모아 보자.<span class="road"><i>2차시</i><b>진분수의 덧셈</b><i>3차시</i><b>대분수의 덧셈</b></span>'},
  {w:'mong',t:'나는 식빵 정령 <b>빵이</b>. 덜어 내는 것도 배워야 빵을 팔 수 있어.<span class="road"><i>4차시</i><b>진분수의 뺄셈</b><i>5차시</i><b>대분수의 뺄셈 (1)</b><i>6차시</i><b>자연수와 분수의 뺄셈</b><i>7차시</i><b>대분수의 뺄셈 (2)</b></span>'},
  {w:'mong',t:'그런데 큰일이야! <b>꿀꺽이</b>가 축제 케이크를 마구 삼키고 다녀. 온전한 케이크가 하나도 안 남았어!'},
- {w:'dol',t:'비밀 하나! 분모는 <b>조각의 크기</b>, 분자는 <b>조각의 개수</b>야. 크기가 같으면 개수만 세면 돼.<span class="eg">3/8 + 5/8 = 8/8 = 1, 딱 맞는 케이크!</span>'},
+ {w:'dol',t:'비밀 하나! 분모는 <b>조각의 크기</b>, 분자는 <b>조각의 개수</b>야. 크기가 같으면 개수만 세면 돼.<span class="eg">3⁄8 + 5⁄8 = 8⁄8 = 1, 딱 맞는 케이크!</span>'},
  {w:'bandi',t:'차시마다 <b>개념 탐구</b>로 배우고, <b>딱 맞는 케이크</b>와 <b>구름 빵가게</b>, <b>무지개 다리</b> 모험을 해 봐. 자, 출발!'}];
 const ICON={book:'<path d="M6 8h16v34H6zM26 8h16v34H26z" fill="#fff"/><path d="M10 14h8M10 20h8M30 14h8M30 20h8" stroke="#3b41b8" stroke-width="3"/>',
  grid:'<rect x="6" y="8" width="36" height="32" rx="6" fill="#fff"/><g fill="#3b41b8"><rect x="11" y="13" width="7" height="9" rx="2"/><rect x="21" y="13" width="7" height="9" rx="2"/><rect x="31" y="13" width="7" height="9" rx="2" fill="#f5b400"/><rect x="11" y="26" width="7" height="9" rx="2"/><rect x="21" y="26" width="7" height="9" rx="2"/><rect x="31" y="26" width="7" height="9" rx="2"/></g>',
@@ -2259,7 +2275,7 @@ const Man=(()=>{
   const LES={
    man:{title:'2차시 · 진분수의 덧셈',ms:[
     {k:'move',g:'rat',a:2,b:3,d:7,txt:'파란 조각을 <b>하나씩 눌러</b> 접시에 모아 봐요!',q:()=>`<b>${fr(2,7)} + ${fr(3,7)}</b> 은?`,opts:[fr(5,14),fr(5,7),fr(6,7)],ans:fr(5,7),hint:'한 조각의 크기는 그대로 <b>7조각 중 하나</b>예요.',note:`${fr(1,7)}이 2개, 3개! 모두 5개라서 ${fr(5,7)}. <b>분모는 그대로</b>예요.`},
-    {k:'steps',g:'rat',txt:'왜 분모는 더하지 않을까요?',st:()=>[{ask:`${fr(2,7)}는 ${fr(1,7)}이 몇 개?`,ans:'2개',opts:['2개','7개','5개'],hint:'분자가 개수를 알려 줘요.'},{ask:'모두 더하면 1/7이 몇 개?',ans:'5개',opts:['5개','6개','14개'],hint:'2개와 3개!'},{ask:'조각의 크기는 바뀌었나요?',ans:'그대로예요',opts:['커졌어요','작아졌어요','그대로예요'],hint:'조각을 모으기만 했어요.'}],bd:()=>two(2,3,7),note:'조각의 <b>크기(분모)</b>는 그대로, <b>개수(분자)</b>만 더해요!'},
+    {k:'steps',g:'rat',txt:'왜 분모는 더하지 않을까요?',st:()=>[{ask:`${fr(2,7)}는 ${fr(1,7)}이 몇 개?`,ans:'2개',opts:['2개','7개','5개'],hint:'분자가 개수를 알려 줘요.'},{ask:'모두 더하면 1⁄7이 몇 개?',ans:'5개',opts:['5개','6개','14개'],hint:'2개와 3개!'},{ask:'조각의 크기는 바뀌었나요?',ans:'그대로예요',opts:['커졌어요','작아졌어요','그대로예요'],hint:'조각을 모으기만 했어요.'}],bd:()=>two(2,3,7),note:'조각의 <b>크기(분모)</b>는 그대로, <b>개수(분자)</b>만 더해요!'},
     {k:'move',g:'rabbit',a:4,b:5,d:6,txt:'이번에는 접시가 <b>가득 차요</b>! 계속 옮겨 봐요.',q:()=>`<b>${fr(4,6)} + ${fr(5,6)}</b> 를 대분수로 쓰면?`,opts:[mx(9,6),mx(10,6),fr(9,12)],ans:mx(9,6),hint:'한 접시가 차고 3조각이 남았어요.',note:`${fr(9,6)} = ${mx(9,6)}. 분자가 분모보다 커지면 <b>대분수로</b> 바꿔요!`},
     {k:'q',g:'monkey',gen:'add1',D:0,txt:'이제 그림 없이 더해 봐요.'},
     {k:'q',g:'monkey',gen:'add1',D:1,txt:'마지막! 1보다 커지는 덧셈이에요.'}]},
@@ -2271,13 +2287,13 @@ const Man=(()=>{
     {k:'q',g:'rat',gen:'addm',D:1,txt:'마지막! 1을 올리는 덧셈이에요.'}]},
    man3:{title:'4차시 · 진분수의 뺄셈',ms:[
     {k:'take',g:'monkey',n:5,b:2,d:6,txt:'꿀꺽이가 2조각을 가져가요. <b>조각을 눌러</b> 덜어 내요.',q:()=>`<b>${fr(5,6)} − ${fr(2,6)}</b> 는?`,opts:[fr(3,6),fr(3,12),fr(7,6)],ans:fr(3,6),hint:'남은 조각을 세어 봐요. 조각의 크기는 그대로!',note:`5조각에서 2조각을 빼면 3조각! 그래서 ${fr(3,6)}이에요.`},
-    {k:'steps',g:'monkey',txt:'뺄셈도 <b>개수</b>로 생각해요.',st:()=>[{ask:`${fr(7,8)}은 ${fr(1,8)}이 몇 개?`,ans:'7개',opts:['7개','8개','1개'],hint:'분자를 봐요.'},{ask:'4개를 빼면 몇 개?',ans:'3개',opts:['3개','4개','11개'],hint:'7 − 4'},{ask:`${fr(7,8)} − ${fr(4,8)} 는?`,ans:fr(3,8),opts:[fr(3,8),'3',fr(11,8)],hint:'1/8이 3개!'}],bd:()=>`<div class="pex">${pieS(7,8,{s:130,off:4})}</div>`,note:'분모는 그대로 두고 <b>분자끼리</b> 빼요.'},
+    {k:'steps',g:'monkey',txt:'뺄셈도 <b>개수</b>로 생각해요.',st:()=>[{ask:`${fr(7,8)}은 ${fr(1,8)}이 몇 개?`,ans:'7개',opts:['7개','8개','1개'],hint:'분자를 봐요.'},{ask:'4개를 빼면 몇 개?',ans:'3개',opts:['3개','4개','11개'],hint:'7 − 4'},{ask:`${fr(7,8)} − ${fr(4,8)} 는?`,ans:fr(3,8),opts:[fr(3,8),'3',fr(11,8)],hint:'1⁄8이 3개!'}],bd:()=>`<div class="pex">${pieS(7,8,{s:130,off:4})}</div>`,note:'분모는 그대로 두고 <b>분자끼리</b> 빼요.'},
     {k:'q',g:'rat',txt:'친구가 이렇게 계산했어요. 어디가 틀렸을까요?',q:()=>`<b>${fr(6,9)} − ${fr(2,9)} = ${fr(4,0)}</b>`,opts:['분모까지 뺐어요','분자를 더했어요','맞게 계산했어요'],ans:'분모까지 뺐어요',hint:'9 − 9 = 0… 조각의 크기가 사라졌어요!',note:`분모는 조각의 크기라서 빼지 않아요. 바른 답은 ${fr(4,9)}!`},
     {k:'q',g:'rabbit',gen:'sub1',D:0,txt:'직접 빼 봐요.'},
     {k:'q',g:'rabbit',gen:'sub1',D:2,txt:'마지막! 분모가 커도 방법은 같아요.'}]},
    man4:{title:'5차시 · 대분수의 뺄셈 (1)',ms:[
     {k:'take',g:'rat',n:14,b:6,d:5,txt:`${mx(14,5)}에서 ${mx(6,5)}을 덜어 내요. <b>통째로 1개, 조각 1개</b>!`,q:()=>`<b>${mx(14,5)} − ${mx(6,5)}</b> 은?`,opts:[mx(8,5),mx(13,5),mx(9,5)],ans:mx(8,5),hint:'온전한 것 1개와 3조각이 남았어요.',note:'<b>자연수끼리</b> 2 − 1 = 1, <b>분수끼리</b> 4 − 1 = 3조각!'},
-    {k:'steps',g:'rat',txt:'식으로도 해 봐요.',st:()=>[{ask:'자연수끼리 빼면?',ans:'2',opts:['1','2','4'],hint:'3 − 1'},{ask:'분수끼리 빼면?',ans:fr(3,7),opts:[fr(3,7),fr(7,7),fr(3,14)],hint:'5 − 2'},{ask:'답은?',ans:mx(17,7),opts:[mx(17,7),mx(10,7),mx(24,7)],hint:'2와 3/7을 함께 써요.'}],bd:n=>`<b>${mr(3,5,7)} − ${mr(1,2,7)}</b>`+(n?'<div></div>'+eqs(['3 − 1 = 2',`${fr(5,7)} − ${fr(2,7)} = ${fr(3,7)}`],n-1):''),note:'덧셈처럼 <b>끼리끼리</b> 빼면 돼요!'},
+    {k:'steps',g:'rat',txt:'식으로도 해 봐요.',st:()=>[{ask:'자연수끼리 빼면?',ans:'2',opts:['1','2','4'],hint:'3 − 1'},{ask:'분수끼리 빼면?',ans:fr(3,7),opts:[fr(3,7),fr(7,7),fr(3,14)],hint:'5 − 2'},{ask:'답은?',ans:mx(17,7),opts:[mx(17,7),mx(10,7),mx(24,7)],hint:'2와 3⁄7을 함께 써요.'}],bd:n=>`<b>${mr(3,5,7)} − ${mr(1,2,7)}</b>`+(n?'<div></div>'+eqs(['3 − 1 = 2',`${fr(5,7)} − ${fr(2,7)} = ${fr(3,7)}`],n-1):''),note:'덧셈처럼 <b>끼리끼리</b> 빼면 돼요!'},
     {k:'q',g:'monkey',txt:'자연수가 같으면 어떻게 될까요?',q:()=>`<b>${mr(2,4,6)} − ${mr(2,1,6)}</b>`,opts:[fr(3,6),mx(15,6),mx(27,6)],ans:fr(3,6),hint:'2 − 2 = 0! 자연수가 사라져요.',note:'자연수의 차가 0이면 <b>분수만</b> 써요.'},
     {k:'q',g:'rabbit',gen:'subm',D:0,txt:'직접 빼 봐요.'},
     {k:'q',g:'rabbit',gen:'subm',D:1,txt:'마지막! 자연수와 분수를 따로 살펴봐요.'}]},
@@ -2495,7 +2511,7 @@ const Boss=makeTurn((()=>{const LX=[-2.7,0,2.7],AT=[{n:'딸기 탄',c:1,col:0xff
     dbg:X=>({phase,hp,mh,ht,d,en,C,lane,safe:(wv.find(w=>!w.done)||{}).safe,go(ok=true){if(phase==='pick'){let i=-1;C.forEach((c,k)=>{if(c.n<=hp&&AT[k].c<=en)i=k;});choose(X,i);}else if(phase==='calc')answer(X,ok?Q.ans:(Q.ans+1)%3);else if(phase==='dodge'){const w=wv.find(w=>!w.done&&!w.hit);if(w)lane=ok?w.safe:(w.safe+1)%3;}}})};})());
 /* ================= 4학년 2학기 1단원 오프닝: 하늘섬 원정 출발 → 축제 케이크 → 꿀꺽이의 습격 → 조각을 더해 온전한 케이크로 ================= */
 const INTRO=(()=>{let ck=[],vil,CA={},E={},big,tags=[],bal;const cl=x=>Math.max(0,Math.min(1,x)),es=k=>k*k*(3-2*k),TB=2.7,TF=4.5,TC=5.6,TW=6.9,D=8,CX=[-3.3,0,3.3],EAT=[5,8,3];
-  return {LG:7.9,env:'title',ground:[0xf4a8c4,0xe8a878,0],cap:[[.3,2.5,'구름 위 달콤한 빵집 섬, 오늘은 케이크 축제!'],[2.75,4.3,'앗! 꿀꺽이가 케이크를 삼켜 버렸다!'],[4.5,5.5,'남은 조각을 모으면 어떨까?'],[5.6,6.8,'3/8에 5/8를 더하면…'],[6.9,7.8,'8/8, 딱 맞는 1이다!']],
+  return {LG:7.9,env:'title',ground:[0xf4a8c4,0xe8a878,0],cap:[[.3,2.5,'구름 위 달콤한 빵집 섬, 오늘은 케이크 축제!'],[2.75,4.3,'앗! 꿀꺽이가 케이크를 삼켜 버렸다!'],[4.5,5.5,'남은 조각을 모으면 어떨까?'],[5.6,6.8,'3⁄8에 5⁄8를 더하면…'],[6.9,7.8,'8⁄8, 딱 맞는 1이다!']],
     stage({gr}){gr.scale.set(1.1,1,.84);gr.position.z=1.2;},
     cam:(d,pt)=>[[0,[-3.6,2.4,pt?15:9],[-1.4,1.3,0]],[2.4,[.4,3.1,pt?18.5:11.4],[.1,2,-1]],[3.4,[.7,3.2,pt?19.5:12],[.1,2.2,-1]],[5.4,[-.3,3.2,pt?18:11],[0,2.1,-.6]],[6.8,[0,3.7,pt?d*.88:12.8],[0,2.9,-1.6]]],
     shake:t=>t>TB&&t<TB+.6?.17*(TB+.6-t):0,
@@ -2505,7 +2521,7 @@ const INTRO=(()=>{let ck=[],vil,CA={},E={},big,tags=[],bal;const cl=x=>Math.max(
       bal=new T.Group();v.se(4.4,4.8,4.4,toon(0xff7a9a),0,4.4,0,bal,true,2.1);[-1.1,0,1.1].forEach(a=>{const m=new T.Mesh(new T.TorusGeometry(2.2,.12,8,40),toon(0xffffff));m.rotation.y=a;m.scale.y=1.09;m.position.y=4.4;bal.add(m);});rb(1.7,1.1,1.7,.2,toon(0xc88a5a),0,0,0,bal);[[-.7,-.7],[.7,-.7],[-.7,.7],[.7,.7]].forEach(([a,b])=>rb(.06,2,.06,.02,toon(0x8a5a3a),a,1.4,b,bal,false));sc.add(bal);
       vil=v.villain('gulp');vil.scale.setScalar(1.5);sc.add(vil);CA={rb:H.who('rabbit',{zoutfit:'chima',zcol:'pink'},1.25),ox:H.who('ox',{zoutfit:'rain',zcol:'yellow'},1.35),dg:H.who('dog',{zoutfit:'sport',zcol:'sky'},1.2),pg:H.who('pig',{zoutfit:'basic',zcol:'mint'},1.25),mg:H.spirit('mongle',1.15),pp:H.spirit('ppang',1.05),sy:H.spirit('syu',1)};},
     reset(){E={};},
-    count:t=>t<.5?'':t<TB?'케이크 3개!':t<TF?'냠냠?!':t<TC?'3/8 + 5/8<small>= ?</small>':t<TW?'분자끼리<small>더해요!</small>':t<TW+.7?'딱 1!':'',
+    count:t=>t<.5?'':t<TB?'케이크 3개!':t<TF?'냠냠?!':t<TC?'3⁄8 + 5⁄8<small>= ?</small>':t<TW?'분자끼리<small>더해요!</small>':t<TW+.7?'딱 1!':'',
     update(X,t0,dt,t){const {H,fx}=X,{rb:ra,ox,dg,pg,mg,pp,sy}=CA,Dn=t0>9.4;
       ck.forEach((g,i)=>{const t1=TB+.25+i*.22,ate=t0>t1,j=es(cl((t0-TC)/.8)),fin=t0>TW-.1;g.visible=!fin;g.rotation.y=t*.25;g.children.forEach((m,k)=>{const keep=i===0?k<3:i===2?k>=3:false;if(!ate||keep){m.visible=true;m.position.set(0,0,0);}else m.visible=t0<t1+.12;});if(ate&&!E['e'+i]){E['e'+i]=1;if(t0<4.4){beep(130+i*40,.2,'square',.08);fx.burst(CX[i],1.6,.4,[0xff9ab8,0xffe2a8,0xffffff],36,8);}}g.position.set(CX[i]*(1-j),1.1+Math.sin(j*3.14)*1.4+Math.sin(t*2+i)*.02+j*.4,.2+j*.6);if(i&&j>0)g.rotation.y=t*.25;});
       if(t0>TC&&!E.j){E.j=1;if(t0<6.6)chord([523,659,784],.13,'triangle',.08,80);}if(t0>TW&&!E.w){E.w=1;if(t0<8.2){chord([523,659,784,1047,1319],.18,'triangle',.09,70);[-4,0,4].forEach(x=>fx.burst(x,4,-1,[0xffd23f,0xff9fcf,0x8fe3ff,0xb9f28c],60,10));}}if(t0>TB&&!E.b){E.b=1;if(t0<4)beep(72,.5,'sawtooth',.11);}

@@ -1,6 +1,6 @@
 /* ================= 4학년 2학기 1단원 오프닝: 하늘섬 원정 출발 → 축제 케이크 → 꿀꺽이의 습격 → 조각을 더해 온전한 케이크로 ================= */
 const INTRO=(()=>{let ck=[],vil,CA={},E={},big,tags=[],bal;const cl=x=>Math.max(0,Math.min(1,x)),es=k=>k*k*(3-2*k),TB=2.7,TF=4.5,TC=5.6,TW=6.9,D=8,CX=[-3.3,0,3.3],EAT=[5,8,3];
-  return {LG:7.9,env:'title',ground:[0xf4a8c4,0xe8a878,0],cap:[[.3,2.5,'구름 위 달콤한 빵집 섬, 오늘은 케이크 축제!'],[2.75,4.3,'앗! 꿀꺽이가 케이크를 삼켜 버렸다!'],[4.5,5.5,'남은 조각을 모으면 어떨까?'],[5.6,6.8,'3/8에 5/8를 더하면…'],[6.9,7.8,'8/8, 딱 맞는 1이다!']],
+  return {LG:7.9,env:'title',ground:[0xf4a8c4,0xe8a878,0],cap:[[.3,2.5,'구름 위 달콤한 빵집 섬, 오늘은 케이크 축제!'],[2.75,4.3,'앗! 꿀꺽이가 케이크를 삼켜 버렸다!'],[4.5,5.5,'남은 조각을 모으면 어떨까?'],[5.6,6.8,'3⁄8에 5⁄8를 더하면…'],[6.9,7.8,'8⁄8, 딱 맞는 1이다!']],
     stage({gr}){gr.scale.set(1.1,1,.84);gr.position.z=1.2;},
     cam:(d,pt)=>[[0,[-3.6,2.4,pt?15:9],[-1.4,1.3,0]],[2.4,[.4,3.1,pt?18.5:11.4],[.1,2,-1]],[3.4,[.7,3.2,pt?19.5:12],[.1,2.2,-1]],[5.4,[-.3,3.2,pt?18:11],[0,2.1,-.6]],[6.8,[0,3.7,pt?d*.88:12.8],[0,2.9,-1.6]]],
     shake:t=>t>TB&&t<TB+.6?.17*(TB+.6-t):0,
@@ -10,7 +10,7 @@ const INTRO=(()=>{let ck=[],vil,CA={},E={},big,tags=[],bal;const cl=x=>Math.max(
       bal=new T.Group();v.se(4.4,4.8,4.4,toon(0xff7a9a),0,4.4,0,bal,true,2.1);[-1.1,0,1.1].forEach(a=>{const m=new T.Mesh(new T.TorusGeometry(2.2,.12,8,40),toon(0xffffff));m.rotation.y=a;m.scale.y=1.09;m.position.y=4.4;bal.add(m);});rb(1.7,1.1,1.7,.2,toon(0xc88a5a),0,0,0,bal);[[-.7,-.7],[.7,-.7],[-.7,.7],[.7,.7]].forEach(([a,b])=>rb(.06,2,.06,.02,toon(0x8a5a3a),a,1.4,b,bal,false));sc.add(bal);
       vil=v.villain('gulp');vil.scale.setScalar(1.5);sc.add(vil);CA={rb:H.who('rabbit',{zoutfit:'chima',zcol:'pink'},1.25),ox:H.who('ox',{zoutfit:'rain',zcol:'yellow'},1.35),dg:H.who('dog',{zoutfit:'sport',zcol:'sky'},1.2),pg:H.who('pig',{zoutfit:'basic',zcol:'mint'},1.25),mg:H.spirit('mongle',1.15),pp:H.spirit('ppang',1.05),sy:H.spirit('syu',1)};},
     reset(){E={};},
-    count:t=>t<.5?'':t<TB?'케이크 3개!':t<TF?'냠냠?!':t<TC?'3/8 + 5/8<small>= ?</small>':t<TW?'분자끼리<small>더해요!</small>':t<TW+.7?'딱 1!':'',
+    count:t=>t<.5?'':t<TB?'케이크 3개!':t<TF?'냠냠?!':t<TC?'3⁄8 + 5⁄8<small>= ?</small>':t<TW?'분자끼리<small>더해요!</small>':t<TW+.7?'딱 1!':'',
     update(X,t0,dt,t){const {H,fx}=X,{rb:ra,ox,dg,pg,mg,pp,sy}=CA,Dn=t0>9.4;
       ck.forEach((g,i)=>{const t1=TB+.25+i*.22,ate=t0>t1,j=es(cl((t0-TC)/.8)),fin=t0>TW-.1;g.visible=!fin;g.rotation.y=t*.25;g.children.forEach((m,k)=>{const keep=i===0?k<3:i===2?k>=3:false;if(!ate||keep){m.visible=true;m.position.set(0,0,0);}else m.visible=t0<t1+.12;});if(ate&&!E['e'+i]){E['e'+i]=1;if(t0<4.4){beep(130+i*40,.2,'square',.08);fx.burst(CX[i],1.6,.4,[0xff9ab8,0xffe2a8,0xffffff],36,8);}}g.position.set(CX[i]*(1-j),1.1+Math.sin(j*3.14)*1.4+Math.sin(t*2+i)*.02+j*.4,.2+j*.6);if(i&&j>0)g.rotation.y=t*.25;});
       if(t0>TC&&!E.j){E.j=1;if(t0<6.6)chord([523,659,784],.13,'triangle',.08,80);}if(t0>TW&&!E.w){E.w=1;if(t0<8.2){chord([523,659,784,1047,1319],.18,'triangle',.09,70);[-4,0,4].forEach(x=>fx.burst(x,4,-1,[0xffd23f,0xff9fcf,0x8fe3ff,0xb9f28c],60,10));}}if(t0>TB&&!E.b){E.b=1;if(t0<4)beep(72,.5,'sawtooth',.11);}

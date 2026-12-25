@@ -4,7 +4,7 @@ const fr=(a,b,c='')=>`<span class="fr5 ${c}"><i>${a}</i><i>${b}</i></span>`,mx=(
 /* 대분수로 쓰되 바꾸기 전 모습 그대로: w 와 n/d (n 이 d 보다 커도) */
 const mr=(w,n,d)=>w?`<span class="mx5"><b>${w}</b>${fr(n,d)}</span>`:fr(n,d);
 /* 말로 읽기·기록용 글 */
-const ftx=(n,d)=>{const w=Math.floor(n/d),r=n-w*d;return r?(w?w+'과 ':'')+r+'/'+d:String(w);};
+const ftx=(n,d)=>{const w=Math.floor(n/d),r=n-w*d;return r?(w?w+'과 ':'')+r+'⁄'+d:String(w);};
 const safeF=s=>/<span class="(fr5|mx5)/.test(s)?s:esc(s);
 /* 읽을 때 마지막 소리에 맞는 조사: 분수는 분자를 끝에 읽는다 */
 const fjo=(n,d,a,b)=>{const r=n%d;return mx(n,d)+jo(String(r||Math.floor(n/d)),a,b).slice(String(r||Math.floor(n/d)).length);};

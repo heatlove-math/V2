@@ -1,4 +1,4 @@
-/* ================= 5단원 오프닝: 괴도가 물약을 마구 섞어 거품이 넘치고 거인이 됨 → 탐정단이 1/2 + 1/3 = 5/6 을 딱 맞게 부어 되돌림 ================= */
+/* ================= 5단원 오프닝: 괴도가 물약을 마구 섞어 거품이 넘치고 거인이 됨 → 탐정단이 1⁄2 + 1⁄3 = 5⁄6 을 딱 맞게 부어 되돌림 ================= */
 Gfx.ENV.title5=Object.assign({},Gfx.ENV.hq,{hemi:[0xffffff,0x7a4aa0,.92],sunI:.66,stars:1.2,fog:[0x3e1f60,30,85],reach:18});
 const INTRO=(()=>{let A={},E={},bub=[],liq,v1,v2,l1,l2,l3,pl_,st1,cc;const cl=x=>Math.max(0,Math.min(1,x)),es=k=>k*k*(3-2*k),mix=(a,b,k)=>a+(b-a)*k,TC=2,TD=3.8,TS=5.2,TO=7;
   const run=(m,x,z,ry,n,dt,t,keep)=>{const [y]=Act5.play(m,n,dt,t,keep);m.position.set(x,y,z);m.rotation.set(0,ry,0);};
@@ -11,7 +11,7 @@ const INTRO=(()=>{let A={},E={},bub=[],liq,v1,v2,l1,l2,l3,pl_,st1,cc;const cl=x=
       for(let i=0;i<26;i++){const m=new T.Mesh(new T.SphereGeometry(.3+(i%4)*.13,14,10),v.toon([0xa77bff,0xc9a8ff,0x8a5cf0][i%3]));m.userData={a:i*2.4,r:1.6+(i%5)*.75,o:(i*37%26)/26};sc.add(m);bub.push(m);}v1=Vial(K,0xff6f8a,1.35);v2=Vial(K,0x4fa8ff,1.35);l1=FqSp(K,[1,2],1.5);l2=FqSp(K,[1,3],1.5);l3=FqSp(K,[5,6],2,'#8ff0b0');pl_=v.label('+','#5a43c8','#ffffff',1);pl_.userData.s=pl_.scale.clone();st1=[0xff6f8a,0x4fa8ff].map(c=>{const m=new T.Mesh(new T.CylinderGeometry(.1,.16,1,10),toon(c));sc.add(m);return m;});sc.add(v1,v2,l1,l2,l3,pl_);
       A={gr:H.who('grim',{},1.1),to:H.who('tori',{},1.12),ho:H.who('hoya',{},1.12),ma:H.who('mau',{},1.12),bo:v.bot()};A.gr.userData.sp5=14;A.bo.scale.setScalar(.95);sc.add(A.bo);const l=Hero5.prop('lens',A.to.userData.J.wR);l.position.set(0,-.08,.1);l.rotation.set(1.2,0,0);},
     reset(){E={};},
-    count:t=>t<TC?'보글보글…':t<TD?'커졌다!':t<TS?'출동!':t<TS+1.1?'통분!':t<TO+1?'5/6<small>딱 맞음!</small>':'',
+    count:t=>t<TC?'보글보글…':t<TD?'커졌다!':t<TS?'출동!':t<TS+1.1?'통분!':t<TO+1?'5⁄6<small>딱 맞음!</small>':'',
     update(X,t0,dt,t){const {fx}=X;const once=(k,f,lim=9)=>{if(!E[k]){E[k]=1;if(t0<lim)f();}};const w=t0>TO,g=A.gr,ov=es(cl((t0-TC)/.5))*(1-es(cl((t0-TO)/.7)));
       liq.material.color.copy(cc[0]).lerp(cc[1],es(cl((t0-TO+.2)/.5)));liq.material.emissive&&liq.material.emissive.copy(liq.material.color);
       bub.forEach((m,i)=>{const u=m.userData,q=(u.o+t*.35)%1,k=ov;m.visible=k>.02||i<6;const r=k>.02?u.r*(.4+q*.8):1.2;m.position.set(Math.cos(u.a)*r,(k>.02?2.7+Math.sin(q*3.14)*2.2-q*2.4*Math.max(0,r-2)/2:2.7+Math.sin(q*3.14)*.4),-3+Math.sin(u.a)*r*.7);m.scale.setScalar(k>.02?Math.max(.01,k*(.4+Math.sin(q*3.14)*.9)):.5*Math.sin(q*3.14)+.01);});

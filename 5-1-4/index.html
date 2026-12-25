@@ -851,6 +851,22 @@ label.l{font-weight:800;font-size:14px;color:var(--soft)}
 <section id="boss" class="screen gscreen" hidden aria-label="보석 낙하산 결투"><div class="loading" id="bossLoad">불러오는 중…</div><canvas id="bossCv" class="view"></canvas>
 <div class="hud"><button class="pill ib" data-exit aria-label="그만하기">←</button><div class="chips" id="bossChips"></div><div class="sp"></div><div class="pill" id="bossRd">1/10</div><button class="pill ib music" aria-label="음악 켜고 끄기">♪</button></div>
 <div class="tgtime"><i id="bossTime"></i></div><div class="tgwho" id="bossWho" hidden></div><div class="tgask top" id="bossAsk" hidden></div><div class="fcombo" id="bossCombo"></div><div class="fstart" id="bossStart"></div><div class="flash" id="bossFlash"></div><div class="tgtoast" id="bossToast" role="status"></div><div class="ov" id="bossOv" hidden></div></section>
+<script>/* 분수 막대: 글 속의 a⁄b(U+2044)를 화면에서도 그림글씨에서도 위아래로 쌓은 분수로 보여 준다 */
+(()=>{const S='\u2044',R=/(\d+(?:\.\d+)?|[□○△▲])\u2044(\d+(?:\.\d+)?|[□○△▲])/g,NS='http://www.w3.org/2000/svg';
+const css=document.createElement('style');css.textContent='.slfr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.02;margin:0 .1em;font-size:.78em;font-weight:inherit;color:inherit;white-space:nowrap}.slfr>span{display:block!important;margin:0!important;padding:.02em .16em!important;min-width:1em;text-align:center;font-size:1em!important;color:inherit!important;background:none!important;border:0}.slfr>span:first-child{position:relative;padding-bottom:.11em!important}.slfr>span:first-child::after{content:"";position:absolute;left:0;right:0;bottom:0;border-bottom:.09em solid currentColor;z-index:2}';document.head.appendChild(css);
+const one=n=>{const t=n.nodeValue;if(!t||t.indexOf(S)<0)return;const p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA|TITLE|OPTION)$/i.test(p.nodeName))return;const f=document.createDocumentFragment(),svg=p.namespaceURI===NS;let i=0,m;R.lastIndex=0;while(m=R.exec(t)){if(m.index>i)f.append(t.slice(i,m.index));i=m.index+m[0].length;
+  if(svg){const k=(a,dy,u)=>{const e=document.createElementNS(NS,'tspan');e.setAttribute('dy',dy);e.setAttribute('font-size','72%');if(u)e.setAttribute('text-decoration','underline');e.textContent=a;const x=p.getAttribute('x');if(x!=null)e.setAttribute('x',x);return e;};f.append(k(m[1],'-.42em',1),k(m[2],'1em'));}
+  else{const e=document.createElement('span');e.className='slfr';e.setAttribute('role','img');e.setAttribute('aria-label',m[2]+'분의 '+m[1]);[m[1],m[2]].forEach(a=>{const q=document.createElement('span');q.textContent=a;e.append(q);});f.append(e);}}
+  if(!i)return;if(i<t.length)f.append(t.slice(i));p.replaceChild(f,n);};
+const walk=n=>{if(n.nodeType===3)one(n);else if(n.nodeType===1&&n.textContent.indexOf(S)>=0){const w=document.createTreeWalker(n,4),L=[];while(w.nextNode())L.push(w.currentNode);L.forEach(one);}};
+new MutationObserver(L=>L.forEach(r=>r.type==='characterData'?one(r.target):r.addedNodes.forEach(walk))).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
+const P=CanvasRenderingContext2D.prototype,F=P.fillText,K=P.strokeText,M=P.measureText,Z=.72;
+const parts=t=>{const o=[];let i=0,m;R.lastIndex=0;while(m=R.exec(t)){if(m.index>i)o.push(t.slice(i,m.index));o.push([m[1],m[2]]);i=m.index+m[0].length;}if(i<t.length)o.push(t.slice(i));return o;};
+const lay=(c,t)=>{const s=+(c.font.match(/([\d.]+)px/)||[0,16])[1];let w=0;const L=parts(t).map(q=>{const f=typeof q!=='string',a=f?Math.max(M.call(c,q[0]).width,M.call(c,q[1]).width)*Z+s*.2:M.call(c,q).width,o={q,f,w:a,x:w};w+=a;return o;});return {L,w,s};};
+P.measureText=function(t){return typeof t==='string'&&t.indexOf(S)>=0?{width:lay(this,t).w}:M.apply(this,arguments);};
+const draw=(B,st)=>function(t,x,y){if(typeof t!=='string'||t.indexOf(S)<0)return B.apply(this,arguments);const {L,w,s}=lay(this,t);this.save();const al=this.textAlign,x0=al==='center'?x-w/2:al==='right'||al==='end'?x-w:x,bl=this.textBaseline,cy=bl==='middle'?y:bl==='top'||bl==='hanging'?y+s*.5:y-s*.34,ft=this.font,sm=ft.replace(/([\d.]+)px/,(_,a)=>a*Z+'px');L.forEach(o=>{if(!o.f){this.textAlign='left';B.call(this,o.q,x0+o.x,y);return;}this.font=sm;this.textAlign='center';this.textBaseline='middle';const cx=x0+o.x+o.w/2;B.call(this,o.q[0],cx,cy-s*.36);B.call(this,o.q[1],cx,cy+s*.47);const h=s*.075,W=o.w-s*.06;st?this.strokeRect(cx-W/2,cy+s*.02,W,h):this.fillRect(cx-W/2,cy+s*.02,W,h);this.font=ft;this.textBaseline=bl;});this.restore();};
+P.fillText=draw(F,0);P.strokeText=draw(K,1);})();
+</script>
 <script src="../lib/three.min.js"></script>
 <script>
 {
@@ -2603,12 +2619,12 @@ const ICON={book:'<path d="M6 8h16v34H6zM26 8h16v34H26z" fill="#fff"/><path d="M
 
 const STAGES=[
  {id:'story',type:'story',t:'사건 접수',d:'가짜 보석 감정소',c:'#f5a400',icon:'mail',ch:'출발'},
- {id:'man',type:'man',t:'크기가 같은 분수',d:'1차시 · 개념 파일',c:'#3fa86a',icon:'file',pic:'1/2=2/4',ch:'1차시',msg:'케이크를 더 잘게 나누며 모양은 달라도 크기가 같은 분수를 찾아요. 미션 5개'},
+ {id:'man',type:'man',t:'크기가 같은 분수',d:'1차시 · 개념 파일',c:'#3fa86a',icon:'file',pic:'1⁄2=2⁄4',ch:'1차시',msg:'케이크를 더 잘게 나누며 모양은 달라도 크기가 같은 분수를 찾아요. 미션 5개'},
  {id:'hook',type:'game',t:'수정 동굴 갈고리',d:'1차시 · 1~4인 게임',c:'#2f8ac0',icon:'hook',ch:'1차시',gm:'크기가 같은 분수의 갈고리에 매달려 휙! 알맞은 순간에 점프해 건너가요.'},
- {id:'man2',type:'man',t:'약분',d:'2차시 · 개념 파일',c:'#e08a1e',icon:'file',pic:'12/18',ch:'2차시',msg:'공약수로 나누어 분수를 간단하게! 기약분수를 만들어요. 미션 5개'},
+ {id:'man2',type:'man',t:'약분',d:'2차시 · 개념 파일',c:'#e08a1e',icon:'file',pic:'12⁄18',ch:'2차시',msg:'공약수로 나누어 분수를 간단하게! 기약분수를 만들어요. 미션 5개'},
  {id:'carve',type:'game',t:'보석 세공사',d:'2차시 · 1~4인 게임',c:'#d8437a',icon:'carve',ch:'2차시',gm:'알맞은 수의 망치로 톡! 약분할 때마다 보석이 빛나요. 한 번에 끝내면 보너스!'},
  {id:'man3',type:'man',t:'통분',d:'3차시 · 개념 파일',c:'#7a52e0',icon:'file',pic:'공통분모',ch:'3차시',msg:'조각의 크기를 똑같이 맞춰요. 공통분모를 찾는 두 가지 방법! 미션 5개'},
- {id:'man4',type:'man',t:'분수의 크기 비교',d:'4차시 · 개념 파일',c:'#3a7bf0',icon:'file',pic:'2/3<3/4',ch:'4차시',msg:'통분해서 비교하고, 분수와 소수도 비교해요. 미션 5개'},
+ {id:'man4',type:'man',t:'분수의 크기 비교',d:'4차시 · 개념 파일',c:'#3a7bf0',icon:'file',pic:'2⁄3<3⁄4',ch:'4차시',msg:'통분해서 비교하고, 분수와 소수도 비교해요. 미션 5개'},
  {id:'scale',type:'game',t:'감정 저울',d:'3~4차시 · 1~4인 게임',c:'#2f9a7a',icon:'scale',ch:'4차시',gm:'공통분모를 고르면 보석 막대가 똑같은 조각으로! 더 무거운 쪽을 맞혀요.'},
  {id:'portal',type:'game',t:'분수 포털 섬',d:'모험 · 1~4인 게임',c:'#1f8aa8',icon:'portal',ch:'모험',adv:1,gm:'크기가 같은 분수끼리 이어진 포털! 어디로 이어질지 내다보며 열쇠를 모아 탈출해요.'},
  {id:'boss',type:'boss',t:'보석 낙하산 결투',d:'단원 마무리 · 협동',c:'#2b2a63',icon:'cat',ch:'단원 마무리'}];
@@ -3314,7 +3330,7 @@ const ManFx=(()=>{let S=null,raf=0,last=0,t=0,act='idle',at=0,gi=0,cx=null,home=
   addEventListener('resize',()=>{if(S)setTimeout(()=>S&&size(),60);});
   return {on(){if(S)return;try{S=Lobby.stage();}catch(e){console.error(e);S=null;}if(!S)return;home=home||S.cv.parentNode;G.insertBefore(S.cv,G.firstChild);S.cv.classList.add('mbg');G.classList.add('live');cx=null;act='wave';at=1.6;size();last=0;cancelAnimationFrame(raf);loop();},
     off(){if(!S)return;cancelAnimationFrame(raf);S.ch.visible=true;S.cam.clearViewOffset();S.cv.classList.remove('mbg');home.insertBefore(S.cv,home.firstChild);S=null;}};})();
-(window.ICON5=window.ICON5||{}).portal=q=>{q.lineWidth=6;q.strokeStyle='#1b1d40';q.textAlign='center';q.textBaseline='middle';[['2/3','#8f7aff','#fff'],['=','#ffd23f','#1b1d40'],['4/6','#4fb8ff','#fff']].forEach(([t,c,f],i)=>{const x=(i-1)*58,y=i===1?-14:12;q.save();q.translate(x,y);q.rotate((i-1)*.16);q.fillStyle=c;q.beginPath();q.rect(-27,-36,54,72);q.fill();q.stroke();q.fillStyle=f;q.font=(t.length>2?27:40)+'px Jua';q.fillText(t,0,3);q.restore();});};
+(window.ICON5=window.ICON5||{}).portal=q=>{q.lineWidth=6;q.strokeStyle='#1b1d40';q.textAlign='center';q.textBaseline='middle';[['2⁄3','#8f7aff','#fff'],['=','#ffd23f','#1b1d40'],['4⁄6','#4fb8ff','#fff']].forEach(([t,c,f],i)=>{const x=(i-1)*58,y=i===1?-14:12;q.save();q.translate(x,y);q.rotate((i-1)*.16);q.fillStyle=c;q.beginPath();q.rect(-27,-36,54,72);q.fill();q.stroke();q.fillStyle=f;q.font=(t.length>2?27:40)+'px Jua';q.fillText(t,0,3);q.restore();});};
 /* ================= 모험 게임 틀: 돌아다니기 · 점프 · 함정 · 떨어짐 · 줍기 · 카메라 (단원마다 규칙과 세상은 따로 만든다) ================= */
 const JO=(w,a,b)=>{const c=String(w).replace(/<[^>]+>/g,'').slice(-1),k=c.charCodeAt(0);const d='0136780'.includes(c)&&/\d/.test(c)?true:k>=0xac00&&k<=0xd7a3?(k-0xac00)%28>0:false;return w+(d?a:b);};
 const pick1=a=>a[ri(0,a.length-1)],mixA=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=ri(0,i);[a[i],a[j]]=[a[j],a[i]];}return a;},CM=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',');
@@ -3372,11 +3388,11 @@ function makeAdv(c){const id=c.id,A={p:{x:0,z:0,y:0,vx:0,vz:0,vy:0,kx:0,kz:0,ry:
 Gfx.ENV.portal={top:0x061a3a,mid:0x2f9ab8,bot:0x0a2a5a,disc:0xd8fff8,discD:[-.35,.35,-1],stars:1.3,cloud:.6,hemi:[0xe4fcff,0x2f6a9a,.94],sunC:0xf4fff4,sunI:.62,sun:[-6,14,8],fog:[0x1f5a80,34,84],reach:20};
 const Portal=makeAdv((()=>{const TH=[{t:0x7ae0c8,r:0x2f6a8a,c:0x8f7aff},{t:0xb8a8ff,r:0x4a3a9a,c:0x3fd0ff},{t:0xffc8a0,r:0x9a4a5a,c:0xff6fae}],IS=[[-3,2.8],[3,2.8],[-3,-3.2],[3,-3.2],[-3,-9.2],[3,-9.2]],R0=2.5,g_=(a,b)=>b?g_(b,a%b):a;
   let H,E=[],P=[],keys=[],door,en=0,mx=0,me=0,busy=false,bolt=null,bt=0,got=0,used=0,last=null;
-  const f=(n,d)=>typeof fr==='function'?fr(n,d):n+'/'+d,cen=()=>IS[me],HOME=0,GOAL=5;
+  const f=(n,d)=>typeof fr==='function'?fr(n,d):n+'⁄'+d,cen=()=>IS[me],HOME=0,GOAL=5;
   /* 열쇠를 모두 얻고 문까지 가는 가장 적은 이동 */
   function best(s,mask0,K){const all=(1<<K.length)-1,q=[[s,mask0,[]]],seen=new Set([s+'|'+mask0]);while(q.length){const [i,m,p]=q.shift();if(i===GOAL&&m===all)return p;for(const e of E){const j=e.a===i?e.b:e.b===i?e.a:-1;if(j<0)continue;let k=m;const x=K.indexOf(j);if(x>=0)k|=1<<x;const w=j+'|'+k;if(seen.has(w))continue;seen.add(w);q.push([j,k,[...p,{e,to:j}]]);}}return null;}
   function gen(D){for(let z=0;z<600;z++){const V=mixA(D?[[1,2],[2,3],[3,4],[2,5],[3,5],[1,3],[4,5],[5,6],[3,8],[5,8],[1,4],[3,7]]:[[1,2],[2,3],[3,4],[1,3],[2,5],[1,4],[3,5],[4,5]]),pm=mixA([1,2,3,4]),es=[],deg=Array(6).fill(0),add=(a,b)=>{if(a===b||es.some(e=>e.a===a&&e.b===b||e.a===b&&e.b===a)||deg[a]>3||deg[b]>3)return;es.push({a,b});deg[a]++;deg[b]++;};const ch=[0,...pm,5];for(let i=0;i<5;i++)add(ch[i],ch[i+1]);for(let i=0;i<20&&es.length<(D===2?8:7);i++)add(ri(0,5),ri(0,5));if(es.length<7||deg.some(d=>d>3))continue;E=es.map((e,i)=>{const [n,d]=V[i],ks=mixA(D===2?[2,3,4,5,6]:D?[1,2,3,4,5]:[1,2,3,4]).slice(0,2);return {...e,n,d,k:ks};});const K=mixA([1,2,3,4]).slice(0,D?3:2),p=best(0,0,K);if(!p||p.length<(D?4:3)||p.length>7)continue;keys=K;return p.length;}}
-  const m=x=>{const pth=best(me,keys.reduce((a,k,i)=>a|(P.ks[i].on?0:1<<i),0),keys)||[],e=pth[0]?pth[0].e:E[0];return {q:'크기가 같은 분수를 찾아 포털 타기',mine:x||'시간 초과',right:`${e.n*e.k[0]}/${e.d*e.k[0]} = ${e.n*e.k[1]}/${e.d*e.k[1]}`,why:`두 분수를 약분하면 모두 ${f(e.n,e.d)}`};};
+  const m=x=>{const pth=best(me,keys.reduce((a,k,i)=>a|(P.ks[i].on?0:1<<i),0),keys)||[],e=pth[0]?pth[0].e:E[0];return {q:'크기가 같은 분수를 찾아 포털 타기',mine:x||'시간 초과',right:`${e.n*e.k[0]}⁄${e.d*e.k[0]} = ${e.n*e.k[1]}⁄${e.d*e.k[1]}`,why:`두 분수를 약분하면 모두 ${f(e.n,e.d)}`};};
   function warp(A,q){if(busy)return;const X=A.X;busy=true;const e=q.e,o=P.find(x=>x.e===e&&x!==q),p=A.p;en--;used++;chord([440,660,990],.12,'sine',.07,60);X.fx.burst(p.x,1,p.z,[H.c,0xffffff],34,7);X.flash('#ffffff');P.hero=1;X.anim(t=>{const k=Math.min(1,t/.75);if(k<.5){P.hs=1-k*2;}else{if(me!==o.i){me=o.i;const [cx,cz]=IS[me];Object.assign(p,{x:o.x+(cx-o.x)*.62,z:o.z+(cz-o.z)*.62,y:0,vx:0,vz:0,vy:0,g:true});A.safe=[p.x,p.z];X.fx.burst(p.x,1,p.z,[H.c,0xffd23f],34,7);}P.hs=k*2-1;}if(k<1)return;P.hs=1;busy=false;bt=2.6;A.panel();
       A.say(`${f(q.n,q.d)} = ${f(o.n,o.d)}<br><small>약분하면 모두 ${f(e.n,e.d)}</small>`,'ok',2000);
       if(en<=0&&!(me===GOAL&&P.ks.every(k=>!k.on))){X.after(1500,()=>{if(A.phase!=='run')return;en=4;const s=m('힘을 다 썼어요');A.wrong(s,`포털 힘을 다 썼어요! 4번 더 채워 줄게요.<br>어느 섬으로 갈지 <b>먼저 내다봐요</b>`,3400);A.panel();});}return false;});}
