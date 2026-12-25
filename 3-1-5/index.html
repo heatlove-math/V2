@@ -2099,7 +2099,9 @@ const Case={
   show(X,par,x,z,c,s=1){const {v,T}=X,g=new T.Group();g.position.set(x,0,z);g.scale.setScalar(s);par.add(g);v.rb(1.5,1.7,1.5,.1,v.toon(0x4a4494),0,.85,0,g);v.rb(1.7,.2,1.7,.06,v.toon(0xffc94a),0,1.76,0,g);const q=new T.Mesh(new T.OctahedronGeometry(.42,0),v.emi(c,c,.45));q.position.y=2.45;g.add(q);const gl=new T.Mesh(new T.BoxGeometry(1.4,1.4,1.4),new T.MeshPhongMaterial({color:0xcff4ff,transparent:true,opacity:.16,shininess:90,depthWrite:false}));gl.position.y=2.55;g.add(gl);return q;},
   wall(X,par,w,h,z,c=0x3f3a80){const {v}=X;v.rb(w,h,.4,.05,v.toon(c),0,h/2,z,par,false);v.rb(w,.7,.6,.08,v.toon(0x5a53a4),0,.35,z+.15,par,false);v.rb(w,.3,.6,.08,v.toon(0xffc94a),0,h*.72,z+.12,par,false);}};
 /* 이름표처럼 움직이는 5학년 연기: 기분이 있으면 기분부터 */
-function pose5(X,P,dt,t,base,ry,k=9){const m=P.mesh;let n=base;if(P.mood>0)n=P.mk==='happy'?(P.ha||'jump'):(P.sa||'slump');const [y,r]=Act5.play(m,n,dt,t);m.position.y=(P.y0||0)+y;if(r)m.rotation.y=r;else X.turn(m,P.mood>0?0:ry,dt,k);return true;}
+/* 문제를 푸는 동안에도 가만히 서 있지 않는다: 손차양, 손가락셈, 기지개, 두리번, 발장단 */
+const IDLE5=typeof Dok!=='undefined'?['hips','open','point','wave']:['xCount','xFar','xTap','xLook','xStretch'];
+function pose5(X,P,dt,t,base,ry,k=9){const m=P.mesh;let n=base;if((base==='idle'||base==='ponder')&&!(P.mood>0)&&!m.userData.bot){P.idA=(P.idA||0)+dt;const q=P.idA%4.4;if(q>2.4)n=IDLE5[(Math.floor(P.idA/4.4)+(P.p?String(P.p.name||'').length:0))%IDLE5.length];}else P.idA=0;if(P.mood>0)n=P.mk==='happy'?(P.ha||'jump'):(P.sa||'slump');const [y,r]=Act5.play(m,n,dt,t);m.position.y=(P.y0||0)+y;if(r)m.rotation.y=r;else X.turn(m,P.mood>0?0:ry,dt,k);return true;}
 /* 톱니바퀴 · 끌어서 달리기 + 점프 단추 · 구역 이름 */
 const Gear={
   /* 톱니 n개, 반지름 r */
