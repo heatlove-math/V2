@@ -5,6 +5,7 @@ const Q3={horn:'horn',hat:'hat',mask:'mask',cloth:'cloth',pk:'pants',shoes:'shoe
 function norm5(l,old){l=l||{};const z=!l.k&&old&&old.zodiac&&old.zodiac!=='none'?old.zodiac:null,pk=(L,x,d)=>L.some(q=>(q.id||q[0])===x)?x:d,f=!l.k,o={k:pk(KIND5,l.k||z,KIND5[ri(0,11)][0])};for(const q in Q3)o[q]=pk(IT3[Q3[q]],l[q],f&&q!=='mask'&&q!=='back'&&q!=='hat'?IT3[Q3[q]][ri(0,2)].id:IT3[Q3[q]][0].id);for(const q in CO3)o[q]=CO3[q].includes(l[q])?l[q]:f?CO3[q][ri(0,CO3[q].length-1)]:CO3[q][0];return o;}
 const key5=l=>['k',...Object.keys(Q3),...Object.keys(CO3)].map(q=>l[q]).join('-');
 const CAST5={tori:{k:'rabbit',cloth:'saekdong',hat:'none',horn:'one',bat:'wood',pk:'baji',shoes:'gomu',top:0xff7aa8,cuff:0x7a4ad0,pants:0x8ad0f0,shoe:0xe0406a,hold:'bat'},mau:{k:'rat',cloth:'durumagi',hat:'gat',mask:'glass',top:0x5a8ae8,cuff:0xffc93a,pants:0xf0e8ff,shoe:0x3a5ac0,hold:'abacus'},hoya:{k:'tiger',cloth:'baeja',horn:'two',pk:'hopi',shoes:'fur',top:0x3fae7a,cuff:0xffe08a,pants:0xffb84a,shoe:0x7a3a2a,bat:'mallet',hold:'bat',e:'brave'}};
+if(TERM2){Object.assign(CAST5.tori,{cloth:'wave',hat:'shellh',bat:'shellb',pk:'wavep',shoes:'shells'});Object.assign(CAST5.mau,{cloth:'dragon',mask:'glass'});Object.assign(CAST5.hoya,{cloth:'turtlec',hat:'turtle',pk:'baji',shoes:'turtles',bat:'oar'});}
 const SC3=1.28;
 function G5(V,T){[Dok,DokItem,DokAct].forEach(q=>q.init(V,T));
   const no=l=>{const o={...l};for(const q of ['hat','mask','back'])if(o[q]==='none')o[q]='';return o;};
@@ -40,6 +41,6 @@ const Thumb=(()=>{let r,sc,cam,cache={};
   function get(look,frame){const gd=look&&look.guide;if(!gd)look=norm5(look);const bo=frame==='bat',k=gd?'G'+gd:bo?'bat'+look.bat:key5(look)+(frame||'');if(cache[k])return cache[k];const v=getV();if(!v)return PENG_URI;const T=v.T;
     try{if(!r){const c=document.createElement('canvas');c.width=c.height=192;r=new T.WebGLRenderer({canvas:c,antialias:true,alpha:true,preserveDrawingBuffer:true});r.setSize(192,192,false);sc=new T.Scene();sc.add(new T.HemisphereLight(0xffffff,0x9a90d8,.8));const d=new T.DirectionalLight(0xffffff,.5);d.position.set(2,4,5);sc.add(d);cam=new T.PerspectiveCamera(26,1,.1,40);}
       if(bo){const g=new T.Group(),q=new T.Group(),b=DokItem.bat(look.bat);b.position.y=-.85;q.add(b);q.rotation.z=-.6;g.add(q);return cap(k,g,[0,.3,4.6,0,.3]);}
-      const f=gd==='bot'?[0,2.5,4.6,2.35,0]:FR[frame]?(frame==='back'&&['bag','gourd'].includes(look.back)?FR.low:frame==='back'&&['fire','lantern'].includes(look.back)?FR.side:FR[frame]):[0,3.0,6.6,2.9,-.15];return cap(k,gd?v.guide(gd):v.character(look),f);}catch(e){console.error(e);cache[k]=PENG_URI;}return cache[k];}
+      const f=gd==='bot'?[0,2.5,4.6,2.35,0]:FR[frame]?(frame==='back'&&['bag','gourd'].includes(look.back)?FR.low:frame==='back'&&['fire','lantern','bubbles','fishl'].includes(look.back)?FR.side:FR[frame]):[0,3.0,6.6,2.9,-.15];return cap(k,gd?v.guide(gd):v.character(look),f);}catch(e){console.error(e);cache[k]=PENG_URI;}return cache[k];}
   const has=(l,f)=>{const n=norm5(l);return cache[f==='bat'?'bat'+n.bat:key5(n)+(f||'')];};
   return {get,has,peng:()=>get({guide:'bot'}),guide:kind=>get({guide:GK[kind]||GK.bandi})};})();
