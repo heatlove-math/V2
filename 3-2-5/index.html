@@ -41,7 +41,7 @@ img.pimg{object-fit:contain}.av img.pimg{width:100%;height:100%}
 #orbReset{position:fixed;left:12px;top:calc(var(--sat) + 92px);z-index:45;font-family:Jua;font-size:16px;color:#fff;background:#1b1f52d9;border:2px solid #ffffff66;border-radius:999px;padding:8px 14px}#orbReset[hidden]{display:none}
 .music{position:relative}.music.moff{color:#ffb3c4;background:#5a2440!important}.music.moff::after{content:'';position:absolute;left:50%;top:50%;width:30px;height:4px;border-radius:3px;background:#ff5f7f;transform:translate(-50%,-50%) rotate(-45deg);box-shadow:0 0 0 2px #2a1730}
 </style>
-<style>.thome{position:absolute;left:14px;top:calc(var(--sat,0px) + 12px);z-index:6;font-family:Jua;font-size:17px;color:#fff;background:#0006;border:2px solid #fff6;border-radius:999px;padding:6px 16px;text-decoration:none}</style></head>
+<style>/* 이야기 화면: 안내자 그림이 남는 자리에 맞춰 줄어들고, 다음 단추는 언제나 화면 안에 */#intro{overflow-y:auto;overflow-x:hidden}#intro .stage{min-height:0}#intro .stage>*{flex:none}#intro #introGuide{flex:0 1 min(48vh,400px)!important;height:auto!important;min-height:110px;position:relative}#intro #introGuide .gcv{position:absolute;inset:0}#intro #introGuide{width:min(94vw,420px)!important}@media(max-height:480px){#intro .utitle{display:none}#intro .stage{justify-content:center}#intro .bubble{min-height:0;padding:9px 16px}#intro #introGuide{min-height:80px}}.thome{position:absolute;left:14px;top:calc(var(--sat,0px) + 12px);z-index:6;font-family:Jua;font-size:17px;color:#fff;background:#0006;border:2px solid #fff6;border-radius:999px;padding:6px 16px;text-decoration:none}</style></head>
 <body>
 
 <!-- ========== 로비 ========== -->
@@ -2427,7 +2427,7 @@ const Guide=(()=>{let v,T,r,sc,cam,cv,cur=null,kind='',mood='idle',mt=0,raf=0,t=
   function init(){if(r)return true;v=getV();if(!v)return false;T=v.T;cv=document.createElement('canvas');cv.className='gcv';
     try{r=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});}catch(e){return false;}r.setPixelRatio(Math.min(devicePixelRatio||1,2));
     sc=new T.Scene();sc.add(new T.HemisphereLight(0xffffff,0x7a78c8,.68));const d=new T.DirectionalLight(0xffffff,.55);d.position.set(1.5,4,5);sc.add(d);cam=new T.PerspectiveCamera(30,1,.1,30);return true;}
-  function frameCam(){const w=cv.clientWidth||96,h=cv.clientHeight||96;r.setSize(w,h,false);cam.aspect=w/h;const b=kind==='bot'||GK[kind]==='bot';if(frame==='full'){cam.position.set(0,b?2.5:2.5,b?5.4:9.4);cam.lookAt(0,b?2.35:2.25,0);}else{cam.position.set(0,b?2.5:3.0,b?4.6:6.6);cam.lookAt(0,b?2.35:2.85,0);}cam.updateProjectionMatrix();}
+  function frameCam(){const w=cv.clientWidth||96,h=cv.clientHeight||96;r.setSize(w,h,false);cam.aspect=w/h;const b=kind==='bot'||GK[kind]==='bot';if(frame==='full'){cam.position.set(0,b?2.5:2.7,b?5.4:10.4);cam.lookAt(0,b?2.35:2.5,0);}else{cam.position.set(0,b?2.5:3.0,b?4.6:6.6);cam.lookAt(0,b?2.35:2.85,0);}cam.updateProjectionMatrix();}
   function mount(el,k,o={}){if(!el||!init())return false;host=el.closest('.mission')||el;frame=o.frame||'bust';const g=GK[k]||GK.bandi;
     if(kind!==g){if(cur)sc.remove(cur);cur=chars[g]||(chars[g]=v.guide(g));sc.add(cur);kind=g;v.setMood(cur,'idle');mood='idle';act='idle';}
     if(cv.parentNode!==el){el.innerHTML='';el.appendChild(cv);}requestAnimationFrame(()=>{if(cv.isConnected)frameCam();});frameCam();if(!raf){last=performance.now();loop();}return true;}

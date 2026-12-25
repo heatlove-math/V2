@@ -32,7 +32,7 @@ def rd(p):
                       ("q.fillText('해결',0,4)","q.fillText('뚝딱',0,4)")])
         s=s.replace("r.render(HQ.sc,cam);}\n  const SAYS","HQ.fx.dok&&HQ.fx.dok.shake(cam);r.render(HQ.sc,cam);}\n  const SAYS")
     if p.endswith('g5/guide.js'):
-        X([("if(frame==='full'){cam.position.set(0,b?2.5:2.2,b?5.2:6.6);cam.lookAt(0,b?2.4:2.28,0);}else{cam.position.set(0,b?2.5:3.1,b?4.0:4.7);cam.lookAt(0,b?2.4:2.86,0);}","if(frame==='full'){cam.position.set(0,b?2.5:2.5,b?5.4:9.4);cam.lookAt(0,b?2.35:2.25,0);}else{cam.position.set(0,b?2.5:3.0,b?4.6:6.6);cam.lookAt(0,b?2.35:2.85,0);}"),
+        X([("if(frame==='full'){cam.position.set(0,b?2.5:2.2,b?5.2:6.6);cam.lookAt(0,b?2.4:2.28,0);}else{cam.position.set(0,b?2.5:3.1,b?4.0:4.7);cam.lookAt(0,b?2.4:2.86,0);}","if(frame==='full'){cam.position.set(0,b?2.5:2.7,b?5.4:10.4);cam.lookAt(0,b?2.35:2.5,0);}else{cam.position.set(0,b?2.5:3.0,b?4.6:6.6);cam.lookAt(0,b?2.35:2.85,0);}"),
            ("if(cur.userData.h5)cur.userData.J.head.rotation.x+=","if(cur.userData.h5)cur.userData.head.rotation.x+="),
            ("cam.position.set(0,2.6,10.8);cam.lookAt(0,2.42,0);","cam.position.set(0,2.7,11.6);cam.lookAt(0,2.3,0);"),
            ("const WIN3=['jump','cheer','dance','fist','wave'],WIN=['jump','clap','wave','fist']","const WIN3=['fist','jump','dance','cheer','wave'],WIN=['fist','jump','wave','clap']")])
