@@ -11,7 +11,7 @@ const LINES=[
 const STAGES=[
  {id:'story',type:'story',t:'멈춘 나루',d:'구름 나루',c:'#f5a400',icon:'mail',ch:'시작'},
  {id:'man',type:'man',t:'mm와 km',d:'2~4차시 · 개념 익히기',c:'#e0457a',icon:'file',pic:'mm km',ch:'2~4차시',msg:'작은 눈금 mm와 먼 거리 km를 알고, 길이를 어림해요. 미션 7개'},
- {id:'stick',type:'game',t:'쭉쭉 방망이 다리',d:'2~4차시 · 1~4인 게임',c:'#2f9ac0',icon:'stick',ch:'2~4차시',gm:'꾹 누르면 방망이가 쭉쭉! 알맞은 길이에서 손을 떼어 구름 사이에 다리를 놓아요.'},
+ {id:'stick',type:'game',t:'쭉쭉 방망이 다리',d:'2~4차시 · 1~4인 게임',c:'#2f9ac0',icon:'stick',ch:'2~4차시',gm:'꾹 누르면 방망이가 쭉쭉! 손을 떼면 멈춰요. −와 +로 딱 맞춘 다음 다리를 놓아요.'},
  {id:'man2',type:'man',t:'초와 시간 계산',d:'5~7차시 · 개념 익히기',c:'#7a4ad8',icon:'file',pic:'60초',ch:'5~7차시',msg:'초침을 읽고, 60을 묶고 풀며 시간을 더하고 빼요. 미션 7개'},
  {id:'clock',type:'game',t:'초침 줄넘기 시계탑',d:'5~7차시 · 1~4인 게임',c:'#e0782a',icon:'clock',ch:'5~7차시',gm:'커다란 시계 위에서 분침을 직접 밀어요! 빙글빙글 도는 초침은 점프로 넘어요.'},
  {id:'boss',type:'boss',t:'시간 도둑 구름배 대결',d:'단원 마무리 · 협동',c:'#2b2a63',icon:'cat',ch:'단원 마무리'}];
