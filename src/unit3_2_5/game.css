@@ -29,3 +29,4 @@
 #juice .tgtoast,#juice .tgtoast.on{bottom:calc(var(--sab) + 112px)}#boat .tgtoast,#boat .tgtoast.on{bottom:calc(var(--sab) + 218px)}#boss .tgtoast,#boss .tgtoast.on{bottom:calc(var(--sab) + 30px)!important}
 @media(orientation:landscape){.jp3{display:grid!important;grid-template-columns:1fr 1fr}.wt3{left:auto;right:calc(var(--sar,0px) + 12px);transform:none;grid-template-columns:1fr 1fr;width:250px;bottom:12px}.wt3 .go:last-child:nth-child(7){grid-column:1/-1}.wt3 button{min-height:52px;font-size:17px}}
 .jg3{display:block;margin:0 auto;height:min(27vh,200px);width:auto;max-width:92%}
+.kd3{flex-wrap:wrap}.kd3 .gbtn{flex:1 1 28%;min-width:max-content;font-size:18px;padding:0 10px}
