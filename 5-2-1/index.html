@@ -1542,6 +1542,19 @@ const Hero5=(()=>{let v,T,mc={},LQ=1;/* LQ: 게임 안에서는 면 수를 줄�
   const Z={hip:[0,0,0],hy:0,sp:[0,0,0],head:[0,0,0],aL:[0,0,-.14],aR:[0,0,.14],eL:[-.15,0,0],eR:[-.15,0,0],wL:[0,0,0],wR:[0,0,0],lL:[0,0,-.07],lR:[0,0,.07],kL:[0,0,0],kR:[0,0,0],fL:[0,0,0],fR:[0,0,0]};
   const HIPL={aL:[.25,0,-.82],eL:[-.35,0,1.75]},HIPR={aR:[.25,0,.82],eR:[-.35,0,-1.75]};
   const POSE={
+    aWind:{sp:[-.12,.5,0],head:[-.05,-.45,0],aR:[.75,0,.9],eR:[-1.5,0,0],aL:[-1.3,0,-.2],eL:[-.2,0,0],lL:[-.45,0,-.1],kL:[.4,0,0],lR:[.25,0,.12],hy:-.08},
+    aThrow:{sp:[.3,-.55,0],head:[-.1,.5,0],aR:[-1.9,0,.1],eR:[-.05,0,0],aL:[.6,0,-.6],eL:[-.6,0,0],lL:[-.55,0,-.1],kL:[.7,0,0],lR:[.55,0,.12],hy:-.12},
+    aWindL:{sp:[-.12,-.5,0],head:[-.05,.45,0],aL:[.75,0,-.9],eL:[-1.5,0,0],aR:[-1.3,0,.2],eR:[-.2,0,0],lR:[-.45,0,.1],kR:[.4,0,0],lL:[.25,0,-.12],hy:-.08},
+    aThrowL:{sp:[.3,.55,0],head:[-.1,-.5,0],aL:[-1.9,0,-.1],eL:[-.05,0,0],aR:[.6,0,.6],eR:[-.6,0,0],lR:[-.55,0,.1],kR:[.7,0,0],lL:[.55,0,-.12],hy:-.12},
+    aShoo:t=>{const c=Math.sin(t*14);return {sp:[-.1,0,c*.12],head:[-.35,0,0],aL:[-.2,0,-2.4+c*.5],eL:[-.2,0,0],aR:[-.2,0,2.4+c*.5],eR:[-.2,0,0],lL:[0,0,-.16],lR:[0,0,.16],hy:Math.abs(c)*.12};},
+    aHold:t=>({sp:[-.08,0,Math.sin(t*2.4)*.05],head:[-.32,0,0],aL:[-2.35,0,-.32],eL:[-.25,0,0],aR:[-2.35,0,.32],eR:[-.25,0,0],lL:[-.05,0,-.14],lR:[.05,0,.14]}),
+    aTurn:t=>{const a=t*12,c=Math.sin(a),s=Math.cos(a);return {sp:[-.06,c*.16,c*.16],head:[-.3,0,-c*.14],aL:[-2.35+s*.35,0,-.4+c*.3],eL:[-.35,0,0],aR:[-2.35-s*.35,0,.4+c*.3],eR:[-.35,0,0],lL:[0,0,-.16],lR:[0,0,.16],hy:Math.abs(c)*.05};},
+    aFit:{sp:[.32,0,0],head:[-.38,0,0],aL:[-2.0,0,-.1],eL:[0,0,0],aR:[-2.0,0,.1],eR:[0,0,0],lL:[-.7,0,-.1],kL:[.8,0,0],lR:[.6,0,.12],hy:-.12},
+    aRide:t=>({sp:[-.16,0,Math.sin(t*3)*.04],head:[-.42,Math.sin(t*1.7)*.3,0],aL:[-1.05,0,.05],eL:[-.75,0,0],aR:[-1.05,0,-.05],eR:[-.75,0,0],lL:[-.2,0,-.1],kL:[.3,0,0],lR:[-.2,0,.1],kR:[.3,0,0],hy:-.05}),
+    aLean:t=>({sp:[.3,.45,0],head:[.05,.35,0],aL:[-.95,0,0],eL:[-.7,0,0],aR:[-1.35,0,.75],eR:[-1.75+Math.sin(t*5)*.1,0,-.1],lL:[-.1,0,-.12],lR:[.1,0,.12]}),
+    aWhee:t=>{const c=Math.sin(t*17)*.16;return {sp:[-.2,0,c*.3],head:[-.3,0,-c*.3],aL:[-.35,0,-2.65+c],eL:[0,0,-.1],aR:[-.35,0,2.65+c],eR:[0,0,.1],lL:[-.75+c,0,-.12],kL:[.5,0,0],lR:[-.75-c,0,.12],kR:[.5,0,0],hy:.06};},
+    aGrip:t=>{const c=Math.sin(t*26)*.1;return {sp:[.35,c,0],head:[-.2,c*2,0],aL:[-1.35+c,0,.25],eL:[-.5,0,0],aR:[-1.35-c,0,-.25],eR:[-.5,0,0],lL:[-.3,0,.05],kL:[.75,0,0],lR:[-.3,0,-.05],kR:[.75,0,0],hy:-.16};},
+    aPull:t=>{const a=t*9,c=Math.sin(a),s=Math.cos(a);return {sp:[.12,c*.3,0],head:[.05,-c*.2,0],aL:[-1.35+s*.45,0,-.1+c*.3],eL:[-.65-c*.3,0,.2],aR:[-1.35-s*.45,0,.1+c*.3],eR:[-.65+c*.3,0,-.2],lL:[-.2,0,-.16],kL:[.25,0,0],lR:[.2,0,.16]};},
     xFar:{sp:[.16,-.12,0],head:[-.08,.1,0],aR:[-1.2,0,.75],eR:[-2.0,0,-.2],aL:[.25,0,-.82],eL:[-.35,0,1.75],lL:[-.25,0,-.1],kL:[.3,0,0],lR:[.2,0,.12]},
     xCount:t=>{const c=Math.sin(t*7);return {sp:[.08,.05,0],head:[.22,.1,.06],aL:[-.75,0,.05],eL:[-1.35,0,.55],aR:[-.8,0,-.05],eR:[-1.45+c*.22,0,-.6],lL:[0,0,-.1],lR:[-.08,.22,.14]};},
     xStretch:t=>{const c=Math.sin(t*3.2);return {sp:[-.12,0,c*.2],head:[-.2,0,-c*.12],aL:[-.1,0,-2.8],eL:[-.1,0,-.35],aR:[-.1,0,2.8],eR:[-.1,0,.35],lL:[0,0,-.16],lR:[0,0,.16],hy:.02};},
@@ -3218,7 +3231,7 @@ const Drop=makeTurn((()=>{const G0=3.4,Y0=1.6,TW=[0x8f7aff,0x3fa8c8,0xe0609a,0xe
     seat(X,P,i){P.mesh.scale.setScalar(.86);P.mesh.visible=i===0;},
     ask(X,P){X.PL.forEach(q=>q.mesh.visible=q===P);P.mood=0;errs=0;Q=gen(X.D);tw.userData.m.color.setHex(TW[(X.G.n-1)%4]);label(X);phase='run';X.G.live=true;panel(X);},
     timeout(X,P){phase='wait';if(!errs){track(Q.ty,false,P.p);X.G.miss.push({q:Q.tx||`${Q.V}, ${RN[Q.m]}하여 ${Q.pn}까지`,mine:'시간 초과',right:Q.A,why:whyE(Q).replace(/<\/?b>/g,'')});}P.sa='slump';X.bad(P);X.E('Ask').hidden=true;X.toast(`시간 끝! ${whyE(Q)}`,'#ff8fa0',2500);X.after(2600,X.next);},
-    pose(X,P,dt,t){if(X.G.P!==P)return true;P.y0=y+.12;const m=P.mesh;pose5(X,P,dt,t,phase==='win'||phase==='fall'?'cheer':dir>0&&dw<=0?'ponder':'idle',0,14);if(phase==='fall')m.userData.setFace&&P.fc!==1&&(P.fc=1,m.userData.setFace('wow'));else if(P.fc){P.fc=0;}m.position.x=0;m.position.z=1.5;return true;},
+    pose(X,P,dt,t){if(X.G.P!==P)return true;P.y0=y+.12;const m=P.mesh;pose5(X,P,dt,t,phase==='fall'?(car.userData.l?'aGrip':'aWhee'):phase==='win'?'cheer':shk>0?'aGrip':dw>0?'aLean':dir>0?'aRide':'aWhee',phase==='run'&&dw>0?-.35:0,14);if(phase==='fall')m.userData.setFace&&P.fc!==1&&(P.fc=1,m.userData.setFace('wow'));else if(P.fc){P.fc=0;}m.position.x=0;m.position.z=1.5;return true;},
     update(X,dt,t){wh.userData.f(t*.22);tw.userData.sr.rotation.y=t*2;bul.forEach((b,i)=>b.material.color.setHex((Math.floor(t*6)+i)%4<2?0xffe27a:0x8a5a3a));shk=Math.max(0,shk-dt);
       if(phase==='run'&&!X.G.dead){if(dw>0)dw-=dt;else{const v=[.62,.72,.82][X.D],o=k;k+=dir*v*dt;const r=dir>0?Math.floor(k+1e-6):Math.ceil(k-1e-6);if(dir>0&&o<r&&k>=r||dir<0&&o>r&&k<=r){k=r;dw=[1.5,1.3,1.1][X.D];beep(520+r*90,.07,'triangle',.05);if(r>=3)dir=-1;else if(r<=0)dir=1;}}y=Y(k)-.3;}
       else if(phase==='win'){gone+=dt;y+=(Y(3)+3-y)*Math.min(1,dt*(gone>.35?2.4:0));}else if(phase==='fall'){gone+=dt;const v=Math.min(30,(gone-1.1)*26);y=Math.max(.6,y-v*dt);if(y<=.61&&!car.userData.l){car.userData.l=1;X.shake=.5;Fx('boom2',.7);X.fx.burst(0,.6,2,[0xffffff,0xffe27a,0xff8fb8],50,9);}}
