@@ -17,6 +17,8 @@ U={1:dict(id='toll',t='용의 문',d='모험 · 1~4인 게임',c='#ff7a3d',gm='�
      icon="{[[-.4,-.4],[0,0],[.4,.4],[.4,-.4],[-.4,.4]].forEach(([x,y],i)=>rb(.42,.42,.24,.07,toon(i<3?0xffd23f:0xffffff),x,y,0,g));}"),
  '3-1-1':dict(id='jang',t='장승 고개',d='모험 · 1~4인 게임',c='#4a8a5a',gm='장승이 말한 수가 되도록 수 돌 두 개를 골라 제단에 올려요. 굴러오는 호박과 도깨비불은 점프!',
      icon=CARDS%"[['245','#fffdf2','#1b1d40'],['+','#ffd23f','#1b1d40'],['138','#8fe0b0','#1b1d40']]"),
+ '3-1-2':dict(id='moon',t='달빛 거울 연못',d='모험 · 1~4인 게임',c='#2f6ac0',gm='거울탑을 돌려 달빛을 이어요! 달빛이 말한 도형을 그리며 달샘으로 돌아오면 문이 열려요. 개구리는 점프!',
+     icon="q=>{q.fillStyle='#fff2b8';q.strokeStyle='#1b1d40';q.lineWidth=6;q.beginPath();q.arc(48,-34,26,0,7);q.fill();q.stroke();q.lineJoin='round';q.strokeStyle='#1b1d40';q.lineWidth=17;q.beginPath();q.moveTo(-60,40);q.lineTo(50,40);q.lineTo(-60,-36);q.closePath();q.stroke();q.strokeStyle='#ffd23f';q.lineWidth=8;q.stroke();[[-60,40],[50,40],[-60,-36]].forEach(([x,y])=>{q.fillStyle='#fff';q.strokeStyle='#1b1d40';q.lineWidth=5;q.beginPath();q.arc(x,y,13,0,7);q.fill();q.stroke();});}"),
  '5-1-1':dict(id='library',t='비밀 서재',d='모험 · 1~4인 게임',c='#7a4ad8',gm='순찰 로봇의 불빛을 피해 수와 기호 카드를 모아요. 식을 만들어 목표 수가 나오면 비밀 문이 열려요!',
      icon=CARDS%"[['7','#fffdf2','#1b1d40'],['×','#ffd23f','#1b1d40'],['4','#fffdf2','#1b1d40']]"),
  '5-1-2':dict(id='beat',t='깡충 로봇 광장',d='모험 · 1~4인 게임',c='#2f8ad8',gm='두 로봇이 처음으로 같은 칸에 함께 앉는 곳에 열쇠가 떨어져요. 미리 그 칸에 가서 받아요!',
