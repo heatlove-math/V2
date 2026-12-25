@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<html lang="ko"><head><meta charset="utf-8"><title>3학년 도깨비 마을 구상안</title>
-<meta name="claude:search" content="초등 3학년 수학 게임의 콘셉트 구상 페이지. 꼬마 도깨비가 된 십이지 캐릭터를 3D로 돌려 보고, 뚝딱 방망이로 엽전을 곱하는 장면을 눌러 보며, 단원별 배경과 게임 아이디어를 읽는다. 밤하늘 아래 등불이 켜진 한옥 마을 분위기.">
+<html lang="ko"><head><meta charset="utf-8"><title>3학년 콘셉트 비교</title>
+<meta name="claude:search" content="초등 3학년 수학 게임의 콘셉트 두 가지, 도깨비 마을과 구름 마법 학교를 비교하는 페이지. 단추로 콘셉트를 바꾸고 3D 캐릭터를 돌려 보며, 엽전을 몇 배로 늘리거나 별과자를 접시에 똑같이 나누는 맛보기 장면을 눌러 본다. 단원별 배경과 게임 아이디어도 읽는다.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>@@FONT@@
 *{box-sizing:border-box;min-width:0;margin:0;-webkit-tap-highlight-color:transparent}
@@ -11,29 +11,31 @@ section{padding:52px 18px}section>*{max-width:980px;margin-inline:auto}h2{font-s
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <style>
-#st{position:relative;height:min(82vh,760px);height:min(82dvh,760px);overflow:hidden;background:#1c1547}#cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
+#st{position:relative;height:min(88vh,780px);height:min(88dvh,780px);overflow:hidden;background:#1c1547}#cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
 .hd{position:absolute;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top) + 14px) 16px 30px;text-align:center;background:linear-gradient(#1c1547e8,#1c154700);pointer-events:none}.hd h1{font-size:clamp(30px,8.600vw,50px);line-height:1.08}.hd p{margin:4px auto 0;font-size:16px;color:#ffe9a8}
 #st.f .hd{display:none}
+#st .cn{display:inline-flex;gap:4px;margin-top:8px;padding:4px;border-radius:17px;background:#0f0b2ed0;pointer-events:auto}.cn button{min-height:44px;padding:0 15px;border-radius:13px;background:none;font-size:16px;color:#fff}.cn button[aria-pressed=true]{background:#fffdf2;color:#2c2140}
+.mag{background:#134a66}.mag .hd{background:linear-gradient(#0f5f8ee0,#0f5f8e00)}.mag .a{background:#17607e!important}.mag .b{background:#6a3fae!important}.mag .c{background:#134a66!important}
+#vw{display:none;flex-direction:column;gap:2px;position:absolute;right:12px;top:calc(env(safe-area-inset-top) + 12px);padding:3px;border-radius:16px;background:#0f0b2ed0}#vw button{min-height:44px;padding:0 13px;border-radius:13px;background:none;font-size:15px}#vw button[aria-pressed=true]{background:#ffd23f;color:#2c2140}.pl #vw{display:flex}.pl .hd{text-align:left;background:none;padding:calc(env(safe-area-inset-top) + 12px) 12px 0}.pl h1{display:none}#st.pl .cn{margin:0;padding:0}.pl .cn button{font-size:15px;padding:0 11px}
 #tags button{position:absolute;left:0;top:0;background:#fffdf2;color:#2c2140;border-radius:13px;padding:7px 11px;font-size:16px;line-height:1.1;box-shadow:0 3px 0 #0005;white-space:nowrap}#tags small{display:block;font-size:12.500px;color:#8a4a6a}
 .tb{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:0 10px}.tb button,.x button{min-height:46px;padding:0 16px;border-radius:15px;background:#0f0b2ed0;font-size:17px}.tb button[aria-pressed=true]{background:#ffd23f;color:#2c2140}
 .x{position:absolute;left:12px;right:12px;bottom:72px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}.x[hidden]{display:none}.x p{background:#fffdf2;color:#2c2140;border-radius:17px;padding:11px 16px;font-size:16px;line-height:1.45;max-width:440px}.x p b{color:#d0305a}.x div{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.x button{background:#e0405a}.x .q{font:400 28px Jua;color:#ffd23f;background:#0f0b2ed0;border-radius:15px;padding:2px 18px}
 </style>
-<div id="st"><canvas id="cv" aria-label="꼬마 도깨비 캐릭터 3D 화면. 옆으로 끌면 돌아가요"></canvas><div class="hd"><h1>뚝딱! 도깨비 마을</h1><p>3학년 구상안 · 누르고 끌어 보세요</p></div><div id="tags"></div><div class="x" id="x" hidden></div><div class="tb" id="tb" role="group" aria-label="장면"><button data-s="cast">친구들</button><button data-s="play">게임 맛보기</button><button data-s="grow">3~6학년</button></div></div>
+<div id="st"><canvas id="cv" aria-label="꼬마 도깨비 캐릭터 3D 화면. 옆으로 끌면 돌아가요"></canvas><div class="hd"><h1 id="h1">뚝딱! 도깨비 마을</h1><div class="cn" id="cn" role="group" aria-label="콘셉트"><button data-c="dok">도깨비 마을</button><button data-c="mag">마법 학교</button></div></div><div id="vw" role="group" aria-label="보는 방향"><button data-v="top">위에서</button><button data-v="mid">앞에서</button><button data-v="side">옆에서</button></div><div id="tags"></div><div class="x" id="x" hidden></div><div class="tb" id="tb" role="group" aria-label="장면"><button data-s="cast">친구들</button><button data-s="play">게임 맛보기</button><button data-s="grow">3~6학년</button></div></div>
 
 <style>.big{font-size:19px;color:#ffe9a8}.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:22px 30px;margin-top:24px}.three h3{font-size:22px;color:#ffd23f;margin-bottom:4px}</style>
-<section style="background:#2a1f63"><h2>방망이를 뚝딱 치면 수가 바뀌어요</h2><p class="big">십이지 친구들이 아주 어렸을 때, 도깨비 마을에서 방망이 쓰는 법을 배우던 이야기예요.</p>
-<div class="three"><div><h3>왜 도깨비일까요</h3><p>3학년은 곱셈과 나눗셈, 분수를 처음 깊이 배워요. 방망이로 묶음을 늘리고 똑같이 나누는 장면이 곧 계산의 뜻이 돼요.</p></div><div><h3>다른 학년과 다른 점</h3><p>4학년은 탐험대, 5학년은 탐정단, 6학년은 우주 함대예요. 3학년은 한복과 한옥, 등불이 있는 우리 옛이야기로 가요.</p></div><div><h3>모습</h3><p>머리가 크고 몸이 말랑한 2.5등신이에요. 모두 작은 뿔 하나와 송곳니 하나가 있어요.</p></div></div></section>
+<section class="a" id="why" style="background:#2a1f63"></section>
 
 <style>.who{display:grid;gap:0;margin-top:10px}.who div{display:grid;grid-template-columns:minmax(0,118px) minmax(0,1fr);gap:14px;padding:15px 0;border-top:1px solid #ffffff2e}.who div>b{font:400 21px/1.25 Jua}.who p b{color:#ffd23f}.who small{display:block;font-size:14.500px;color:#ffb8cc}</style>
-<section style="background:#8a2f4e"><h2>친구마다 잘하는 수학이 달라요</h2><div class="who" id="who"></div></section>
+<section class="b" style="background:#8a2f4e"><h2>친구마다 잘하는 수학이 달라요</h2><div class="who" id="who"></div></section>
 
 <style>.un{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:0 44px}.un h3{font-size:23px;color:#ffd23f;margin:16px 0 4px}.un li{list-style:none;padding:12px 0;border-top:1px solid #ffffff2e}.un ul{padding:0}.un b{font:400 19px Jua;display:block}.un span{color:#d8ceff}.nt{font-size:15px;color:#d8ceff;margin-top:18px!important}</style>
-<section style="background:#1c1547"><h2>단원마다 마을의 다른 곳으로 가요</h2><div class="un" id="un"></div><p class="nt">단원 이름과 순서는 임시예요. 3학년 교과서는 출판사마다 다르니, 쓰시는 교과서의 차시 화면을 보내 주시면 그대로 맞출게요.</p></section>
+<section class="c" style="background:#1c1547"><h2 id="uh">단원마다 마을의 다른 곳으로 가요</h2><div class="un" id="un"></div><p class="nt">단원 이름과 순서는 임시예요. 3학년 교과서는 출판사마다 다르니, 쓰시는 교과서의 차시 화면을 보내 주시면 그대로 맞출게요.</p></section>
 
 <style>.rl li{padding:9px 0 9px 26px;list-style:none;position:relative}.rl{padding:0}.rl li::before{content:'';position:absolute;left:2px;top:18px;width:12px;height:12px;border-radius:50%;background:#ffd23f}</style>
-<section style="background:#14595a"><h2>3학년에 맞춰 바꿀 것</h2><ul class="rl"><li><b class="j">글은 짧게, 그림은 크게.</b> 한 화면에 문장 하나, 단추는 2~3개만 둬요.</li><li><b class="j">조작은 한 손으로.</b> 걷기와 뚝딱 단추 하나로 시작하고, 점프는 2단원부터 나와요.</li><li><b class="j">손으로 묶고 나누기.</b> 답을 고르기 전에 엽전과 떡을 직접 묶어 봐요.</li><li><b class="j">틀려도 다시.</b> 방망이가 「삐끗!」 하며 어디가 다른지 보여 주고, 하트가 다 떨어지면 다시 도전해요.</li><li><b class="j">단원마다 게임 1~2개, 모험, 대장전, 무한 도전.</b> 4~6학년과 같은 구성이에요.</li></ul></section>
+<section style="background:#14595a"><h2>3학년에 맞춰 바꿀 것</h2><ul class="rl"><li><b class="j">글은 짧게, 그림은 크게.</b> 한 화면에 문장 하나, 단추는 2~3개만 둬요.</li><li><b class="j">조작은 한 손으로.</b> 걷기와 단추 하나로 시작하고, 점프는 2단원부터 나와요.</li><li><b class="j">손으로 묶고 나누기.</b> 답을 고르기 전에 엽전이나 과자를 직접 묶어 봐요.</li><li><b class="j">틀려도 다시.</b> 어디가 다른지 보여 주고, 하트가 다 떨어지면 다시 도전해요.</li><li><b class="j">단원마다 게임 1~2개, 모험, 대장전, 무한 도전.</b> 4~6학년과 같은 구성이에요.</li></ul></section>
 
-<section style="background:#2a1f63"><h2>꾸미기는 한복과 도깨비 물건</h2><p>저고리와 바지 색을 따로 고르고, 갓과 족두리, 하회탈, 도깨비감투, 방망이 모양을 모아요. 2학기에는 설빔과 단오옷, 눈 내린 겨울 마을 옷으로 바뀌어요.</p></section>
+<section class="a" id="dr" style="background:#2a1f63"></section>
 
-<style>.alt{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px 40px}.alt h3{font-size:22px;margin-bottom:4px}</style>
-<section style="background:#8a4a1c"><h2>다른 후보 두 가지</h2><div class="alt"><div><h3>장난감 방의 작은 영웅</h3><p>밤이 되면 장난감이 된 십이지가 책상 위를 모험해요. 블록과 자, 시계가 그대로 배경이 되어 길이와 시간 단원에 좋아요. 도형 단원 말고는 이야기를 잇기가 조금 어려워요.</p></div><div><h3>꼬마 마법 학교</h3><p>주문을 외워 수를 바꾸는 견습생 이야기예요. 아이들이 좋아하지만 흔한 소재이고, 5학년 물약·마법봉 게임과 겹쳐요.</p></div></div></section>
+<style>.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:26px 44px}.cmp h3{font-size:24px;color:#ffd23f}.cmp p{margin-top:8px}</style>
+<section style="background:#8a4a1c"><h2>둘 중에서는 도깨비 마을을 추천해요</h2><div class="cmp"><div><h3>도깨비 마을</h3><p><b class="j">좋은 점.</b> 다른 수학 게임에서 보기 드문 우리 이야기라 홍보할 때 눈에 띄어요. 다른 학년과도 겹치지 않아요.</p><p><b class="j">아쉬운 점.</b> 밤 배경이 많아 단원마다 색을 밝게 바꿔 줘야 해요.</p></div><div><h3>마법 학교</h3><p><b class="j">좋은 점.</b> 밝고 아이들에게 익숙해요. 교실마다 단원을 하나씩 두기 쉬워요.</p><p><b class="j">아쉬운 점.</b> 흔한 소재이고, 5학년 마법봉 게임과 느낌이 비슷해질 수 있어요.</p></div></div></section>
