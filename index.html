@@ -2432,7 +2432,7 @@ const UNITS=[
  {g:'3-2',n:3,t:'원',w:'진주 공원',d:'찌그럭 어둑시니가 원을 몽땅 찌그러뜨렸어요! 중심과 반지름을 찾아 공원을 다시 돌려요.',url:'3-2-3/',key:'3-2-3',stages:7,c:'#c05a9a'},
  {g:'3-2',n:4,t:'분수',w:'산호 숲',d:'산호 숲이 토막토막 끊어졌어요! 분수만큼 찾아 숲을 다시 키워요.',url:'3-2-4/',key:'3-2-4',stages:7,c:'#d8603a'},
  {g:'3-2',n:5,t:'들이와 무게',w:'용궁 부엌',d:'잔칫날 부엌의 그릇과 저울이 뒤죽박죽! 들이와 무게를 재어 잔칫상을 차려요.',url:'3-2-5/',key:'3-2-5',stages:7,c:'#b8782a'},
- {g:'3-2',n:6,t:'자료의 정리',w:'용궁 잔치 마당',d:'손님 명단이 물에 젖었어요! 그림그래프로 정리해 잔치를 열어요.',url:'',key:'3-2-6',stages:0,c:'#5a5ac8'}];
+ {g:'3-2',n:6,t:'자료의 정리',w:'용궁 잔치 마당',d:'손님 명단이 물에 젖었어요! 그림그래프로 정리해 잔치를 열어요.',url:'3-2-6/',key:'3-2-6',stages:7,c:'#5a5ac8'}];
 /* 학년·학기 묶음: 아래 단추 줄에는 지금 고른 묶음만 보인다 */
 UNITS.forEach((u,i)=>{u.g=u.g||'4-1';u.n=u.n||i+1;});/* 학년별 주소(/3/ /4/ /5/ /6/)로 들어오면 그 학년만 보인다. ?g=all 이면 다시 모두 */
 const ONLY=(()=>{const q=(/[?&]g=([3456]|all)/.exec(location.search)||[])[1];try{if(q)sessionStorage.setItem('supeng-only',q);const v=q||sessionStorage.getItem('supeng-only');return v&&v!=='all'?v:'';}catch(e){return q&&q!=='all'?q:'';}})(),LO=ONLY?UNITS.findIndex(u=>u.g[0]===ONLY):0,HI=ONLY?UNITS.length-1-[...UNITS].reverse().findIndex(u=>u.g[0]===ONLY):UNITS.length-1;
