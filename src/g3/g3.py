@@ -5,7 +5,7 @@ raw=lambda p:open(p,encoding='utf-8').read()
 G=D+'../grade3/'
 KEY='3-1-1'
 def rd(p):
-    if p.endswith('grade56/hero5.js'):return '\n'.join('\n'.join(l for l in raw(G+f+'.js').split('\n') if not l.startswith('Gfx.ENV.dok')) for f in ('dokitem','dokitem2','dokact','dok','dokset'))+'\n'
+    if p.endswith('grade56/hero5.js'):return '\n'.join('\n'.join(l for l in raw(G+f+'.js').split('\n') if not l.startswith('Gfx.ENV.dok')) for f in ('dokitem','dokitem2','dokhero','dokact','dok','dokset'))+'\n'
     if p.endswith('g5/adapt.js'):return raw(D+'adapt3.js')
     if p.endswith('g5/board.js'):return raw(D+'village.js')
     s=_rd(p)

@@ -21,7 +21,7 @@ const Gear6={get un(){return +UNIT_KEY.split('-')[2];},set(){return GSET6[(this.
   own(p,q,id){return id==='none'||p.owned.includes('6'+q+id);},
   grant(p,r){const id=this.set(),A=this.at(),out=[];GR6.slice().sort((a,b)=>a.i-b.i).forEach(s=>{const st=A[s.i];if(!st||!((r||{})[st.id]>0)||this.own(p,s.q,id))return;p.owned.push('6'+s.q+id);const n=s.o.find(o=>o.id===id).n,l=p.look6;if(l&&(l[s.q]||'none')==='none')wear6(l,s.q,id);out.push([s,n]);});return out;}};
 /* 갑옷과 팔다리는 기본 슈트 위에, 투구는 모자 대신, 등 장비는 배낭·날개 대신 */
-const BACK6=['pack','wings','cape','guitar','butterfly'];
+addHero5();const BACK6=['pack','wings','cape','guitar','butterfly',...HEROK.map(k=>'hz'+k)];
 function wear6(l,q,x){l[q]=x;if(x!=='none'){if(q==='ar'||q==='lg')l.o='suit';if(q==='he')l.hat='none';if(q==='bk'&&BACK6.includes(l.acc))l.acc='none';}
   if(q==='o'&&x!=='suit')l.ar=l.lg='none';if(q==='hat'&&x!=='none')l.he='none';if(q==='acc'&&BACK6.includes(x))l.bk='none';return l;}
 const gear6=l=>{const o={};GR6.forEach(s=>o[s.q]=l[s.q]||'none');return o;};

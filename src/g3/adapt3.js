@@ -6,7 +6,7 @@ function norm5(l,old){l=l||{};const z=!l.k&&old&&old.zodiac&&old.zodiac!=='none'
 const key5=l=>['k',...Object.keys(Q3),...Object.keys(CO3)].map(q=>l[q]).join('-');
 const CAST5={tori:{k:'rabbit',cloth:'saekdong',hat:'none',horn:'one',bat:'wood',pk:'baji',shoes:'gomu',top:0xff7aa8,cuff:0x7a4ad0,pants:0x8ad0f0,shoe:0xe0406a,hold:'bat'},mau:{k:'rat',cloth:'durumagi',hat:'gat',mask:'glass',top:0x5a8ae8,cuff:0xffc93a,pants:0xf0e8ff,shoe:0x3a5ac0,hold:'abacus'},hoya:{k:'tiger',cloth:'baeja',horn:'two',pk:'hopi',shoes:'fur',top:0x3fae7a,cuff:0xffe08a,pants:0xffb84a,shoe:0x7a3a2a,bat:'mallet',hold:'bat',e:'brave'}};
 if(TERM2){Object.assign(CAST5.tori,{cloth:'wave',hat:'shellh',bat:'shellb',pk:'wavep',shoes:'shells'});Object.assign(CAST5.mau,{cloth:'dragon',mask:'glass'});Object.assign(CAST5.hoya,{cloth:'turtlec',hat:'turtle',pk:'baji',shoes:'turtles',bat:'oar'});}
-const SC3=1.28;
+const SC3=1.24;
 function G5(V,T){[Dok,DokItem,DokAct].forEach(q=>q.init(V,T));
   const no=l=>{const o={...l};for(const q of ['hat','mask','back'])if(o[q]==='none')o[q]='';return o;};
   const mk=(L,m)=>{const g=Dok.make({m:'cat',...no(L),hold:L.hold||'bat'}),o=new T.Group(),J=g.userData.J;g.scale.setScalar(SC3);o.add(g);o.userData={h5:1,g3:1,g,al:J.aL,ar:J.aR,ll:J.lL,lr:J.lR,head:J.h,body:J.b,idle:'idle',ph:Math.random()*6,jt:[g,J.root,J.lL,J.lR,J.b,J.aL,J.aR,J.aLh,J.aRh,J.h,J.t,J.bat,J.rib,J.swing,...(J.ears||[]),...(J.wings||[]),...(J.wisp||[])].filter(Boolean)};Dok.anim(g,'idle',4,1);const r=Bake.joints(T,o);r.traverse(x=>{if(x.isMesh&&x.material!==V.OL&&!x.material.transparent)x.castShadow=true;});return r;};
