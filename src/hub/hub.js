@@ -43,7 +43,7 @@ const UNITS=[
  {g:'3-1',n:3,t:'나눗셈',w:'달떡 방앗간',d:'욕심 어둑시니가 떡을 몽땅 차지했어요! 하나씩 돌아가며 똑같이 나눠 떡 잔치를 열어요.',url:'3-1-3/',key:'3-1-3',stages:7,c:'#b05a3a'},
  {g:'3-1',n:4,t:'곱셈',w:'뚝딱 대장간',d:'불꽃 어둑시니가 대장간의 불씨를 삼켰어요! 분신술로 몇 배씩 늘려 불씨를 되찾아요.',url:'3-1-4/',key:'3-1-4',stages:7,c:'#8a4a2a'},
  {g:'3-1',n:5,t:'길이와 시간',w:'구름 나루',d:'시간 도둑이 시계를 멈추고 자를 구부렸어요! 길이를 딱 맞게 재고, 구름배를 제시간에 띄워요.',url:'3-1-5/',key:'3-1-5',stages:7,c:'#2f6ab0'},
- {g:'3-1',n:6,t:'분수와 소수',w:'달 조각 언덕',d:'달이 조각났어요! 똑같이 나눈 조각으로 보름달을 되찾아요.',url:'',key:'3-1-6',stages:0,c:'#4a3a9a'}];
+ {g:'3-1',n:6,t:'분수와 소수',w:'달 조각 언덕',d:'어둑시니가 달을 와작 깨물었어요! 똑같이 나눈 조각을 모아 보름달을 되찾아요.',url:'3-1-6/',key:'3-1-6',stages:7,c:'#4a3a9a'}];
 /* 학년·학기 묶음: 아래 단추 줄에는 지금 고른 묶음만 보인다 */
 UNITS.forEach((u,i)=>{u.g=u.g||'4-1';u.n=u.n||i+1;});/* 학년별 주소(/3/ /4/ /5/ /6/)로 들어오면 그 학년만 보인다. ?g=all 이면 다시 모두 */
 const ONLY=(()=>{const q=(/[?&]g=([3456]|all)/.exec(location.search)||[])[1];try{if(q)sessionStorage.setItem('supeng-only',q);const v=q||sessionStorage.getItem('supeng-only');return v&&v!=='all'?v:'';}catch(e){return q&&q!=='all'?q:'';}})(),LO=ONLY?UNITS.findIndex(u=>u.g[0]===ONLY):0,HI=ONLY?UNITS.length-1-[...UNITS].reverse().findIndex(u=>u.g[0]===ONLY):UNITS.length-1;
