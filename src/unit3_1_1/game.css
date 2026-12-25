@@ -13,3 +13,6 @@
 #boss .tgask{position:absolute;left:50%;right:auto;bottom:auto;top:calc(var(--sat) + 114px);transform:translateX(-50%);width:max-content;max-width:94vw;padding:5px 20px 7px}.bq3{font-family:Jua;font-size:34px;color:#1b1d40;line-height:1.1;text-align:center}.bq3 small{display:block;font-size:14px;color:#5a5f8f}
 @media(orientation:portrait){#shop .v3{flex-direction:row;right:auto;left:50%;transform:translateX(-50%)}}
 @media(orientation:portrait){#boss .tgtoast:not(#z){top:calc(var(--sat) + 196px)!important;bottom:auto!important;left:50%!important;right:auto!important;width:max-content!important;max-width:92vw!important;transform:translate(-50%,0)!important;font-size:16px;padding:7px 13px}}
+
+#nantaWho{left:12px!important;right:auto!important;transform:none!important}
+@media (orientation:portrait){#nantaWho{top:auto!important;bottom:calc(var(--sab) + 134px)!important}}
