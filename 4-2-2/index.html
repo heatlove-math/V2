@@ -1476,7 +1476,7 @@ window.josa_=(w,a,b)=>{const s=String(w).replace(/<[^>]*>/g,'').trim(),l=s[s.len
   const st=()=>{go(document.body);new MutationObserver(L=>{for(const m of L)m.type==='characterData'?txt(m.target):m.addedNodes.forEach(go);}).observe(document.body,{childList:true,subtree:true,characterData:true});};document.body?st():addEventListener('DOMContentLoaded',st);})();
 /* ================= 그래픽 엔진: 빛 번짐 · 그림자 · 하늘 · 배경 소품 ================= */
 const Gfx=(()=>{
-  const Q=(/[?&]q=(\w+)/.exec(location.search)||[])[1];let level=0,acc=0,cnt=0;const LV=[{dpr:2,post:1,sh:1024},{dpr:1.5,post:1,sh:1024},{dpr:1.25,post:1,sh:512},{dpr:1,post:0,sh:0}];
+  const Q=(/[?&]q=(\w+)/.exec(location.search)||[])[1];let level=0,acc=0,cnt=0;const LV=[{dpr:2,post:1,sh:1024},{dpr:1.5,post:1,sh:1024},{dpr:1.4,post:1,sh:512},{dpr:1.25,post:0,sh:0}];
   const VS='varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}';
   function wrap(T,r){
     const raw=r.render.bind(r),qs=new T.Scene(),qc=new T.Camera(),mesh=new T.Mesh(new T.PlaneGeometry(2,2));mesh.frustumCulled=false;qs.add(mesh);
