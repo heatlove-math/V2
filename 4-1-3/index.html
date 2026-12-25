@@ -2829,7 +2829,7 @@ function route(){let v=location.hash.slice(1);if(!v&&!VIEW)v='title';if(!VIEWS.i
   else{const p=PENDING;PENDING=null;GAMES[v].show(p);}
   const sv=$(v==='endless'?'daily':v);if(sv.scrollTop)sv.scrollTop=0;Admin.sync();if(['title','dash','lobby','adv','intro','man','tool','daily'].includes(v))Music.play('lobby');}
 addEventListener('hashchange',route);
-document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){location.hash=g.dataset.go;return;}const x=e.target.closest('[data-exit]');if(x)location.hash='adv';});
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g&&g.dataset.go){location.hash=g.dataset.go;return;}const x=e.target.closest('[data-exit]');if(x)location.hash='adv';});
 function boot(d){if(d&&d.tool)Tool.restore(d.tool);route();}
 window.claude?.hot?.snapshot?.(()=>({tool:Tool.snapshot()}));
 /* 글꼴이 준비된 뒤에 시작: 3D 이름표와 숫자가 처음부터 바른 글꼴로 그려진다 */
