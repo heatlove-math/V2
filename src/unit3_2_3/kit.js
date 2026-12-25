@@ -1,0 +1,14 @@
+/* ================= 3학년 2학기 3단원 소품: 진주 공원 ================= */
+const PEARL=Object.assign({},AQ,{top:0x3a3aa0,mid:0x8a8ae0,bot:0xffd0e8,stars:.5,hemi:[0xfff8ff,0x8a7ab8,.98],fog:[0x9a9ae0,36,108]});
+const Prl={
+  ball(X,r=.4,c=0xfff4f8){const {T,v}=X,g=new T.Group();v.se(r*2,r*2,r*2,v.toon(c),0,0,0,g,true,2);v.se(r*.6,r*.6,r*.3,v.emi(0xffffff,0xffffff,.7),-r*.4,r*.5,r*.68,g,false,2);return g;},
+  hoop(X,r=.8,c=0xff7aa8,w=.12){const {T,v}=X,g=new T.Group(),G=new T.TorusGeometry(r,w,12,44),m=new T.Mesh(G,v.toon(c));m.castShadow=true;g.add(m);const o=new T.Mesh(new T.TorusGeometry(r,w*1.45,12,44),v.OL);g.add(o);for(let i=0;i<8;i++){const a=i*.785;v.se(w*2.5,w*2.5,w*2.5,v.toon(i%2?0xffffff:v.tint(c,0xffffff,.5)),Math.cos(a)*r,Math.sin(a)*r,0,g,false,2);}return g;},
+  /* 바닥의 원: 가는 고리 */
+  line(X,par,x,z,r,c=0xffffff,w=.07,y=.03,op=1){const {T}=X,m=new T.Mesh(new T.RingGeometry(r-w,r+w,72),new T.MeshBasicMaterial({color:c,transparent:op<1,opacity:op,depthWrite:op===1}));m.rotation.x=-Math.PI/2;m.position.set(x,y,z);par.add(m);return m;},
+  stake(X,c=0xc84a5a){const {T,v}=X,g=new T.Group();DokItem.cyl(.17,.2,.95,v.toon(0x9a6a48),0,.48,0,g,16);v.se(.5,.34,.5,v.toon(c),0,1.02,0,g,true,2);v.rb(.42,.09,.42,.03,v.toon(0xffd23f),0,.72,0,g,false);return g;},
+  star(X,s=1,c=0xffa04a){const {T,v}=X,g=new T.Group(),q=new T.Group();q.rotation.x=-1.571;q.position.y=.2;Dok.star(.62*s,v.toon(c),0,0,0,q);g.add(q);[-1,1].forEach(k=>v.se(.12*s,.1*s,.15*s,v.toon(0x1b1d40),k*.13*s,.38*s,.02,g,false,2));return g;}};
+/* 찌그럭 어둑시니: 찌그러진 바퀴와 두 뿔 */
+const wonky=(X,m)=>{const {T,v}=X,b=m.userData.b,g=new T.Group();b.add(g);const L=[-1,1].map(s=>{const h=new T.Group();h.position.set(s*.52,1.72,.08);h.rotation.z=-s*.16;g.add(h);const c=new T.Mesh(new T.ConeGeometry(.2,1.15,14),v.toon(0xffd23f));c.position.y=.5;h.add(c);const o=new T.Mesh(c.geometry,v.OL);o.scale.set(1.16,1.06,1.16);c.add(o);return h;});const w=new T.Mesh(new T.TorusGeometry(1.25,.15,10,9),v.toon(0xc86ae0));w.position.set(0,.95,-.5);w.scale.set(1.12,.86,1);g.add(w);const o2=new T.Mesh(new T.TorusGeometry(1.25,.2,10,9),v.OL);w.add(o2);m.userData.wh=w;m.userData.hn=L;return m;};
+const wonkT=(m,t,k=1)=>{const w=m.userData.wh;if(w){w.rotation.z=t*.8*k;}};
+window.ICON5={curl(q){q.strokeStyle='#1b1d40';q.lineWidth=5;[['#ffffff',56],['#8fd8ff',40],['#ffffff',25],['#ff8fb8',12]].forEach(([c,r])=>{q.fillStyle=c;q.beginPath();q.ellipse(0,8,r,r*.72,0,0,7);q.fill();q.stroke();});q.fillStyle='#ffd23f';q.lineWidth=6;q.beginPath();q.arc(30,-22,17,0,7);q.fill();q.stroke();},
+ rope(q){q.strokeStyle='#ff8fc0';q.lineWidth=9;q.beginPath();q.arc(-4,6,48,-.6,4.6);q.stroke();q.strokeStyle='#1b1d40';q.lineWidth=5;q.beginPath();q.moveTo(-4,6);q.lineTo(36,-24);q.stroke();q.fillStyle='#c84a5a';q.lineWidth=6;q.beginPath();q.arc(-4,6,13,0,7);q.fill();q.stroke();q.fillStyle='#ffd23f';q.beginPath();q.arc(38,-26,15,0,7);q.fill();q.stroke();}};

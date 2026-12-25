@@ -1,0 +1,24 @@
+/* ================= 원 문제 ================= */
+const pkN=a=>a[ri(0,a.length-1)],jj=(n,a,b)=>jo(n,a,b).slice(String(n).length);
+const TYP=['중심과 반지름','원의 지름','지름과 반지름','컴퍼스로 그리기','원으로 만든 모양'];
+const o3s=(A,L)=>{const s=[A];L.forEach(x=>{if(s.length<3&&!s.includes(x))s.push(x);});return shufA(s);};
+const mkO=(type,text,A,L,hint,why,keep)=>{const o=keep||o3s(A,shufA(L));return {type,text,opts:o,ans:o.indexOf(A),hint,why:()=>why};};
+const wn=w=>`<span class="wq">${w}</span>`,big=w=>`<span class="bigx">${w}</span>`;
+/* 원 그림 도우미: 200×200, 중심 (100,100) */
+const RAD_=Math.PI/180,pt_=(a,r,x=100,y=100)=>[x+Math.cos(a*RAD_)*r,y+Math.sin(a*RAD_)*r];
+const ln=(p,q,c='#d9264a',w=5,d='')=>`<path d="M${p[0]} ${p[1]}L${q[0]} ${q[1]}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" ${d?`stroke-dasharray="${d}"`:''}/>`,dt=(x,y,r=6,c='#1b1d40')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`,tx=(t,x,y,c='#1b1d40',s=19)=>`<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" font-family="Jua" font-size="${s}" fill="${c}" stroke="#fffdf2" stroke-width="5" paint-order="stroke">${t}</text>`,cir=(x,y,r,f='#e8f4ff',s='#1b1d40',w=4)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${s}" stroke-width="${w}"/>`;
+const svC=(b,o={})=>`<svg class="${o.cl||'ci3'}" viewBox="${o.v||'0 0 200 200'}" ${o.x||''}>${b}</svg>`;
+/* 선분 ㄱㄴ… 이 든 원: 어느 것이 지름(반지름)? */
+const segC=(L)=>svC(cir(100,100,82)+L.map(([p,q,c])=>ln(p,q,c)).join('')+dt(100,100)+tx('중심',100,121,'#5a5f8f',14)+L.map(([p,q,c,n,x,y])=>tx(n,x,y,c,21)).join(''));
+const cm=n=>n+' cm';
+/* 원으로 만든 무늬: 0 중심만 옮김, 1 반지름만 커짐, 2 둘 다 바뀜 */
+const patC=k=>svC((k===0?[0,1,2,3].map(i=>[48+i*34,70,34]):k===1?[3,2,1,0].map(i=>[100,70,16+i*15]):[3,2,1,0].map(i=>[40+(16+i*15),70,16+i*15])).map(([x,y,r],i)=>cir(x,y,r,k===1||k===2?['#ffd8e8','#fff0c0','#d0f0ff','#e0d8ff'][i%4]:'none','#1b1d40',4)+dt(x,y,4,'#d9264a')).join(''),{v:'0 0 200 140',cl:'ci3 wd3'});
+const QG={
+  c1(D){const V=D===0?0:ri(0,1);if(V===0){const a=[ri(200,250),ri(300,340)],E=[[pt_(a[0],82),pt_(a[0]+180-ri(60,95),82),'#2f8ae0'],[[100,100],pt_(ri(20,60),82),'#d9264a'],[pt_(a[1]+10,82),pt_(a[1]-50,82),'#2f9a5a']],N=shufA(['ㄱ','ㄴ','ㄷ']),L=E.map(([p,q,c],i)=>[p,q,c,N[i],(p[0]+q[0])/2+(i===1?6:0),(p[1]+q[1])/2+(i===1?-14:i===0?14:-12)]);return mkO(TYP[0],segC(L)+wn('원의 <b>반지름</b>은 어느 것일까요?'),N[1],[],'중심에서 출발하는 선분을 찾아요.',`중심과 원 위의 한 점을 이은 선분이 반지름! <b>${N[1]}</b>`,['ㄱ','ㄴ','ㄷ']);}const r=ri(2,12);return mkO(TYP[0],wn(`한 원에서 반지름 하나가 <b>${r} cm</b>예요. 같은 원의 다른 반지름은?`),cm(r),[cm(r*2),cm(r+1)],'한 원의 반지름은 모두 같아요.',`한 원에서 반지름은 길이가 <b>모두 같아요</b>!`);},
+  c2(D){const a=ri(-40,40),E=[[pt_(a,82),pt_(a+180,82),'#d9264a'],[pt_(a+215,82),pt_(a+325,82),'#2f8ae0'],[pt_(a+40,82),pt_(a+130,82),'#2f9a5a']],N=shufA(['ㄱ','ㄴ','ㄷ']),L=E.map(([p,q,c],i)=>{const m=i===0?[(p[0]*3+q[0])/4,(p[1]*3+q[1])/4-13]:[(p[0]+q[0])/2,(p[1]+q[1])/2+(i===1?-13:14)];return [p,q,c,N[i],m[0],m[1]];}),q=ri(0,D?1:0);return mkO(TYP[1],segC(L)+wn(q?'<b>가장 긴</b> 선분은 어느 것일까요?':'원의 <b>지름</b>은 어느 것일까요?'),N[0],[],'중심을 지나는 선분을 찾아요.',`<b>${N[0]}</b>! 중심을 지나는 지름이 원 안에서 가장 길어요.`,['ㄱ','ㄴ','ㄷ']);},
+  c3(D){const r=ri(2,D===0?9:D===1?15:24),k=ri(0,1),u=pkN(['cm','m']);return k?mkO(TYP[2],svC(cir(100,100,82)+ln([100,100],[182,100])+dt(100,100)+tx(`${r} ${u}`,142,82,'#d9264a',20))+wn('지름은 몇 '+u+'일까요?'),`${r*2} ${u}`,[`${r} ${u}`,`${r+2} ${u}`,`${r*2+2} ${u}`],'지름은 반지름의 2배!',`${r} × 2 = <b>${r*2} ${u}</b>`):mkO(TYP[2],svC(cir(100,100,82)+ln([18,100],[182,100])+dt(100,100)+tx(`${r*2} ${u}`,100,80,'#d9264a',20))+wn('반지름은 몇 '+u+'일까요?'),`${r} ${u}`,[`${r*2} ${u}`,`${r*4} ${u}`,`${r+1} ${u}`],'지름을 똑같이 둘로 나눠요.',`${r*2} ÷ 2 = <b>${r} ${u}</b>`);},
+  c4(D){const r=ri(2,9),q=ri(0,D?2:1);if(q===0)return mkO(TYP[3],wn(`반지름이 <b>${r} cm</b>인 원을 그리려면 컴퍼스를 몇 cm 벌릴까요?`),cm(r),[cm(r*2),cm(r+2)],'컴퍼스를 벌린 길이가 반지름!',`반지름만큼, <b>${r} cm</b> 벌려요.`);if(q===1)return mkO(TYP[3],wn(`지름이 <b>${r*2} cm</b>인 원을 그리려면 컴퍼스를 몇 cm 벌릴까요?`),cm(r),[cm(r*2),cm(r*4)],'먼저 반지름을 구해요.',`반지름은 ${r*2} ÷ 2 = <b>${r} cm</b>`);const a=ri(2,5),b=a+ri(1,3);return mkO(TYP[3],wn(`컴퍼스를 <b>${a} cm</b>와 <b>${b} cm</b>로 벌려 두 원을 그렸어요. 큰 원의 지름은?`),cm(b*2),[cm(b),cm(a*2),cm(a+b)],'많이 벌리면 큰 원!',`${b} × 2 = <b>${b*2} cm</b>`);},
+  c5(D){if(D<2||ri(0,1)){const k=ri(0,2),O=['중심만 옮겼어요','반지름만 바꿨어요','둘 다 바꿨어요'];return mkO(TYP[4],patC(k)+wn('어떻게 그린 모양일까요?'),O[k],[],'빨간 점(중심)과 원의 크기를 봐요.',[`크기는 같고 중심만 옮겼어요!`,`중심은 그대로, 반지름만 커졌어요!`,`중심도 옮기고 반지름도 커졌어요!`][k],O);}const r=ri(2,6),n=ri(3,4);return mkO(TYP[4],wn(`반지름이 <b>${r} cm</b>인 원 ${n}개를 나란히 맞닿게 그렸어요. 전체 길이는?`),cm(r*2*n),[cm(r*n),cm(r*2*(n-1)),cm(r*2+n)],'지름이 몇 개인지 세요.',`지름 ${r*2} cm가 ${n}개! <b>${r*2*n} cm</b>`);}};
+const QALL=['c1','c2','c3','c3','c4','c5'];
+const DIFF=[{n:'쉬움',d:'중심, 반지름, 지름 찾기'},{n:'보통',d:'반지름과 지름 바꾸기'},{n:'어려움',d:'컴퍼스와 무늬까지'}];
+const SCN5={cen:'말뚝에 묶은 줄 끝의 진주가 한 바퀴 돌며 원을 그리는 장면',dia:'원 안에서 선분이 움직이다 중심을 지날 때 가장 길어지는 장면',cps:'커다란 컴퍼스가 반지름만큼 벌려 원을 그리는 장면'};

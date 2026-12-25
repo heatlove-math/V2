@@ -1,0 +1,21 @@
+/* ================= 개념 익히기 (3학년 2학기 3단원 2~6차시) ================= */
+const Man=(()=>{
+  const KD={
+   /* 선분을 끌어 가장 긴 곳 찾기 */
+   cho:{init(S,m){S.p=-6;},html(m,S,U){const y=100+S.p*9,h=Math.sqrt(Math.max(0,82*82-(S.p*9)**2)),l=Math.round(h*2/8.2)/2;return U.card(`<div class="qtl">가장 긴 선분은?</div>${svC(cir(100,100,82)+ln([100-h,y],[100+h,y],S.p?'#2f8ae0':'#d9264a',6)+dt(100,100)+`<circle cx="100" cy="${y}" r="15" fill="#ffd23f" stroke="#1b1d40" stroke-width="4" opacity=".85"/>`,{x:'id="mSvg" style="touch-action:none"',cl:'ci3 bg3'})}<p class="ctx">선분의 길이 <b>${S.p===0?'10':(h*2/16.4).toFixed(1)} cm</b></p>`)+'<div class="hopbtn"><button class="gbtn g" data-ok>여기가 가장 길어요!</button></div>';},
+     set(e,S,A){const p=A.pos(e),n=Math.max(-8,Math.min(8,Math.round((p.y-100)/9)));if(n!==S.p){S.p=n;beep(500-Math.abs(n)*24,.03,'triangle',.04);A.redraw();}},down(e,m,S,A){this.set(e,S,A);return true;},move(e,m,S,A){this.set(e,S,A);},up(){},click(e,m,S,A){if(!e.target.closest('[data-ok]'))return;if(S.p!==0)A.miss('조금 더 움직여 봐요. 길이가 더 길어지는 곳이 있어요!');else A.pass();}},
+   /* 컴퍼스 벌리고 돌리기 */
+   cps:{init(S,m){S.i=0;S.r=1;S.a=0;},html(m,S,U){const [t,r]=m.T[S.i],u=16,cx=100,cy=112,x=cx+S.r*u,full=S.a>=1;return U.card(`<div class="qtl">${t}</div>${svC(cir(cx,cy,S.r*u,'none',full?'#d9264a':'#c8c4e0',full?5:2)+`<path d="M${cx} ${cy}L${(cx+x)/2} 22L${x} ${cy}" fill="none" stroke="#1b1d40" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><path d="M${cx} ${cy}L${(cx+x)/2} 22L${x} ${cy}" fill="none" stroke="#ffd23f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${(cx+x)/2}" cy="20" r="9" fill="#e0405a" stroke="#1b1d40" stroke-width="4"/>`+dt(cx,cy,5,'#d9264a')+`<rect x="${cx-6}" y="196" width="${6*u+12}" height="26" rx="5" fill="#fff2b8" stroke="#1b1d40" stroke-width="3"/>`+[0,1,2,3,4,5,6].map(i=>`<path d="M${cx+i*u} 197v10" stroke="#1b1d40" stroke-width="2.500"/>`+tx(i,cx+i*u,214,'#1b1d40',11)).join('')+ln([x,cy],[x,196],'#e0304a',2.5,'4 4'),{v:'0 0 206 226',cl:'ci3 bg3'})}<p class="ctx">컴퍼스를 <b>${S.r} cm</b> 벌렸어요</p>`)+'<div class="hopbtn"><button class="gbtn b" data-t="-1">좁히기</button><button class="gbtn b" data-t="1">벌리기</button><button class="gbtn g" data-ok>빙글!</button></div>';},
+     click(e,m,S,A){const t=e.target.closest('[data-t]');if(t){S.r=Math.max(1,Math.min(6,S.r+ +t.dataset.t));beep(440+S.r*60,.05,'triangle',.05);A.redraw();return;}if(!e.target.closest('[data-ok]'))return;const [q,r]=m.T[S.i];if(S.r!==r){A.miss(`${S.r} cm 벌리면 반지름이 ${S.r} cm, 지름이 ${S.r*2} cm인 원이 돼요!`);return;}Fx('boom',.5);chord([523,659,784],.1,'triangle',.06,60);if(S.i+1<m.T.length){S.i++;S.r=1;A.redraw();A.fb('동그란 원 완성! 하나 더 그려 봐요.');}else{S.a=1;A.pass();}}}};
+  const LES={
+   man:{title:'2~4차시 · 반지름과 지름',ms:[
+    {k:'steps',g:'rabbit',txt:'말뚝에 줄을 묶어 빙글 돌려요.',st:()=>[{ask:'진주가 지나간 길은 무슨 모양?',ans:'원',opts:['원','세모','네모'],hint:'동글동글!'},{ask:'말뚝이 있는 한가운데는?',ans:'원의 중심',opts:['원의 중심','반지름','지름'],hint:'원의 가장 안쪽 점!'},{ask:'줄의 길이는 원의 무엇?',ans:'반지름',opts:['반지름','지름','중심'],hint:'중심에서 원까지!'}],bd:n=>scH('cen',n),note:'중심에서 원 위의 한 점까지가 <b>반지름</b>! 한 원의 반지름은 모두 같아요.'},
+    {k:'q',g:'rat',gen:'c1',D:0,txt:'반지름을 찾아봐요.'},
+    {k:'cho',g:'bot',txt:'노란 손잡이를 위아래로 끌어 봐요.',note:'가장 긴 선분은 <b>중심을 지나요</b>. 이 선분이 <b>지름</b>이에요!'},
+    {k:'steps',g:'rat',txt:'반지름과 지름을 견주어 봐요.',st:()=>[{ask:'지름은 반지름 몇 개와 같을까요?',ans:'2개',opts:['2개','3개','1개'],hint:'중심에서 양쪽으로!'},{ask:'반지름이 5 cm이면 지름은?',ans:'10 cm',opts:['10 cm','5 cm','7 cm'],hint:'5 × 2!'}],bd:n=>scH('dia',n),note:'<b>지름 = 반지름 × 2</b>! 반지름은 지름의 반이에요.'},
+    {k:'q',g:'rabbit',gen:'c3',D:0,txt:'지름과 반지름을 바꿔 봐요.'},{k:'q',g:'bot',gen:'c2',D:1,txt:'마지막! 지름을 찾아봐요.'}]},
+   man2:{title:'5~6차시 · 원 그리기',ms:[
+    {k:'steps',g:'rat',txt:'컴퍼스로 원을 그리는 순서예요.',st:()=>[{ask:'맨 먼저 정할 것은?',ans:'원의 중심',opts:['원의 중심','원의 색','원의 이름'],hint:'컴퍼스 침을 꽂을 곳!'},{ask:'반지름 3 cm 원은 몇 cm 벌릴까요?',ans:'3 cm',opts:['3 cm','6 cm','1 cm'],hint:'벌린 길이가 반지름!'}],bd:n=>scH('cps',n),note:'중심 정하기, <b>반지름만큼 벌리기</b>, 침을 꽂고 빙글!'},
+    {k:'cps',g:'rabbit',T:[['반지름 3 cm인 원',3],['지름 8 cm인 원',4]],txt:'컴퍼스를 직접 벌려 봐요.',note:'지름이 8 cm면 <b>반지름 4 cm</b>만큼 벌려요!'},
+    {k:'q',g:'bot',gen:'c4',D:0,txt:'몇 cm 벌려야 할까요?'},{k:'q',g:'rat',gen:'c5',D:0,txt:'원으로 만든 모양을 살펴봐요.'},{k:'q',g:'rabbit',gen:'c5',D:2,txt:'마지막! 모양의 비밀을 찾아봐요.'}]}};
+  return makeMan(LES,KD);})();
