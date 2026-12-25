@@ -7,6 +7,7 @@ KEY='3-1-1'
 def rd(p):
     if p.endswith('grade56/hero5.js'):return '\n'.join('\n'.join(l for l in raw(G+f+'.js').split('\n') if not l.startswith('Gfx.ENV.dok')) for f in ('dokitem','dokitem2','dokact','dok','dokset'))+'\n'
     if p.endswith('g5/adapt.js'):return raw(D+'adapt3.js')
+    if p.endswith('g5/board.js'):return raw(D+'village.js')
     s=_rd(p)
     def X(L):
         nonlocal s
@@ -17,12 +18,9 @@ def rd(p):
         def cut(a,b,new):
             nonlocal s
             assert s.count(a)==1,(a,s.count(a));i=s.index(a);j=s.index(b,i);s=s[:i]+new+s[j:]
-        cut('  function shelf(','  const HQ_CL=[];',room);cut('  function wall(LL){','  function board(pt){',wall+roof)
+        cut('  function shelf(','  const HQ_CL=[];',room);cut('  function wall(LL){','  function board(pt){','');cut('  function board(pt){','  let stT=null;',raw(D+'lobbybd.js'));X([('return {ensure(pt){if(!ready','return {pic,ensure(pt){if(!ready')])
         s=s[:s.index('/* ================= 꾸미기 =')]+raw(D+'maker3.js')
-        X([("rb(L.w+.7,L.h+.7,.26,.1,toon(0x7a4a2c),0,L.y,BZ-.05,st);","rb(L.w+.7,L.h+.7,.26,.1,toon(0x8a3a30),0,L.y,BZ-.05,st);roof3(st);"),
-           ("q.fillStyle='#d9a872';q.fillRect(0,0,512,512);for(let i=0;i<2600;i++){q.fillStyle=['#c8935a','#e8bd8a','#b98450','#dfb07c'][i%4];q.fillRect((i*137.5)%512,(i*i*7.3)%512,3+i%3,2+i%2);}","q.fillStyle='#f4e6c8';q.fillRect(0,0,512,512);for(let i=0;i<420;i++){q.strokeStyle=['#e0cda4','#fff6e0','#d8c090'][i%3];q.lineWidth=1.5;const x=(i*137.5)%512,y=(i*i*7.3)%512;q.beginPath();q.moveTo(x,y);q.quadraticCurveTo(x+9,y+((i%5)-2)*4,x+22,y+((i%7)-3)*2);q.stroke();}"),
-           ("sg.position.set(0,L.y+L.h/2+.62,BZ+.2)","sg.position.set(0,L.y+L.h/2+.66,BZ+.5)"),
-           ("sc.background=new T.Color(0x14123a);sc.fog=new T.Fog(0x2a2050,30,90);","sc.background=new T.Color(TERM2?0x1a78b0:0x16103e);sc.fog=new T.Fog(TERM2?0x2f9ac8:0x4a3590,TERM2?28:34,TERM2?86:100);"),
+        X([("sc.background=new T.Color(0x14123a);sc.fog=new T.Fog(0x2a2050,30,90);","sc.background=new T.Color(TERM2?0x1a78b0:0x16103e);sc.fog=new T.Fog(TERM2?0x2f9ac8:0x4a3590,TERM2?28:34,TERM2?86:100);"),
            ("bot=v.guide('bot');bot.scale.setScalar(.62);","bot=v.guide('bot');bot.scale.setScalar(.62);"),
            ("ch=v.character(me().look5);chKey=k;ch.userData.idle='stand';","ch=batFx(fx,v.character(me().look5));chKey=k;"),
            ("const FR={full:[1.95,2.35],body:[1.95,2.35],face:[3.02,.95],hair:[3.12,1.3],hat:[3.2,1.35],glass:[3.02,.95],acc:[2.3,1.7],mask:[3.02,.95],pet:[2.5,1.9],cloth:[1.8,2.2]};","const FR={full:[2.1,2.45],k:[2.2,2.5],horn:[3.3,1.6],hat:[3.3,1.75],mask:[2.85,1.5],cloth:[1.55,1.7],pk:[1.05,1.5],shoes:[.7,1.25],back:[2.2,2.5],bat:[2.2,2.5],col:[2.0,2.3]};"),
@@ -31,8 +29,7 @@ def rd(p):
            ("jump(n='fist'){act=n;actT=1.3;if(HQ.ch){","jump(n='jump'){act=n;actT=1.3;if(HQ.ch&&DokAct.KF[n]){Bat3.go(HQ.ch,n);actT=1.7;}if(HQ.ch){"),
            ("focus==='cloth'||focus==='acc'?2:3.2","focus==='cloth'||focus==='pk'?2:3.2"),
            ("HQ.fx.update(dt);const g=goal();","HQ.fx.update(dt);const g=goal();"),
-           ("0x3a2540","0x5a2a28"),("m.y-=.04+d*.035;","m.y-=.08+d*.05;"),
-           ("q.fillText('해결',0,4)","q.fillText('뚝딱',0,4)")])
+                      ("q.fillText('해결',0,4)","q.fillText('뚝딱',0,4)")])
         s=s.replace("r.render(HQ.sc,cam);}\n  const SAYS","HQ.fx.dok&&HQ.fx.dok.shake(cam);r.render(HQ.sc,cam);}\n  const SAYS")
     if p.endswith('g5/guide.js'):
         X([("if(frame==='full'){cam.position.set(0,b?2.5:2.2,b?5.2:6.6);cam.lookAt(0,b?2.4:2.28,0);}else{cam.position.set(0,b?2.5:3.1,b?4.0:4.7);cam.lookAt(0,b?2.4:2.86,0);}","if(frame==='full'){cam.position.set(0,b?2.5:2.5,b?5.4:9.4);cam.lookAt(0,b?2.35:2.25,0);}else{cam.position.set(0,b?2.5:3.0,b?4.6:6.6);cam.lookAt(0,b?2.35:2.85,0);}"),
