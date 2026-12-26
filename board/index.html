@@ -37,6 +37,7 @@ const LIST=[["4-1-1", "큰 수", []], ["4-1-2", "각도", []], ["4-1-3", "곱셈
 let n=4,D=0,g='3-1',u='',cur=null,tm=0,run=0,P=[];
 try{const s=JSON.parse(sessionStorage.getItem('supeng-board')||'{}');n=s.n||n;D=s.D||0;g=s.g||g;u=s.u||'';}catch(e){}
 const q=/[?&]g=([3456])/.exec(location.search);if(q&&g[0]!==q[1]){g=q[1]+'-1';u='';}
+const Q=new URLSearchParams(location.search);let ids=[],from='';
 const seg=(id,a,v)=>{$(id).innerHTML=a.map(([k,t])=>`<button data-v="${k}" aria-pressed="${String(k)===String(v)}">${t}</button>`).join('');};
 function draw(){const us=LIST.filter(x=>x[0].startsWith(g+'-'));if(!us.some(x=>x[0]===u))u=(us.find(x=>x[2].length)||us[0])[0];
   seg('ns',[[2,'2명'],[3,'3명'],[4,'4명']],n);seg('ds',[[0,'쉬움'],[1,'보통'],[2,'어려움']],D);seg('gs',['3-1','3-2','4-1','4-2','5-1','5-2','6-1','6-2'].map(k=>[k,k[0]+'학년 '+k[2]+'학기']),g);seg('units',us.map(x=>[x[0],x[0][4]+'. '+x[1]]),u);
@@ -46,17 +47,20 @@ function draw(){const us=LIST.filter(x=>x[0].startsWith(g+'-'));if(!us.some(x=>x
 $('games').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)open_(b.dataset.id,b.firstChild.textContent);});
 function lay(){const G=$('grid'),w=G.clientWidth,h=G.clientHeight,c=w>=h*1.15||n===2&&w>h?n:n===2?1:2;G.style.gridTemplateColumns=`repeat(${c},minmax(0,1fr))`;G.style.gridAutoRows='minmax(0,1fr)';}
 function open_(id,t){cur={id,t,u};$('pick').hidden=true;$('play').hidden=false;$('res').hidden=true;$('nm').textContent=t;const G=$('grid');G.innerHTML='';P=[];
-  for(let i=0;i<n;i++){const d=document.createElement('div');d.className='pane';d.style.setProperty('--c',COL[i]);d.innerHTML=`<iframe title="${i+1}P 화면" src="../${u}/?bd=${i}${n>2?'&q=lo':''}${/[?&]t=/.test(location.search)?'&t=1':''}#dash"></iframe><div class="w">준비하고 있어요</div>`;G.appendChild(d);P.push({d,f:d.firstChild,i,score:0,done:false});}
+  for(let i=0;i<n;i++){const d=document.createElement('div');d.className='pane';d.style.setProperty('--c',COL[i]);d.innerHTML=`<iframe title="${i+1}P 화면" src="../${u}/?bd=${i}${from?'':'&bn=1'}${n>2?'&q=lo':''}${/[?&]t=/.test(location.search)?'&t=1':''}#dash"></iframe><div class="w">준비하고 있어요</div>`;G.appendChild(d);P.push({d,f:d.firstChild,i,score:0,done:false});}
   lay();go();}
 const bd=p=>{try{return p.f.contentWindow.__bd;}catch(e){return null;}};
 function go(){const r=++run,t0=Date.now();clearInterval(tm);$('res').hidden=true;P.forEach(p=>{p.done=false;p.d.querySelector('.e')?.remove();});
   tm=setInterval(()=>{if(r!==run)return;if(!P.every(p=>bd(p)&&bd(p).ready())){if(Date.now()-t0>45000){clearInterval(tm);P.forEach(p=>{const w=p.d.querySelector('.w');if(w)w.textContent='불러오지 못했어요. 그만하기를 누르고 다시 시작해 주세요.';});}return;}
-    clearInterval(tm);P.forEach(p=>{bd(p).start(cur.id,D,p.i===0);const w=p.d.querySelector('.w');if(w)setTimeout(()=>w.remove(),700);});setTimeout(()=>{if(r===run)tm=setInterval(watch,300);},1500);},200);}
+    clearInterval(tm);P.forEach(p=>{bd(p).start(cur.id,D,p.i===0,ids[p.i]);const w=p.d.querySelector('.w');if(w)setTimeout(()=>w.remove(),700);});setTimeout(()=>{if(r===run)tm=setInterval(watch,300);},1500);},200);}
 function watch(){P.forEach(p=>{const s=bd(p)&&bd(p).state();if(!s||p.done)return;p.score=s.score;if(s.face)p.face=s.face;if(s.done){p.done=true;if(P.some(x=>!x.done)){const e=document.createElement('div');e.className='e';e.textContent='끝! 친구를 기다려요';p.d.appendChild(e);}}});
   if(P.every(p=>p.done)){clearInterval(tm);const r=run;setTimeout(()=>{if(r===run)result();},1800);}}
-function result(){const s=[...P].sort((a,b)=>b.score-a.score),top=s.filter(p=>p.score===s[0].score);
+/* 게임 준비 창에서 고른 친구로 들어왔을 때만 별과 기록을 모아 저장한다 */
+function keep(){if(!from)return;try{const d=JSON.parse(localStorage.getItem('supeng-profiles-v1')||'null');if(!d||!d.list)return;P.forEach(p=>{const g=bd(p).prog(),k=d.list.findIndex(x=>x.id===g.id);if(k<0||!g.p||g.id!==ids[p.i])return;d.list[k]=g.p;const r=JSON.parse(localStorage.getItem(g.key)||'{}')||{};r[g.id]=g.r||r[g.id]||{};localStorage.setItem(g.key,JSON.stringify(r));});localStorage.setItem('supeng-profiles-v1',JSON.stringify(d));}catch(e){}}
+function result(){keep();const s=[...P].sort((a,b)=>b.score-a.score),top=s.filter(p=>p.score===s[0].score);
   $('res').innerHTML=`<div class="box"><h3>${top.length>1?'무승부!':top[0].i+1+'P 승리!'}</h3>${s.map(p=>`<div class="rk ${p.score===s[0].score?'f':''}" style="--c:${COL[p.i]}">${p.face?`<img src="${p.face}" alt="">`:''}<i>${p.i+1}P</i><span>${s.filter(x=>x.score>p.score).length+1}등</span>${p.score}점</div>`).join('')}<div class="row"><button id="again">한 번 더</button><button id="other">다른 게임</button></div></div>`;$('res').hidden=false;$('again').onclick=go;$('other').onclick=quit;}
-function quit(){run++;clearInterval(tm);$('grid').innerHTML='';P=[];$('play').hidden=true;$('pick').hidden=false;}
+function quit(){run++;if(from){location.href=from;return;}clearInterval(tm);$('grid').innerHTML='';P=[];$('play').hidden=true;$('pick').hidden=false;}
 $('quit').onclick=quit;$('fs').onclick=()=>{const d=document;d.fullscreenElement?d.exitFullscreen():d.documentElement.requestFullscreen?.().catch(()=>{});};if(!document.documentElement.requestFullscreen)$('fs').style.visibility='hidden';
 addEventListener('resize',()=>{if(P.length)lay();});draw();
+{const U=LIST.find(x=>x[0]===Q.get('u')),G=U&&U[2].find(x=>x[0]===Q.get('id'));if(G){u=U[0];g=u.slice(0,3);n=Math.max(2,Math.min(4,+Q.get('n')||2));D=Math.max(0,Math.min(2,+Q.get('d')||0));ids=(Q.get('p')||'').split(',');from='../'+u+'/#adv';open_(G[0],G[1]);}}
 </script></body></html>

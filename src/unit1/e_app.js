@@ -256,8 +256,8 @@ const Setup=(()=>{let n=1,D=DB.lastD??1,slots=[],stage=null,C=DB.lastC??0;const 
   $('segD').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;D=+b.dataset.d;draw();});
   $('slots').addEventListener('click',e=>{const b=e.target.closest('[data-cy]');if(!b)return;const i=+b.dataset.cy,d=+b.dataset.d,ids=DB.list.map(p=>p.id);let k=ids.indexOf(slots[i]);for(let t=0;t<ids.length;t++){k=(k+d+ids.length)%ids.length;if(!slots.includes(ids[k])||ids[k]===slots[i])break;}if(!slots.includes(ids[k]))slots[i]=ids[k];draw();});
   $('setupX').onclick=()=>{$('setup').hidden=true;};
-  $('setupGo').onclick=()=>{$('setup').hidden=true;DB.lastD=D;DB.lastC=C;save();const players=slots.map((id,i)=>({p:prof(id),idx:i,score:0}));if(players.length>1)players.forEach(x=>stat(x.p,'multi',true));LASTP=players;PENDING={stage,players,D,cpu:CPUOK.includes(stage.view||stage.id)?C:0};location.hash=stage.view||stage.id;};
-  return {open};})();
+  $('setupGo').onclick=()=>{$('setup').hidden=true;DB.lastD=D;DB.lastC=C;save();if(window.__two&&__two.go({n,D,slots,stage}))return;const players=slots.map((id,i)=>({p:prof(id),idx:i,score:0}));if(players.length>1)players.forEach(x=>stat(x.p,'multi',true));LASTP=players;PENDING={stage,players,D,cpu:CPUOK.includes(stage.view||stage.id)?C:0};location.hash=stage.view||stage.id;};
+  return {open,get stage(){return stage;}};})();
 let PENDING=null,LASTP=[];
 
 /* ================= 오늘의 도전 ================= */

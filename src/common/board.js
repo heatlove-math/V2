@@ -3,7 +3,7 @@
 (()=>{const m=/[?&]bd=([0-3])/.exec(location.search);if(!m)return;const I=+m[1];
   try{Storage.prototype.setItem=function(){};}catch(e){}
   document.documentElement.classList.add('bd');
-  const st=document.createElement('style');st.textContent='html.bd,html.bd body{overscroll-behavior:none;touch-action:none;user-select:none;-webkit-user-select:none}html.bd canvas,html.bd button{touch-action:none}html.bd #adminBar,html.bd [data-exit],html.bd .ov .row,html.bd .campanel,html.bd [id$="Mus"],html.bd .tohub{display:none!important}';document.head.appendChild(st);
+  const st=document.createElement('style');st.textContent='html.bd,html.bd body{overscroll-behavior:none;touch-action:none;user-select:none;-webkit-user-select:none}html.bd canvas,html.bd button{touch-action:none}html.bd #adminBar,html.bd [data-exit],html.bd .ov .row,html.bd .campanel,html.bd [id$="Mus"],html.bd .tohub{display:none!important}';document.head.appendChild(st);if(/[?&]bn=1/.test(location.search))st.textContent+='html.bd .gainl{display:none!important}';
   /* 여러 명이 함께 누르면 브라우저가 click 을 만들지 않으므로, 손가락마다 직접 click 을 만든다 */
   const F=new Map();let mine=0,last=0;
   addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;F.set(e.pointerId,{t:e.target,x:e.clientX,y:e.clientY});},true);
