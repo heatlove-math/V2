@@ -867,6 +867,21 @@ P.measureText=function(t){return typeof t==='string'&&t.indexOf(S)>=0?{width:lay
 const draw=(B,st)=>function(t,x,y){if(typeof t!=='string'||t.indexOf(S)<0)return B.apply(this,arguments);const {L,w,s}=lay(this,t);this.save();const al=this.textAlign,x0=al==='center'?x-w/2:al==='right'||al==='end'?x-w:x,bl=this.textBaseline,cy=bl==='middle'?y:bl==='top'||bl==='hanging'?y+s*.5:y-s*.34,ft=this.font,sm=ft.replace(/([\d.]+)px/,(_,a)=>a*Z+'px');L.forEach(o=>{if(!o.f){this.textAlign='left';B.call(this,o.q,x0+o.x,y);return;}this.font=sm;this.textAlign='center';this.textBaseline='middle';const cx=x0+o.x+o.w/2;B.call(this,o.q[0],cx,cy-s*.36);B.call(this,o.q[1],cx,cy+s*.47);const h=s*.075,W=o.w-s*.06;st?this.strokeRect(cx-W/2,cy+s*.02,W,h):this.fillRect(cx-W/2,cy+s*.02,W,h);this.font=ft;this.textBaseline=bl;});this.restore();};
 P.fillText=draw(F,0);P.strokeText=draw(K,1);})();
 </script>
+<script>/* ================= 전자칠판 함께하기: 칸 하나 (?bd=0~3) =================
+   큰 화면을 2~4칸으로 나눠 같은 게임을 저마다 동시에 한다. 바깥 화면(board/)이 window.__bd 로 시작·점수·끝을 다룬다. 기록은 남기지 않는다 */
+(()=>{const m=/[?&]bd=([0-3])/.exec(location.search);if(!m)return;const I=+m[1];
+  try{Storage.prototype.setItem=function(){};}catch(e){}
+  document.documentElement.classList.add('bd');
+  const st=document.createElement('style');st.textContent='html.bd,html.bd body{overscroll-behavior:none;touch-action:none;user-select:none;-webkit-user-select:none}html.bd canvas,html.bd button{touch-action:none}html.bd #adminBar,html.bd [data-exit],html.bd .ov .row,html.bd .campanel,html.bd [id$="Mus"],html.bd .tohub{display:none!important}';document.head.appendChild(st);
+  /* 여러 명이 함께 누르면 브라우저가 click 을 만들지 않으므로, 손가락마다 직접 click 을 만든다 */
+  const F=new Map();let mine=0,last=0;
+  addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;F.set(e.pointerId,{t:e.target,x:e.clientX,y:e.clientY});},true);
+  addEventListener('pointercancel',e=>F.delete(e.pointerId),true);
+  addEventListener('pointerup',e=>{const f=F.get(e.pointerId);if(!f)return;F.delete(e.pointerId);if(Math.hypot(e.clientX-f.x,e.clientY-f.y)>26)return;last=performance.now();setTimeout(()=>{if(!f.t.isConnected)return;mine=1;try{f.t.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,view:window,clientX:e.clientX,clientY:e.clientY}));}finally{mine=0;}},0);},true);
+  addEventListener('click',e=>{if(!mine&&e.isTrusted&&performance.now()-last<700){e.stopImmediatePropagation();e.preventDefault();}},true);
+  addEventListener('contextmenu',e=>e.preventDefault());
+})();
+</script>
 <script>/* 답을 먼저 찾은 아이를 위한 「빨리!」 단추. 문제 앞에서 느려질 때만 나온다.
    한 번 누르면 그 문제를 지날 때까지 빨라지고, 다시 누르면 천천히 돌아간다. (글쇠: F, Shift)
    쓰는 법: const rs=Rush('게임 id'[, 글자]); 매 프레임 if(rs.show(느린 구간인가)) 빠르게 */
@@ -3483,6 +3498,18 @@ addEventListener('hashchange',route);
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g&&g.dataset.go){location.hash=g.dataset.go;return;}const x=e.target.closest('[data-exit]');if(x)location.hash='adv';});
 function boot(d){if(d&&d.tool)Tool.restore(d.tool);route();}
 window.claude?.hot?.snapshot?.(()=>({tool:Tool.snapshot()}));
+/* 전자칠판 칸: 게임 안쪽(같은 범위)에서 시작·점수·끝을 바깥에 건넨다 */
+(()=>{const m=/[?&]bd=([0-3])/.exec(location.search);if(!m)return;const I=+m[1];
+  const go=h=>location.replace(location.pathname+location.search+h);let gid='';const el=s=>document.getElementById(gid+s);
+  window.__bd={
+    ready:()=>{try{return document.fonts.status==='loaded'&&!!VIEW&&!!STAGES.length;}catch(e){return false;}},
+    start(id,D,music){const s=STAGES.find(x=>x.id===id);gid=s.view||s.id;DB.teacher=true;DB.music=!!music;while(DB.list.length<=I)newProfile();
+      const P=DB.list[I];PENDING={stage:s,players:[{p:P,idx:I,score:0}],D,cpu:0};if(VIEW===gid){const p=PENDING;PENDING=null;GAMES[gid].show(p);}else go('#'+gid);},
+    /* 지금 점수와 끝났는지 */
+    state(){const o=el('Ov'),c=el('Chips');return {score:+((/(-?\d+)\s*$/.exec(c?c.textContent.trim():'')||[])[1]||0),done:!!(o&&!o.hidden),ok:VIEW===gid,face:c&&c.querySelector('img')?c.querySelector('img').src:''};},
+    stop(){go('#dash');}
+  };
+})();
 /* 글꼴이 준비된 뒤에 시작: 3D 이름표와 숫자가 처음부터 바른 글꼴로 그려진다 */
 const fontsOK=document.fonts&&document.fonts.load?Promise.race([Promise.all([document.fonts.load('40px Jua','1'),document.fonts.load('40px Jua','가')]),new Promise(r=>setTimeout(r,1800))]).catch(()=>{}):Promise.resolve();
 fontsOK.then(()=>window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{}));

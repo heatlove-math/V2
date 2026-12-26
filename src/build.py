@@ -1,3 +1,4 @@
+import json
 """십이지 탐험대 빌드: python3 src/build.py
 src/ 의 조각을 합쳐 4-1-1/index.html, 4-1-2/index.html 을 만든다."""
 import os,re,subprocess,sys,tempfile
@@ -15,7 +16,8 @@ def save(name,h):
     h=re.sub(r'''font-family:(["'])Noto Sans KR\1(?=[;}"])''',lambda m:'font-family:'+m[1]+'Noto Sans KR'+m[1]+(',sans-serif' if True else ''),h)
     assert h.count(CDN)==1;claude(name,h);h=h.replace(CDN,'../lib/three.min.js').replace('@LIB@','../lib/')
     # 분수는 언제나 위아래로 쌓아서 보여 준다
-    k=h.index('<script');h=h[:k]+'<script>'+open(S+'/common/frac.js',encoding='utf-8').read()+'</script>\n<script>'+open(S+'/common/rush.js',encoding='utf-8').read()+'</script>\n<script>'+open(S+'/common/herokit.js',encoding='utf-8').read()+('</script>\n<script>'+open(S+'/common/pic3.js',encoding='utf-8').read() if name[0]=='3' else '')+'</script>\n'+h[k:]
+    k=h.index('<script');h=h[:k]+'<script>'+open(S+'/common/frac.js',encoding='utf-8').read()+'</script>\n<script>'+open(S+'/common/board.js',encoding='utf-8').read()+'</script>\n<script>'+open(S+'/common/rush.js',encoding='utf-8').read()+'</script>\n<script>'+open(S+'/common/herokit.js',encoding='utf-8').read()+('</script>\n<script>'+open(S+'/common/pic3.js',encoding='utf-8').read() if name[0]=='3' else '')+'</script>\n'+h[k:]
+    a='/* 글꼴이 준비된 뒤에 시작';assert h.count(a)==1,name;h=h.replace(a,open(S+'/common/board2.js',encoding='utf-8').read()+a)
     # 다른 단원으로 가는 길
     q='<button class="pill ib" id="setBtn"';assert h.count(q)==1;h=h.replace(q,'<a class="pill tohub" href="../" aria-label="단원 고르기" style="text-decoration:none"><svg viewBox="0 0 24 24" width="20" height="20" fill="#fff"><path d="M12 3 2.5 11.2h2.7V20a1 1 0 0 0 1 1h3.9v-5.6h3.8V21h3.9a1 1 0 0 0 1-1v-8.8h2.7z"/></svg><span>단원 고르기</span></a>'+q)
     a='<button class="tskip" id="tSkip">';assert h.count(a)==1;h=h.replace(a,'<a class="thome" href="../">단원 고르기</a>'+a)
@@ -75,3 +77,16 @@ def hub():
     for g in '3456':
         os.makedirs(ROOT+'/'+g,exist_ok=True);open(ROOT+'/%s/index.html'%g,'w',encoding='utf-8').write('<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>십이지 탐험대 · %s학년</title><meta property="og:title" content="십이지 탐험대 · %s학년 수학"><meta property="og:description" content="%s학년 단원을 게임으로 배우는 수학 모험"><meta property="og:image" content="https://heatlove-math.github.io/V2/%s/og.jpg"><meta property="og:type" content="website"><meta http-equiv="refresh" content="0;url=../?g=%s"><script>location.replace("../?g=%s")</script></head><body><a href="../?g=%s">%s학년 들어가기</a></body></html>'%((g,)*8))
 hub()
+def board():
+    # 전자칠판 함께하기: 차례 게임 틀을 쓰는 게임을 모아 목록으로 넣는다
+    import glob
+    u=[(m[0],m[1]) for m in re.findall(r"t:'([^']+)',w:'[^']+',d:'[^']*',url:'([^']+)/'",open(S+'/hub/hub.js',encoding='utf-8').read())];o=[]
+    for t,k in u:
+        d=S+'/unit'+k.replace('-','_') if os.path.isdir(S+'/unit'+k.replace('-','_')) else S+'/unit'+k[-1];g=[]
+        if k!='4-1-1':
+            for f in sorted(glob.glob(d+'/*.js')):
+                for m in re.finditer(r"\{id:'([a-z0-9]+)',type:'game',t:'([^']+)',d:'([^']*)'",open(f,encoding='utf-8').read()):
+                    if [m[1],m[2],m[3].split(' · ')[0]] not in g:g.append([m[1],m[2],m[3].split(' · ')[0]])
+        o.append([k,t,g])
+    h=open(S+'/board/board.html',encoding='utf-8').read().replace('@LIST@',json.dumps(o,ensure_ascii=False));os.makedirs(ROOT+'/board',exist_ok=True);open(ROOT+'/board/index.html','w',encoding='utf-8').write(h);print('전자칠판 OK',len(o),sum(len(x[2]) for x in o))
+board()
