@@ -85,6 +85,21 @@ const Gfx=(()=>{
   const RAMP={};
   function rim(m,k=.34){m.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <dithering_fragment>',`#include <dithering_fragment>
      float rm=smoothstep(.55,.95,1.-clamp(dot(normalize(vViewPosition),normal),0.,1.));gl_FragColor.rgb+=(gl_FragColor.rgb*.55+vec3(.16,.18,.24))*rm*.8*${k.toFixed(2)}*clamp(normal.y*.7+.55,0.,1.);`);};return m;}
+  /* --- 캐릭터 재질: 만화풍은 그대로, 털·천·가죽·금속마다 빛을 다르게 받는다 ---
+     n 반짝임 좁기 · s 반짝임 세기 · d 또렷한 하이라이트 · r 가장자리 빛 · e 하늘 비침 */
+  const FT={fur:[9,.13,0,.62,.05],cloth:[13,.07,0,.3,.06],leather:[38,.34,.22,.24,.2],metal:[52,.6,.55,.3,.42],skin:[12,.12,0,.34,.05]},FM={};let FG;
+  const METAL=new Set([0xffcf3a,0xffd23f,0xffc93a,0xffcf3f,0xd8a040,0xffcf4a,0xc9d1e6,0xe3e8f5,0xaab3cc,0xc8a040,0xe8b23a,0xffc107]);
+  function figMat(T,m0,ty){const k=m0.uuid+ty;if(FM[k])return FM[k];if(!FG){FG=new T.DataTexture(new Uint8Array([138,160,196,230,248,255,255,255]),8,1,T.LuminanceFormat);FG.minFilter=FG.magFilter=T.LinearFilter;FG.needsUpdate=true;}
+    const m=m0.clone(),[n,sp,d,r,e]=FT[ty].map(x=>x.toFixed(3));m.gradientMap=FG;m.userData={fig:ty};m.customProgramCacheKey=()=>'fig-'+ty;
+    m.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <dithering_fragment>',`#include <dithering_fragment>
+      {vec3 fV=normalize(vViewPosition),fL=normalize(vec3(-.42,.74,.56)),fH=normalize(fL+fV);float fn=clamp(dot(fV,normal),0.,1.),fd=dot(normal,fL),fs=max(dot(normal,fH),0.),lv=clamp(dot(gl_FragColor.rgb,vec3(.4)),0.,1.);
+      gl_FragColor.rgb*=mix(vec3(.80,.71,.83),vec3(1.03,1.025,1.02),smoothstep(-.55,.62,fd));float mx=max(gl_FragColor.r,max(gl_FragColor.g,gl_FragColor.b));if(mx>.9){gl_FragColor.rgb*=.9/mx;gl_FragColor.rgb=mix(gl_FragColor.rgb,vec3(1.),min(.62,(mx-.9)*.75));}
+      float up=smoothstep(-.1,.85,reflect(-fV,normal).y);gl_FragColor.rgb+=mix(vec3(1.),gl_FragColor.rgb,.45)*up*(.35+.65*pow(1.-fn,2.))*${e}*lv;
+      gl_FragColor.rgb+=(vec3(.55)+gl_FragColor.rgb*.45)*(pow(fs,${n})*${sp}+smoothstep(.955,.985,fs)*${d})*(.25+.75*lv);
+      float rm=pow(1.-fn,2.4);gl_FragColor.rgb+=(gl_FragColor.rgb*.7+vec3(.12,.11,.13))*rm*${r}*clamp(normal.y*.6+.62,0.,1.);}`);};
+    return FM[k]=m;}
+  let FO;function fig(T,root,fur){const F=new Set(fur||[]);if(!FO)FO=new T.MeshBasicMaterial({color:0x3b2140,side:T.BackSide});root.traverse(o=>{const m=o.material;if(!o.isMesh||!m||Array.isArray(m)||m.userData.fig)return;if(m.isMeshBasicMaterial&&m.side===T.BackSide&&m.color.getHex()===0x1b1d40){o.material=FO;return;}if(!m.isMeshToonMaterial||m.transparent&&!m.map)return;
+      const h=m.color.getHex(),L=(h>>16&255)*.3+(h>>8&255)*.59+(h&255)*.11;o.material=figMat(T,m,F.has(h)||m.map?'fur':METAL.has(h)?'metal':L<74?'leather':'cloth');});return root;}
   /* 3D 그림판은 앱 전체에 하나만 둔다. 화면마다 따로 만들면 기기의 한도를 넘어 먼저 만든 화면(지도)이 하얗게 지워진다.
      보이는 화면의 canvas 바로 뒤로 그림판을 옮겨 그리고, 원래 canvas 는 투명한 채로 누르기만 받는다 */
   let R0=null,own=null,lostT=0;
@@ -94,7 +109,7 @@ const Gfx=(()=>{
       render(sc,cam){if(!cv.clientWidth)return;if(!R0){try{R0=make(T);}catch(e){return;}}if(own!==V||R0.g.nextSibling!==cv){own=V;place();}const back=Orbit.begin(T,cv,sc,cam);R0.r.render(sc,cam);back&&back();}};
     function place(){const {g,r}=R0,w=V.w||cv.clientWidth,h=V.h||cv.clientHeight;if(g.nextSibling!==cv)cv.parentNode.insertBefore(g,cv);Object.assign(g.style,{left:cv.offsetLeft+'px',top:cv.offsetTop+'px',width:w+'px',height:h+'px',zIndex:getComputedStyle(cv).zIndex});if(r._w!==w||r._h!==h){r._w=w;r._h=h;r.setSize(w,h,false);}}
     return V;}
-  return {wrap,view,env,ENV,setSky,tex,rim,get level(){return level;}};})();
+  return {wrap,view,env,ENV,setSky,tex,rim,fig,get level(){return level;}};})();
 /* 배경 소품: 나무·꽃·구름·떠 있는 섬·등불 */
 function props(V){const {T,toon,emi,bas,rb}=V,P={};const g0={};const geo=(k,f)=>g0[k]||(g0[k]=f());
   const OLm=new T.MeshBasicMaterial({color:0x1b1d40,side:T.BackSide});

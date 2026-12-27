@@ -23,7 +23,7 @@ const key5=l=>['hu','k','o','color','hair','hairc','jaw','eye','eyec','skin','ha
 /* 등장인물: 안내자와 맞수 */
 const CAST5={tori:{k:'rabbit',o:'trench',f:'calm',idle:'hips',hands:['fist','rest']},mau:{k:'rat',o:'hoodie',f:'calm',idle:'stand'},hoya:{k:'tiger',o:'jacket',f:'cool',idle:'hips',hands:['fist','fist']},grim:{k:'cat',o:'phantom',f:'cool',idle:'trick',hands:['open','rest']}};
 function G5(V,T){Hero5.init();Hero5.quality(.72);
-  const fit=(g,c)=>{const u=g.userData,J=u.J;u.jt=Object.values(J).flat().filter(o=>o&&o.isObject3D);Object.assign(u,{h5:1,al:J.aL,ar:J.aR,ll:J.lL,lr:J.lR,head:J.head,body:J.sp,base:c.f||'calm',idle:c.idle||'stand',ph:Math.random()*6});for(let i=0;i<3;i++)Hero5.anim(g,u.idle,4,1);Bake.joints(T,g);Hero5.litHead(g);return g;};
+  const fit=(g,c)=>{const u=g.userData,J=u.J;u.jt=Object.values(J).flat().filter(o=>o&&o.isObject3D);Object.assign(u,{h5:1,al:J.aL,ar:J.aR,ll:J.lL,lr:J.lR,head:J.head,body:J.sp,base:c.f||'calm',idle:c.idle||'stand',ph:Math.random()*6});for(let i=0;i<3;i++)Hero5.anim(g,u.idle,4,1);V.fig(g,Object.values(Hero5.AN).map(a=>a.fur));Bake.joints(T,g);Hero5.litHead(g);return g;};
   const mk=(c,look)=>fit(Hero5.build(c.k,c.o,{human:!!c.hu,face:c.f||'calm',hands:c.hands||['rest','rest'],look:look||{}}),c);
   V.character=l=>{if(l&&CAST5[l.zodiac])return mk(CAST5[l.zodiac]);if(l&&l.zodiac&&!l.k&&l.zodiac!=='none')return mk({k:l.zodiac,o:l.o||'trench',f:l.f},l.look5||{});const L=norm5(l);return mk(L,{hair:L.hair==='own'&&L.hu?'comma':L.hair,hairc:L.hairc,jaw:L.jaw,eye:L.eye,eyec:L.eyec,skin:L.skin,hat:L.hat,glass:L.glass,acc:L.acc,stk:L.stk,arm:L.arm,pet:L.pet,mask:L.mask,color:L.color});};
   V.zodiac=(k,l)=>V.character({zodiac:k,...l});
