@@ -13,6 +13,7 @@ def claude(name,h):
     h=re.sub(r'url\(@LIB@(fonts/[^)]+)\)',lambda m:'url(data:font/woff2;base64,'+base64.b64encode(open(ROOT+'/lib/'+m[1],'rb').read()).decode()+')',h);os.makedirs(OUT,exist_ok=True);open(OUT+'/'+name+'.html','w',encoding='utf-8').write(h)
 def save(name,h):
     import adv4;h=adv4.add(name,h)
+    import logo;h=logo.unit(name,h)
     h=re.sub(r'''font-family:(["'])Noto Sans KR\1(?=[;}"])''',lambda m:'font-family:'+m[1]+'Noto Sans KR'+m[1]+(',sans-serif' if True else ''),h)
     assert h.count(CDN)==1;claude(name,h);h=h.replace(CDN,'../lib/three.min.js').replace('@LIB@','../lib/')
     # 분수는 언제나 위아래로 쌓아서 보여 준다
@@ -69,6 +70,9 @@ def hub():
     rd=lambda p:open(S+'/'+p,encoding='utf-8').read()
     h=rd('hub/hub.html')+''.join(rd('unit1/'+f) for f in ['d_core.js','d5_gfx.js','d7_orbit.js','d6_spirit.js']).replace('V={setMood,se,','V={setMood,shell,bas,se,')+rd('unit4_2_1/kit.js').split('const SWEET=')[0]+rd('unit4_2_2/kit.js').split('const CIRC=')[0]+rd('unit4_2_3/kit.js').split('const FIELD=')[0]+rd('unit4_2_4/kit.js').split('const CLDC=')[0]+rd('unit4_2_5/kit.js').split('const AIRY=')[0]+rd('unit4_2_6/kit.js').split('const World=')[0]+rd('unit5_2_1/kit.js').split('const PARK=')[0]+rd('unit5_2_2/kit.js').split('const SAND=')[0]+rd('unit5_2_3/kit.js').split('const PALACE=')[0]+rd('unit5_2_4/kit.js').split('const ICY=')[0]+rd('unit5_2_5/kit.js').split('const TOYS=')[0]+rd('unit5_2_6/kit.js').split('const NITE=')[0]+rd('unit6_2_1/kit.js').split('const COMET=')[0]+rd('unit6_2_2/kit.js').split('const AQUA=')[0]+rd('unit6_2_3/kit.js').split('const MUSE=')[0]+rd('unit6_2_4/kit.js').split('const JURA=')[0]+rd('unit6_2_5/kit.js').split('const SWEET=')[0]+rd('unit6_2_6/kit.js').split('const LUNA=')[0]+rd('grade56/hero5.js')+'const BAR6='+rd('g6/kit6.js').split('const BAR6=')[1]+''.join(rd('grade3/'+f+'.js') for f in ('dokitem','dokitem2','dokact','dok','dokset')).replace('if(TERM2)(()=>{','(()=>{')+rd('g3/kit3.js').split('/* 위·앞·옆에서')[0]+re.sub(r'\bSea\b','Sea3',rd('g3/kit32.js'))+kits3(rd)+rd('hub/isl3.js')+rd('hub/hub.js')+'document.fonts&&document.fonts.load?Promise.race([Promise.all([document.fonts.load("40px Jua","가1"),document.fonts.load("40px Jua","억")]),new Promise(r=>setTimeout(r,1500))]).then(Hub.start,Hub.start):Hub.start();\n}\n</script>\n</body>\n</html>\n'
     k=h.index('<script>')+8;h=h[:k]+'\n'+rd('common/herokit.js')+h[k:]
+    sys.path.insert(0,S+'/common');import logo
+    for m in re.findall(r"t:'([^']+)',w:'([^']+)'",rd('hub/hub.js')):logo.CH.update(m[0]+m[1])
+    logo.fonts(ROOT);assert h.count('/*TITLECSS*/')==1 and h.count('<!--LOGO-->')==1;h=h.replace('/*TITLECSS*/',logo.css()).replace('<!--LOGO-->',logo.svg('4',True,False,'hd'))
     assert h.count(CDN)==1;h=h.replace(CDN,'lib/three.min.js').replace('@LIB@','lib/');open(ROOT+'/index.html','w',encoding='utf-8').write(h)
     p=os.path.join(tempfile.gettempdir(),'chk_hub.js');open(p,'w',encoding='utf-8').write('\n'.join(re.findall(r'<script>([\s\S]*?)</script>',h)))
     try:e=subprocess.run(['node','--check',p],capture_output=True,text=True).stderr
