@@ -78,8 +78,11 @@ def hub():
     try:e=subprocess.run(['node','--check',p],capture_output=True,text=True).stderr
     except FileNotFoundError:e=''
     print('첫 화면',e[:900] or 'OK',len(h))
-    for g in '3456':
-        os.makedirs(ROOT+'/'+g,exist_ok=True);open(ROOT+'/%s/index.html'%g,'w',encoding='utf-8').write('<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>십이지 탐험대 · %s학년</title><meta property="og:title" content="십이지 탐험대 · %s학년 수학"><meta property="og:description" content="%s학년 단원을 게임으로 배우는 수학 모험"><meta property="og:image" content="https://heatlove-math.github.io/V2/%s/og.jpg"><meta property="og:type" content="website"><meta http-equiv="refresh" content="0;url=../?g=%s"><script>location.replace("../?g=%s")</script></head><body><a href="../?g=%s">%s학년 들어가기</a></body></html>'%((g,)*8))
+    # 학년별(/3/)·학기별(/3-1/) 들어가는 주소
+    NM={'3':'십이지 도깨비','4':'십이지 탐험대','5':'십이지 탐정단','6':'십이지 우주 함대'}
+    for g in [y+q for y in '3456' for q in ('','-1','-2')]:
+        w=g[0]+'학년'+(' '+g[2]+'학기' if len(g)>1 else '');U='https://heatlove-math.github.io/V2/'+g+'/'
+        os.makedirs(ROOT+'/'+g,exist_ok=True);open(ROOT+'/%s/index.html'%g,'w',encoding='utf-8').write(f'<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{NM[g[0]]} · {w}</title><meta property="og:title" content="{NM[g[0]]} · {w} 수학"><meta property="og:description" content="{w} 단원을 게임으로 배우는 수학 모험"><meta property="og:image" content="{U}og.jpg"><meta property="og:type" content="website"><meta http-equiv="refresh" content="0;url=../?g={g}"><script>location.replace("../?g={g}")</script></head><body><a href="../?g={g}">{w} 들어가기</a></body></html>')
 hub()
 def board():
     # 전자칠판 함께하기: 차례 게임 틀을 쓰는 게임을 모아 목록으로 넣는다

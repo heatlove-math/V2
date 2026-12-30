@@ -13,7 +13,7 @@ for f in os.listdir(O):
 for d in ('lib','audio','assets')+tuple(OP):
     assert os.path.isdir(R+'/'+d),d;shutil.copytree(R+'/'+d,O+'/'+d)
 for d in OP:wr(O+f'/{d}/index.html',fix(rd(R+f'/{d}/index.html')))
-for g in '3456':
+for g in [y+q for y in '3456' for q in ('','-1','-2')]:
     shutil.copytree(R+'/'+g,O+'/'+g);wr(O+f'/{g}/index.html',fix(rd(R+f'/{g}/index.html')))
 for f in os.listdir(R):
     if re.search(r'\.(jpg|png|ico|svg|webmanifest)$',f):shutil.copy(R+'/'+f,O)
