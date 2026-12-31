@@ -56,5 +56,5 @@ def make(H,c):
     # 오프닝 도우미: 새 캐릭터의 표정
     R("ex(m,E,Mo){const u=m.userData,","ex(m,E,Mo){if(m.userData.h5)return mood5(m,E);const u=m.userData,")
     if key[2]=='2':h=h.replace('look5','look52').replace('norm5(p.look52,p.look)','norm5(p.look52||p.look5,p.look)')
-    R("if(prev==='adv'&&v!=='adv')MapV.hide();","if(prev==='adv'&&v!=='adv')MapV.hide();document.body.dataset.v=v;")
+    R("if(prev==='adv'&&v!=='adv')MapV.hide();","if(prev==='adv'&&v!=='adv')MapV.hide();document.body.dataset.view=v;")
     return h
